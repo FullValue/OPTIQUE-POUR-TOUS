@@ -54,5 +54,13 @@
       { "type": "checkbox", "id": "cookie_banner", "label": "Afficher la bannière du thème", "default": false },
       { "type": "richtext", "id": "cookie_text", "label": "Texte", "default": "<p>Nous utilisons des cookies pour mesurer l’audience et personnaliser nos publicités.</p>" }
     ]
+  },
+  {
+    "name": "Preloader",
+    "settings": [
+      { "type": "paragraph", "content": "Écran de chargement avec le logo animé. Il n’apparaît jamais dans l’éditeur de thème." },
+      { "type": "checkbox", "id": "preloader_enabled", "label": "Afficher le preloader", "default": true },
+      { "type": "checkbox", "id": "preloader_always", "label": "À chaque page", "info": "Sinon, seulement à la première page de la visite.", "default": false }
+    ]
   }
 ]

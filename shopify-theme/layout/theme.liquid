@@ -57,6 +57,7 @@
   {{ content_for_header }}
 </head>
 <body class="template-{{ template.name | handle }}{% if template.suffix %} template-{{ template.suffix | handle }}{% endif %}">
+  {% render 'preloader' %}
   <a class="skip" href="#main">{{ 'general.skip' | t }}</a>
   {% sections 'header-group' %}
 
