@@ -1,0 +1,45 @@
+<aside class="drawer" id="cart-drawer" aria-label="{{ 'cart.title' | t }}" aria-hidden="true">
+  <div class="drawer-head"><h3>{{ 'cart.title' | t }}</h3><button class="close-btn" data-close-cart aria-label="{{ 'general.close' | t }}">{% render 'icon', name: 'close' %}</button></div>
+  <div class="drawer-body" id="cart-body">
+    {% render 'cart-meta' %}
+    {%- if cart.item_count == 0 -%}
+      <div class="empty-state">
+        <div data-frame="Rond" data-color="TRC" data-shadow="false" style="width:160px"></div>
+        <b style="color:var(--text);font-size:19px">{{ 'cart.empty' | t }}</b>
+        <p>{{ section.settings.empty_text | escape }}</p>
+        {%- if section.settings.empty_link != blank -%}<a class="btn" href="{{ section.settings.empty_link }}">{{ section.settings.empty_label | escape }}</a>{%- endif -%}
+      </div>
+    {%- else -%}
+      {% render 'cart-lines' %}
+    {%- endif -%}
+  </div>
+  <div class="drawer-foot" id="cart-foot">
+    {%- if cart.item_count > 0 -%}
+      <div class="totals">
+        {%- for d in cart.cart_level_discount_applications -%}
+          <div class="row"><span class="muted">{{ d.title | escape }}</span><span>−{{ d.total_allocated_amount | money }}</span></div>
+        {%- endfor -%}
+        <div class="row"><span class="muted">{{ 'cart.subtotal' | t }}</span><span>{{ cart.total_price | money }}</span></div>
+        <div class="row"><span class="muted">Livraison</span><span>{{ section.settings.shipping_text | escape }}</span></div>
+      </div>
+      <form action="{{ routes.cart_url }}" method="post" novalidate>
+        <button class="btn lg block" type="submit" name="checkout">{{ 'cart.checkout' | t }}</button>
+      </form>
+      <button class="btn gray block" type="button" data-close-cart>{{ 'cart.continue' | t }}</button>
+      {%- if section.settings.reassurance != blank -%}<p class="tiny center">{{ section.settings.reassurance | escape }}</p>{%- endif -%}
+    {%- endif -%}
+  </div>
+</aside>
+
+{% schema %}
+{
+  "name": "Tiroir panier",
+  "settings": [
+    { "type": "text", "id": "empty_text", "label": "Panier vide : texte", "default": "Trouvez la monture qui vous ressemble." },
+    { "type": "text", "id": "empty_label", "label": "Panier vide : bouton", "default": "Découvrir les montures" },
+    { "type": "url", "id": "empty_link", "label": "Panier vide : lien" },
+    { "type": "text", "id": "shipping_text", "label": "Ligne livraison", "default": "Calculée à l’étape suivante" },
+    { "type": "text", "id": "reassurance", "label": "Réassurance", "default": "Paiement sécurisé · Retour gratuit 30 jours · Prise en charge mutuelle" }
+  ]
+}
+{% endschema %}

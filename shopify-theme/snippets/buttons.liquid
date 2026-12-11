@@ -1,0 +1,10 @@
+{%- comment -%} Boutons standard d'une section : s = section.settings ou block.settings {%- endcomment -%}
+{%- if s.btn1_label != blank or s.btn2_label != blank -%}
+<div class="btns{% if center %} center{% endif %}"{% if style %} style="{{ style }}"{% endif %}>
+  {%- if s.btn1_label != blank -%}
+    {%- if s.btn1_tryon -%}<button class="btn {{ s.btn1_style }}" data-tryon-any>{{ s.btn1_label | escape }}</button>
+    {%- else -%}<a class="btn {{ s.btn1_style }}" href="{{ s.btn1_link }}">{{ s.btn1_label | escape }}</a>{%- endif -%}
+  {%- endif -%}
+  {%- if s.btn2_label != blank -%}<a class="{% if s.btn2_style == 'link' %}link-arrow{% else %}btn {{ s.btn2_style }}{% endif %}" href="{{ s.btn2_link }}">{{ s.btn2_label | escape }}</a>{%- endif -%}
+</div>
+{%- endif -%}

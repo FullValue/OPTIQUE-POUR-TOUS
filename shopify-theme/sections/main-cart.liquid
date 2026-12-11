@@ -1,0 +1,48 @@
+<div class="container wide" id="main-cart">
+  <header class="collection-hero"><h1 class="h1">{{ 'cart.title' | t }}</h1></header>
+  {%- if cart.item_count == 0 -%}
+    <div class="empty-state" style="padding:40px 0 100px">
+      <div data-frame="Rond" data-color="TRC" data-shadow="false" style="width:180px"></div>
+      <b style="color:var(--text);font-size:21px">{{ 'cart.empty' | t }}</b>
+      <a class="btn" href="{{ section.settings.empty_link | default: routes.all_products_collection_url }}">{{ section.settings.empty_label | escape }}</a>
+    </div>
+  {%- else -%}
+    <div class="flow" style="padding-top:0">
+      <div>
+        {% render 'cart-lines' %}
+      </div>
+      <aside class="summary" aria-label="Récapitulatif">
+        <h4>Récapitulatif</h4>
+        <dl>
+          <div><dt>{{ 'cart.subtotal' | t }}</dt><dd>{{ cart.items_subtotal_price | money }}</dd></div>
+          {%- for d in cart.cart_level_discount_applications -%}<div><dt>{{ d.title | escape }}</dt><dd>−{{ d.total_allocated_amount | money }}</dd></div>{%- endfor -%}
+          <div><dt>Livraison</dt><dd>{{ section.settings.shipping_text | escape }}</dd></div>
+        </dl>
+        <div class="total"><span>Total<small>{% if cart.taxes_included %}TTC{% else %}HT{% endif %}</small></span><span>{{ cart.total_price | money }}</span></div>
+        <form action="{{ routes.cart_url }}" method="post" novalidate class="stack">
+          {%- if section.settings.show_note -%}
+            <label class="label" for="cart-note">{{ section.settings.note_label | escape }}</label>
+            <textarea class="input" id="cart-note" name="note" rows="3">{{ cart.note }}</textarea>
+          {%- endif -%}
+          <button class="btn lg block" type="submit" name="checkout">{{ 'cart.checkout' | t }}</button>
+        </form>
+        {%- if additional_checkout_buttons and section.settings.express -%}<div class="additional-checkout-buttons">{{ content_for_additional_checkout_buttons }}</div>{%- endif -%}
+        <p class="tiny">{{ section.settings.reassurance | escape }}</p>
+      </aside>
+    </div>
+  {%- endif -%}
+</div>
+{% schema %}
+{
+  "name": "Panier",
+  "settings": [
+    { "type": "text", "id": "empty_label", "label": "Panier vide : bouton", "default": "Découvrir les montures" },
+    { "type": "url", "id": "empty_link", "label": "Panier vide : lien" },
+    { "type": "text", "id": "shipping_text", "label": "Ligne livraison", "default": "Calculée à l’étape suivante" },
+    { "type": "checkbox", "id": "show_note", "label": "Note de commande", "default": true },
+    { "type": "text", "id": "note_label", "label": "Libellé de la note", "default": "Une précision pour votre opticien ?" },
+    { "type": "checkbox", "id": "express", "label": "Boutons de paiement express", "default": false },
+    { "type": "text", "id": "reassurance", "label": "Réassurance", "default": "Paiement sécurisé · Retour gratuit 30 jours · Prise en charge mutuelle" }
+  ]
+}
+{% endschema %}

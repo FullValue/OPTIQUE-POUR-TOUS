@@ -1,0 +1,40 @@
+{%- assign s = section.settings -%}
+<section class="section {{ s.bg }}"{% if s.anchor != blank %} id="{{ s.anchor }}"{% endif %} data-tints>
+  <div class="container wide grid grid-2" style="align-items:center;gap:48px">
+    <div class="lens-visual reveal" style="aspect-ratio:4/3"><div style="width:80%" data-tint-visual></div></div>
+    <div class="reveal stack">
+      {%- if s.eyebrow != blank -%}<p class="eyebrow">{{ s.eyebrow | escape }}</p>{%- endif -%}
+      <h2 class="h2">{{ s.heading | escape }}</h2>
+      <div class="lead">{{ s.text }}</div>
+      <div class="tint-grid" style="margin-top:12px">
+        {%- for block in section.blocks -%}
+          <label class="tint-opt" {{ block.shopify_attributes }}><input type="radio" name="tint-{{ section.id }}" value="{{ block.settings.color }}"{% if forloop.first %} checked{% endif %}><span class="tint-dot" style="background:{{ block.settings.color }}"></span>{{ block.settings.name | escape }}</label>
+        {%- endfor -%}
+      </div>
+      {% render 'buttons', s: s, style: 'margin-top:8px' %}
+    </div>
+  </div>
+</section>
+<script>
+(function () {
+  var root = document.currentScript.previousElementSibling, vis = root.querySelector('[data-tint-visual]');
+  var draw = function () { var c = root.querySelector('input:checked'); if (window.RC && RC.frame) vis.innerHTML = RC.frame('{{ s.shape }}', 'BLK', { material: 'Acétate', lens: c ? c.value : 'sun' }); };
+  root.querySelectorAll('input').forEach(function (i) { i.addEventListener('change', draw); });
+  if (window.RC && RC.frame) draw(); else document.addEventListener('DOMContentLoaded', draw);
+})();
+</script>
+{% schema %}
+{
+  "name": "Teintes",
+  "settings": [
+    { "type": "text", "id": "eyebrow", "label": "Sur-titre", "default": "Personnalisation" },
+    { "type": "text", "id": "heading", "label": "Titre", "default": "Vos verres, à votre image." },
+    { "type": "richtext", "id": "text", "label": "Texte", "default": "<p>Teintes unies ou dégradées, polarisantes ou miroir, photochromiques : composez vos verres dans le configurateur.</p>" },
+    { "type": "select", "id": "shape", "label": "Forme de l’illustration", "default": "Aviateur", "options": [ { "value": "Aviateur", "label": "Aviateur" }, { "value": "Rond", "label": "Rond" }, { "value": "Carré", "label": "Carré" }, { "value": "Papillon", "label": "Papillon" } ] },
+ { "type": "header", "content": "Boutons" }, { "type": "text", "id": "btn1_label", "label": "Bouton 1", "default": "Configurer mes verres" }, { "type": "url", "id": "btn1_link", "label": "Lien 1" }, { "type": "select", "id": "btn1_style", "label": "Style 1", "default": "", "options": [ { "value": "", "label": "Bleu" }, { "value": "dark", "label": "Noir" }, { "value": "light", "label": "Blanc" }, { "value": "gray", "label": "Gris" }, { "value": "secondary", "label": "Contour" }, { "value": "ghost-light", "label": "Transparent (fond sombre)" }, { "value": "lg", "label": "Grand bleu" } ] }, { "type": "text", "id": "btn2_label", "label": "Bouton 2", "default": "" }, { "type": "url", "id": "btn2_link", "label": "Lien 2" }, { "type": "select", "id": "btn2_style", "label": "Style 2", "default": "link", "options": [ { "value": "", "label": "Bleu" }, { "value": "dark", "label": "Noir" }, { "value": "light", "label": "Blanc" }, { "value": "gray", "label": "Gris" }, { "value": "secondary", "label": "Contour" }, { "value": "ghost-light", "label": "Transparent (fond sombre)" }, { "value": "lg", "label": "Grand bleu" }, { "value": "link", "label": "Lien flèche" } ] },
+    { "type": "select", "id": "bg", "label": "Fond", "default": "alt", "options": [ { "value": "", "label": "Blanc" }, { "value": "alt", "label": "Gris clair" }, { "value": "dark", "label": "Noir" } ] }, { "type": "text", "id": "anchor", "label": "Ancre (id)", "info": "Pour les liens du type /pages/services#garanties." }
+  ],
+  "blocks": [ { "type": "tint", "name": "Teinte", "settings": [ { "type": "text", "id": "name", "label": "Nom", "default": "Gris" }, { "type": "color", "id": "color", "label": "Couleur", "default": "#3d3f44" } ] } ],
+  "presets": [{ "name": "Teintes", "blocks": [ { "type": "tint" } ] }]
+}
+{% endschema %}

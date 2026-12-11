@@ -1,0 +1,26 @@
+{%- comment -%}
+  Image « détourée » (PNG) d'un produit pour les visuels de campagne.
+  Paramètres : product, width (1100), class, style, index (n-ième PNG, 0 par défaut)
+{%- endcomment -%}
+{%- liquid
+  assign width = width | default: 1100
+  assign index = index | default: 0
+  assign found = nil
+  assign n = 0
+  for m in product.media
+    assign u = m.preview_image | image_url: width: 10
+    if u contains '.png'
+      if n == index
+        assign found = m.preview_image
+        break
+      endif
+      assign n = n | plus: 1
+    endif
+  endfor
+  if found == nil
+    assign found = product.featured_media.preview_image
+  endif
+-%}
+{%- if found -%}
+  {{ found | image_url: width: width | image_tag: alt: product.title, class: class, style: style, loading: loading | default: 'lazy', widths: '400, 700, 1000', sizes: sizes | default: '50vw' }}
+{%- endif -%}

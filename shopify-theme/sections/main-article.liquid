@@ -1,0 +1,10 @@
+<article class="container" style="padding-bottom:80px">
+  <header class="collection-hero"><p class="eyebrow muted">{{ article.published_at | date: '%d/%m/%Y' }}</p><h1 class="h1">{{ article.title | escape }}</h1></header>
+  {%- if article.image -%}{{ article.image | image_url: width: 1600 | image_tag: sizes: '100vw', style: 'width:100%;border-radius:var(--radius-l);margin-bottom:32px' }}{%- endif -%}
+  <div class="prose rte">{{ article.content }}</div>
+  <p style="margin-top:32px"><a class="link-arrow" href="{{ blog.url }}">Retour au blog</a></p>
+</article>
+<script type="application/ld+json">{{ article | structured_data }}</script>
+{% schema %}
+{ "name": "Article" }
+{% endschema %}

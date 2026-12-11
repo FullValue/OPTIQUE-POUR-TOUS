@@ -1,0 +1,84 @@
+{
+  "sections": {
+    "hero": {
+      "type": "page-hero",
+      "settings": {
+        "eyebrow": "Contact",
+        "heading": "Parlons de vos lunettes.",
+        "text": "<p>Commande, ordonnance, mutuelle, retour : nos opticiens vous répondent sous 24 h ouvrées.</p>",
+        "pb": 0
+      }
+    },
+    "ways": {
+      "type": "icon-cards",
+      "settings": {
+        "heading": "",
+        "columns": "4"
+      },
+      "blocks": {
+        "w1": {
+          "type": "card",
+          "settings": {
+            "icon": "phone",
+            "title": "Par téléphone",
+            "text": "<p>01 00 00 00 00 · du lundi au samedi, 9 h – 19 h</p>",
+            "link_label": "Appeler",
+            "link": "tel:+33100000000"
+          }
+        },
+        "w2": {
+          "type": "card",
+          "settings": {
+            "icon": "doc",
+            "title": "Par e-mail",
+            "text": "<p>contact@optiquepourtous.fr · réponse sous 24 h ouvrées</p>",
+            "link_label": "Écrire",
+            "link": "/pages/contact#formulaire"
+          }
+        },
+        "w3": {
+          "type": "card",
+          "settings": {
+            "icon": "store",
+            "title": "En magasin",
+            "text": "<p>Un opticien vous conseille, sans rendez-vous.</p>",
+            "link_label": "Trouver un magasin",
+            "link": "/pages/magasins"
+          }
+        },
+        "w4": {
+          "type": "card",
+          "settings": {
+            "icon": "calendar",
+            "title": "Rendez-vous",
+            "text": "<p>Examen de vue offert, essayage ou ajustement.</p>",
+            "link_label": "Réserver",
+            "link": "/pages/rendez-vous"
+          }
+        }
+      },
+      "block_order": [
+        "w1",
+        "w2",
+        "w3",
+        "w4"
+      ]
+    },
+    "form": {
+      "type": "contact-form",
+      "settings": {
+        "heading": "Écrivez-nous.",
+        "text": "<p>Indiquez votre numéro de commande si votre demande en concerne une : nous irons plus vite.</p>",
+        "subjects": "Ma commande, Mon ordonnance, Prise en charge / mutuelle, Retour / SAV, Offre pro, Presse / carrière, Autre",
+        "bg": "alt",
+        "anchor": "formulaire",
+        "note": "<p>Ne joignez pas votre ordonnance ici : envoyez-la depuis le configurateur de verres ou en réponse à votre e-mail de confirmation. Vos données servent uniquement à traiter votre demande.</p>"
+      }
+    }
+  },
+  "order": [
+    "hero",
+    "ways",
+    "form"
+  ]
+}

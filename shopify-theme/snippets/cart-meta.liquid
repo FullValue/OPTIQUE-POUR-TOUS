@@ -1,0 +1,24 @@
+{%- comment -%} Compteur (montures + autres articles, hors options de verres) et options orphelines à retirer. {%- endcomment -%}
+{%- liquid
+  assign opt_type = settings.option_product_type
+  assign count = 0
+  assign bundles = '|'
+  for item in cart.items
+    if item.product.type != opt_type
+      assign count = count | plus: item.quantity
+      if item.properties['_bundle'] != blank
+        assign bundles = bundles | append: item.properties['_bundle'] | append: '|'
+      endif
+    endif
+  endfor
+  assign orphans = ''
+  for item in cart.items
+    if item.product.type == opt_type
+      assign k = '|' | append: item.properties['_bundle'] | append: '|'
+      unless bundles contains k
+        assign orphans = orphans | append: item.key | append: ','
+      endunless
+    endif
+  endfor
+-%}
+<span hidden data-cart-meta data-count="{{ count }}" data-orphans="{{ orphans }}"></span>

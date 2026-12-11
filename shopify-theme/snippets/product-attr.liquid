@@ -1,0 +1,32 @@
+{%- comment -%}
+  Renvoie un attribut produit : métachamp custom.<key> s'il existe, sinon
+  le tag « <Label>:<valeur> » (ex. « Forme:Carré », « Matière:Acétate »).
+  Usage : {% capture forme %}{% render 'product-attr', product: product, key: 'forme', label: 'Forme' %}{% endcapture %}
+  Avec all: true, renvoie toutes les valeurs séparées par des virgules (ex. genres).
+{%- endcomment -%}
+{%- liquid
+  assign mf = product.metafields.custom[key].value
+  if mf != blank
+    echo mf | join: ', '
+  else
+    assign prefix = label | append: ':'
+    assign found = ''
+    for tag in product.tags
+      if tag contains prefix
+        assign v = tag | remove_first: prefix | strip
+        if all
+          if found == ''
+            assign found = v
+          else
+            assign found = found | append: ', ' | append: v
+          endif
+        else
+          if found == ''
+            assign found = v
+          endif
+        endif
+      endif
+    endfor
+    echo found
+  endif
+-%}

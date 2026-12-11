@@ -1,0 +1,302 @@
+{
+  "sections": {
+    "configurator": {
+      "type": "lens-configurator",
+      "settings": {
+        "heading": "Configurer mes verres",
+        "options_handle": "options-de-verres",
+        "rdv_link": "/pages/rendez-vous",
+        "privacy_link": "/policies/privacy-policy"
+      },
+      "blocks": {
+        "choice_40": {
+          "type": "choice",
+          "settings": {
+            "group": "correction",
+            "key": "unifocal",
+            "name": "Unifocaux",
+            "desc": "Vision de loin ou de près (myopie, hypermétropie, astigmatisme).",
+            "sku": ""
+          }
+        },
+        "choice_41": {
+          "type": "choice",
+          "settings": {
+            "group": "correction",
+            "key": "progressif",
+            "name": "Progressifs",
+            "desc": "Loin, intermédiaire et près dans une seule paire.",
+            "sku": "OPT-PROG"
+          }
+        },
+        "choice_42": {
+          "type": "choice",
+          "settings": {
+            "group": "correction",
+            "key": "lecture",
+            "name": "Lecture",
+            "desc": "Uniquement pour voir de près.",
+            "sku": ""
+          }
+        },
+        "choice_43": {
+          "type": "choice",
+          "settings": {
+            "group": "correction",
+            "key": "neutre",
+            "name": "Sans correction",
+            "desc": "Verres neutres, pour le style ou la protection.",
+            "sku": "",
+            "neutral": true
+          }
+        },
+        "choice_44": {
+          "type": "choice",
+          "settings": {
+            "group": "usage",
+            "key": "clair",
+            "name": "Verres clairs",
+            "desc": "Pour tous les jours.",
+            "sku": ""
+          }
+        },
+        "choice_45": {
+          "type": "choice",
+          "settings": {
+            "group": "usage",
+            "key": "photo",
+            "name": "Photochromiques",
+            "desc": "Clairs à l’intérieur, teintés au soleil.",
+            "sku": "OPT-PHOTO",
+            "photo": true
+          }
+        },
+        "choice_46": {
+          "type": "choice",
+          "settings": {
+            "group": "usage",
+            "key": "soleil",
+            "name": "Solaires",
+            "desc": "Teintés à votre vue, protection UV 100 %.",
+            "sku": "OPT-SOLAIRE",
+            "sun": true
+          }
+        },
+        "choice_47": {
+          "type": "choice",
+          "settings": {
+            "group": "index",
+            "key": "1.5",
+            "name": "Standard 1.5",
+            "desc": "Correction légère (jusqu’à ±2).",
+            "sku": "",
+            "thick": 10,
+            "max": 2
+          }
+        },
+        "choice_48": {
+          "type": "choice",
+          "settings": {
+            "group": "index",
+            "key": "1.6",
+            "name": "Aminci 1.6",
+            "desc": "Correction moyenne (±2 à ±4).",
+            "sku": "OPT-160",
+            "thick": 8,
+            "max": 4
+          }
+        },
+        "choice_49": {
+          "type": "choice",
+          "settings": {
+            "group": "index",
+            "key": "1.67",
+            "name": "Extra-fin 1.67",
+            "desc": "Correction forte (±4 à ±6).",
+            "sku": "OPT-167",
+            "thick": 7,
+            "max": 6
+          }
+        },
+        "choice_50": {
+          "type": "choice",
+          "settings": {
+            "group": "index",
+            "key": "1.74",
+            "name": "Ultra-fin 1.74",
+            "desc": "Très forte correction (au-delà de ±6).",
+            "sku": "OPT-174",
+            "thick": 5,
+            "max": 20
+          }
+        },
+        "choice_51": {
+          "type": "choice",
+          "settings": {
+            "group": "treatment",
+            "key": "ar",
+            "name": "Anti-reflets premium",
+            "desc": "Moins de reflets, vision plus nette la nuit.",
+            "sku": "",
+            "included": true
+          }
+        },
+        "choice_52": {
+          "type": "choice",
+          "settings": {
+            "group": "treatment",
+            "key": "scratch",
+            "name": "Anti-rayures",
+            "desc": "Durcissement de surface.",
+            "sku": "",
+            "included": true
+          }
+        },
+        "choice_53": {
+          "type": "choice",
+          "settings": {
+            "group": "treatment",
+            "key": "clean",
+            "name": "Anti-salissures",
+            "desc": "Hydrophobe et oléophobe, se nettoie d’un geste.",
+            "sku": "",
+            "included": true
+          }
+        },
+        "choice_54": {
+          "type": "choice",
+          "settings": {
+            "group": "treatment",
+            "key": "blue",
+            "name": "Filtre lumière bleue",
+            "desc": "Confort visuel sur écran.",
+            "sku": "OPT-BLUE"
+          }
+        },
+        "choice_55": {
+          "type": "choice",
+          "settings": {
+            "group": "treatment",
+            "key": "uv",
+            "name": "Protection UV 400",
+            "desc": "Filtre 100 % des UV, même en verres clairs.",
+            "sku": "OPT-UV"
+          }
+        },
+        "choice_56": {
+          "type": "choice",
+          "settings": {
+            "group": "tintStyle",
+            "key": "uni",
+            "name": "Uni",
+            "desc": "Teinte homogène.",
+            "sku": ""
+          }
+        },
+        "choice_57": {
+          "type": "choice",
+          "settings": {
+            "group": "tintStyle",
+            "key": "degrade",
+            "name": "Dégradé",
+            "desc": "Foncé en haut, clair en bas.",
+            "sku": "OPT-DEGRADE"
+          }
+        },
+        "choice_58": {
+          "type": "choice",
+          "settings": {
+            "group": "tintStyle",
+            "key": "polar",
+            "name": "Polarisant",
+            "desc": "Supprime l’éblouissement.",
+            "sku": "OPT-POLAR"
+          }
+        },
+        "choice_59": {
+          "type": "choice",
+          "settings": {
+            "group": "tintStyle",
+            "key": "miroir",
+            "name": "Miroir",
+            "desc": "Effet miroité, style affirmé.",
+            "sku": "OPT-MIROIR"
+          }
+        },
+        "tint_60": {
+          "type": "tint",
+          "settings": {
+            "name": "Gris",
+            "color": "#3d3f44"
+          }
+        },
+        "tint_61": {
+          "type": "tint",
+          "settings": {
+            "name": "Brun",
+            "color": "#5a3a22"
+          }
+        },
+        "tint_62": {
+          "type": "tint",
+          "settings": {
+            "name": "Vert G15",
+            "color": "#3c4a35"
+          }
+        },
+        "tint_63": {
+          "type": "tint",
+          "settings": {
+            "name": "Bleu",
+            "color": "#2b3f66"
+          }
+        },
+        "tint_64": {
+          "type": "tint",
+          "settings": {
+            "name": "Rose",
+            "color": "#c97f8c"
+          }
+        },
+        "tint_65": {
+          "type": "tint",
+          "settings": {
+            "name": "Jaune",
+            "color": "#d9a826"
+          }
+        }
+      },
+      "block_order": [
+        "choice_40",
+        "choice_41",
+        "choice_42",
+        "choice_43",
+        "choice_44",
+        "choice_45",
+        "choice_46",
+        "choice_47",
+        "choice_48",
+        "choice_49",
+        "choice_50",
+        "choice_51",
+        "choice_52",
+        "choice_53",
+        "choice_54",
+        "choice_55",
+        "choice_56",
+        "choice_57",
+        "choice_58",
+        "choice_59",
+        "tint_60",
+        "tint_61",
+        "tint_62",
+        "tint_63",
+        "tint_64",
+        "tint_65"
+      ]
+    }
+  },
+  "order": [
+    "configurator"
+  ]
+}

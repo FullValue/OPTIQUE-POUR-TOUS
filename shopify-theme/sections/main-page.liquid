@@ -1,0 +1,7 @@
+<div class="container{% if section.settings.wide %} wide{% endif %}">
+  {%- if section.settings.show_title -%}<header class="collection-hero"><h1 class="h1">{{ page.title | escape }}</h1></header>{%- endif -%}
+  <div class="prose rte" style="padding-bottom:80px">{{ page.content }}</div>
+</div>
+{% schema %}
+{ "name": "Contenu de la page", "settings": [ { "type": "checkbox", "id": "show_title", "label": "Afficher le titre", "default": true }, { "type": "checkbox", "id": "wide", "label": "Pleine largeur", "default": false } ] }
+{% endschema %}

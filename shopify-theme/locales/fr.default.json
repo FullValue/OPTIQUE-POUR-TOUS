@@ -1,0 +1,41 @@
+{
+  "general": {
+    "skip": "Aller au contenu",
+    "search": "Rechercher",
+    "cart": "Panier",
+    "menu": "Menu",
+    "close": "Fermer",
+    "previous": "Précédent",
+    "next": "Suivant",
+    "try_on": "Essayer",
+    "from": "À partir de"
+  },
+  "cart": {
+    "title": "Votre panier",
+    "empty": "Votre panier est vide.",
+    "checkout": "Commander",
+    "subtotal": "Sous-total",
+    "continue": "Continuer mes achats",
+    "remove": "Supprimer",
+    "frame_only": "Monture seule · verres à choisir",
+    "add_lenses": "Ajouter des verres"
+  },
+  "products": {
+    "sold_out": "Épuisé",
+    "unavailable": "Indisponible en ligne",
+    "add_frame": "Monture seule",
+    "choose_lenses": "Choisir mes verres",
+    "added": "Ajouté au panier"
+  },
+  "customer": {
+    "login": "Connexion",
+    "register": "Créer un compte",
+    "account": "Mon compte",
+    "logout": "Déconnexion",
+    "orders": "Mes commandes",
+    "addresses": "Mes adresses"
+  },
+  "newsletter": {
+    "success": "Merci ! Vous êtes inscrit·e."
+  }
+}

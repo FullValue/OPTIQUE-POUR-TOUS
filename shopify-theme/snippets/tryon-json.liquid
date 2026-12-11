@@ -1,0 +1,17 @@
+{%- comment -%} Données JSON d'un produit pour l'essayage virtuel (attribut data-product). {%- endcomment -%}
+{%- capture ci %}{% render 'color-index', product: product %}{% endcapture -%}
+{%- assign ci = ci | plus: 0 -%}
+{%- assign seen = '|' -%}
+{%- capture colors -%}
+  {%- for v in product.variants -%}
+    {%- assign cname = v.options[ci] -%}
+    {%- assign key = '|' | append: cname | append: '|' -%}
+    {%- unless seen contains key -%}
+      {%- assign seen = seen | append: cname | append: '|' -%}
+      {%- assign img = v.featured_image | default: product.featured_media.preview_image -%}
+      {%- unless seen == key %},{% endunless -%}
+      {"name":{{ cname | json }},"img":{{ img | image_url: width: 1000 | json }},"code":{{ v.sku | split: '-' | last | json }},"url":{{ v.url | json }}}
+    {%- endunless -%}
+  {%- endfor -%}
+{%- endcapture -%}
+{"id":{{ product.id }},"title":{{ product.title | json }},"url":{{ product.url | json }},"type":{{ product.type | json }},"colors":[{{ colors }}]}

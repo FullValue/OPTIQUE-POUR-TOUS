@@ -1,0 +1,57 @@
+<section class="section {{ section.settings.bg }}"{% if section.settings.anchor != blank %} id="{{ section.settings.anchor }}"{% endif %} aria-label="{{ section.settings.label | escape }}">
+  {%- if section.settings.heading != blank -%}
+    <div class="container center" style="margin-bottom:48px">
+      <h2 class="h2 reveal">{{ section.settings.heading | newline_to_br }}</h2>
+      {%- if section.settings.text != blank -%}<p class="lead reveal" style="margin:18px auto 0;max-width:720px">{{ section.settings.text | escape }}</p>{%- endif -%}
+    </div>
+  {%- endif -%}
+  <div class="container wide grid grid-{{ section.settings.columns }}">
+    {%- for block in section.blocks -%}
+      {%- assign b = block.settings -%}
+      {%- assign url = b.link | default: b.collection.url | default: '#' -%}
+      <a class="tile {{ b.style }}{% if b.small %} small-tile{% endif %} reveal" href="{{ url }}" {{ block.shopify_attributes }}>
+        {%- if b.eyebrow != blank -%}<p class="eyebrow">{{ b.eyebrow | escape }}</p>{%- endif -%}
+        <h3>{{ b.title | escape }}</h3><p>{{ b.text | escape }}</p>
+        {%- if b.button != blank -%}<div class="btns"><span class="btn small{% if b.style == 'soleil' or b.style == 'kids' or b.style == 'vue' %} dark{% endif %}">{{ b.button | escape }}</span></div>{%- endif -%}
+        <div class="tile-art{% if b.image != blank %} cover{% endif %}">
+          {%- if b.image != blank -%}
+            {{ b.image | image_url: width: 1200 | image_tag: sizes: '50vw', widths: '600, 900, 1200' }}
+          {%- elsif b.product != blank -%}
+            {% render 'product-hero-image', product: b.product, width: 900, sizes: '40vw' %}
+          {%- elsif b.collection.products.size > 0 -%}
+            {% render 'product-hero-image', product: b.collection.products.first, width: 900, sizes: '40vw' %}
+          {%- else -%}
+            <div data-frame="Carré" style="width:80%"></div>
+          {%- endif -%}
+        </div>
+      </a>
+    {%- endfor -%}
+  </div>
+</section>
+{% schema %}
+{
+  "name": "Tuiles collections",
+  "settings": [
+    { "type": "text", "id": "label", "label": "Libellé accessible", "default": "Collections" },
+    { "type": "textarea", "id": "heading", "label": "Titre (facultatif)" },
+    { "type": "text", "id": "text", "label": "Texte (facultatif)" },
+    { "type": "select", "id": "columns", "label": "Colonnes", "default": "2", "options": [ { "value": "1", "label": "1" }, { "value": "2", "label": "2" } ] },
+    { "type": "select", "id": "bg", "label": "Fond", "default": "", "options": [ { "value": "", "label": "Blanc" }, { "value": "alt", "label": "Gris clair" }, { "value": "dark", "label": "Noir" } ] }, { "type": "text", "id": "anchor", "label": "Ancre (id)", "info": "Pour les liens du type /pages/services#garanties." }
+  ],
+  "blocks": [
+    { "type": "tile", "name": "Tuile", "settings": [
+      { "type": "select", "id": "style", "label": "Ambiance", "default": "vue", "options": [ { "value": "vue", "label": "Gris" }, { "value": "soleil", "label": "Soleil" }, { "value": "dark", "label": "Nuit" }, { "value": "kids", "label": "Menthe" } ] },
+      { "type": "checkbox", "id": "small", "label": "Tuile basse", "default": false },
+      { "type": "text", "id": "eyebrow", "label": "Sur-titre" },
+      { "type": "text", "id": "title", "label": "Titre", "default": "Lunettes de vue" },
+      { "type": "text", "id": "text", "label": "Texte", "default": "Plus de 250 montures. Verres inclus." },
+      { "type": "text", "id": "button", "label": "Bouton", "default": "Découvrir" },
+      { "type": "collection", "id": "collection", "label": "Collection" },
+      { "type": "url", "id": "link", "label": "Lien (sinon la collection)" },
+      { "type": "product", "id": "product", "label": "Produit du visuel (sinon le 1er de la collection)" },
+      { "type": "image_picker", "id": "image", "label": "Ou une image plein cadre" }
+    ] }
+  ],
+  "presets": [{ "name": "Tuiles collections", "blocks": [ { "type": "tile" }, { "type": "tile", "settings": { "style": "soleil", "title": "Lunettes de soleil", "text": "UV 100 %. Disponibles à votre vue." } } ] }]
+}
+{% endschema %}

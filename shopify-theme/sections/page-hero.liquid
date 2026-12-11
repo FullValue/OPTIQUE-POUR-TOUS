@@ -1,0 +1,39 @@
+{%- assign s = section.settings -%}
+<section class="section {{ s.bg }}{% if s.align == 'center' %} center{% endif %}" style="padding-bottom:{{ s.pb }}px;{% if s.radial %}padding-top:72px;background:radial-gradient(120% 80% at 50% 0%,#fff,#f5f5f7){% endif %}"{% if s.anchor != blank %} id="{{ s.anchor }}"{% endif %}>
+  <div class="container{% if s.align != 'center' %} wide{% endif %}">
+    {%- if s.eyebrow != blank -%}<p class="eyebrow">{{ s.eyebrow | escape }}</p>{%- endif -%}
+    <{{ s.tag }} class="h1">{{ s.heading | newline_to_br }}{% if s.gradient_line != blank %}<br><span class="gradient-text">{{ s.gradient_line | escape }}</span>{% endif %}</{{ s.tag }}>
+    {%- if s.big != blank -%}<div class="big-stat gradient-text" style="margin:10px 0">{{ s.big | escape }}</div>{%- endif -%}
+    {%- if s.subheading != blank -%}<p class="h3">{{ s.subheading | escape }}</p>{%- endif -%}
+    {%- if s.text != blank -%}<div class="lead" style="margin-top:16px">{{ s.text }}</div>{%- endif -%}
+    {% render 'buttons', s: s, center: true, style: 'margin-top:28px' %}
+    {%- if s.note != blank -%}<div class="tiny" style="margin-top:20px">{{ s.note }}</div>{%- endif -%}
+    {%- if s.products != blank -%}
+      <div style="display:flex;justify-content:center;gap:4vw;margin-top:48px;flex-wrap:wrap">
+        {%- for p in s.products -%}<div class="float{% cycle '', ' d2' %}" style="width:min(420px,42vw)">{% render 'product-hero-image', product: p, width: 900, style: 'width:100%', sizes: '42vw' %}</div>{%- endfor -%}
+      </div>
+    {%- endif -%}
+  </div>
+</section>
+{% schema %}
+{
+  "name": "En-tête de page",
+  "settings": [
+    { "type": "text", "id": "eyebrow", "label": "Sur-titre" },
+    { "type": "textarea", "id": "heading", "label": "Titre", "default": "Titre de la page." },
+    { "type": "select", "id": "tag", "label": "Niveau du titre", "default": "h1", "options": [ { "value": "h1", "label": "H1" }, { "value": "h2", "label": "H2" } ] },
+    { "type": "text", "id": "gradient_line", "label": "Ligne en dégradé" },
+    { "type": "text", "id": "big", "label": "Grand chiffre (ex. 0 €)" },
+    { "type": "text", "id": "subheading", "label": "Sous-titre" },
+    { "type": "richtext", "id": "text", "label": "Texte" },
+ { "type": "header", "content": "Boutons" }, { "type": "text", "id": "btn1_label", "label": "Bouton 1", "default": "" }, { "type": "url", "id": "btn1_link", "label": "Lien 1" }, { "type": "select", "id": "btn1_style", "label": "Style 1", "default": "", "options": [ { "value": "", "label": "Bleu" }, { "value": "dark", "label": "Noir" }, { "value": "light", "label": "Blanc" }, { "value": "gray", "label": "Gris" }, { "value": "secondary", "label": "Contour" }, { "value": "ghost-light", "label": "Transparent (fond sombre)" }, { "value": "lg", "label": "Grand bleu" } ] }, { "type": "text", "id": "btn2_label", "label": "Bouton 2", "default": "" }, { "type": "url", "id": "btn2_link", "label": "Lien 2" }, { "type": "select", "id": "btn2_style", "label": "Style 2", "default": "link", "options": [ { "value": "", "label": "Bleu" }, { "value": "dark", "label": "Noir" }, { "value": "light", "label": "Blanc" }, { "value": "gray", "label": "Gris" }, { "value": "secondary", "label": "Contour" }, { "value": "ghost-light", "label": "Transparent (fond sombre)" }, { "value": "lg", "label": "Grand bleu" }, { "value": "link", "label": "Lien flèche" } ] },
+    { "type": "richtext", "id": "note", "label": "Mention" },
+    { "type": "product_list", "id": "products", "label": "Produits (visuel)", "limit": 2 },
+    { "type": "select", "id": "align", "label": "Alignement", "default": "center", "options": [ { "value": "center", "label": "Centré" }, { "value": "left", "label": "Gauche" } ] },
+    { "type": "checkbox", "id": "radial", "label": "Fond lumineux", "default": false },
+    { "type": "range", "id": "pb", "label": "Marge basse", "min": 0, "max": 120, "step": 8, "unit": "px", "default": 40 },
+    { "type": "select", "id": "bg", "label": "Fond", "default": "", "options": [ { "value": "", "label": "Blanc" }, { "value": "alt", "label": "Gris clair" }, { "value": "dark", "label": "Noir" } ] }, { "type": "text", "id": "anchor", "label": "Ancre (id)", "info": "Pour les liens du type /pages/services#garanties." }
+  ],
+  "presets": [{ "name": "En-tête de page" }]
+}
+{% endschema %}

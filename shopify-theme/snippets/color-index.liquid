@@ -1,0 +1,15 @@
+{%- comment -%} Renvoie l'index (0, 1, 2) de l'option couleur du produit (réglage « Nom(s) de l'option couleur »), 0 par défaut. {%- endcomment -%}
+{%- liquid
+  assign names = settings.color_option_names | downcase | split: ','
+  assign ci = 0
+  for option in product.options_with_values
+    assign oname = option.name | downcase | strip
+    for n in names
+      assign nn = n | strip
+      if oname == nn
+        assign ci = option.position | minus: 1
+      endif
+    endfor
+  endfor
+  echo ci
+-%}

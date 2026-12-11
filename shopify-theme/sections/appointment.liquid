@@ -1,0 +1,72 @@
+{%- assign s = section.settings -%}
+<script src="{{ 'stores.js' | asset_url }}" defer></script>
+<div class="container wide" data-rdv data-shop="{{ shop.name | escape }}" data-days="{{ s.days }}" data-note="{{ s.summary_note | escape }}">
+  {% render 'stores-json' %}
+  {%- form 'contact', id: 'rdv-form', class: 'rdv-form', novalidate: 'novalidate' -%}
+    {%- if form.posted_successfully? -%}
+      <div class="done-hero" data-rdv-done>
+        <div class="tick">{% render 'icon', name: 'check' %}</div>
+        <h1 class="h2">{{ s.success_heading | escape }}</h1>
+        <p class="lead" data-rdv-when></p>
+        <p class="muted">{{ s.success_text | escape }}</p>
+        <div class="btns center"><a class="btn" data-rdv-ics download="rendez-vous.ics" hidden>{% render 'icon', name: 'calendar' %} Ajouter à mon calendrier</a><a class="btn gray" href="{{ routes.root_url }}">Retour à l’accueil</a></div>
+      </div>
+    {%- else -%}
+      <header class="collection-hero"><p class="eyebrow">{{ s.eyebrow | escape }}</p><h1 class="h1">{{ s.heading | escape }}</h1><p class="lead" style="margin-top:10px">{{ s.text | escape }}</p></header>
+      {%- if form.errors -%}<p class="form-msg err">{{ form.errors | default_errors }}</p>{%- endif -%}
+      <div class="flow" style="padding-top:0">
+        <div class="stack" style="display:grid;gap:36px">
+          <input type="hidden" name="contact[Type]" value="Demande de rendez-vous">
+          <input type="hidden" name="contact[Magasin]" value="">
+          <input type="hidden" name="contact[Rendez-vous]" value="">
+          <input type="hidden" name="contact[Motif]" value="">
+          <input type="hidden" name="contact[body]" value="">
+          <div class="step-group"><label class="label" for="rdv-store">1. Votre magasin</label><select class="select" id="rdv-store" data-store></select></div>
+          <div class="step-group"><span class="label">2. Le motif</span>
+            <div class="options cols-2">
+              {%- for block in section.blocks -%}
+                <label class="opt" {{ block.shopify_attributes }}><input type="radio" name="motif" data-motif value="{{ block.id }}" data-name="{{ block.settings.title | escape }}"{% if forloop.first %} checked{% endif %}><span class="opt-ico">{% render 'icon', name: block.settings.icon %}</span><span class="opt-main"><b>{{ block.settings.title | escape }}</b><span>{{ block.settings.text | escape }}</span></span></label>
+              {%- endfor -%}
+            </div>
+          </div>
+          <div class="step-group"><span class="label">3. Le jour</span><div class="days" data-days role="group" aria-label="Jour"></div></div>
+          <div class="step-group"><span class="label">4. L’horaire</span><div class="slots" data-slots role="group" aria-label="Horaire"></div></div>
+          <div class="step-group"><span class="label">5. Vos coordonnées</span>
+            <div class="form-grid">
+              <div class="field"><label for="rdv-fn">Prénom</label><input class="input" id="rdv-fn" name="contact[Prénom]" autocomplete="given-name" required><span class="error">Requis.</span></div>
+              <div class="field"><label for="rdv-ln">Nom</label><input class="input" id="rdv-ln" name="contact[name]" autocomplete="family-name" required><span class="error">Requis.</span></div>
+              <div class="field"><label for="rdv-em">E-mail</label><input class="input" id="rdv-em" type="email" name="contact[email]" autocomplete="email" required><span class="error">E-mail invalide.</span></div>
+              <div class="field"><label for="rdv-tel">Téléphone</label><input class="input" id="rdv-tel" type="tel" name="contact[phone]" autocomplete="tel" required><span class="error">Requis.</span></div>
+            </div>
+          </div>
+          <button class="btn lg" type="submit" style="justify-self:start">{{ s.button | escape }}</button>
+          <p class="tiny">{{ s.legal | escape }}</p>
+        </div>
+        <aside class="summary" data-summary></aside>
+      </div>
+    {%- endif -%}
+  {%- endform -%}
+</div>
+{% schema %}
+{
+  "name": "Prise de rendez-vous",
+  "settings": [
+    { "type": "paragraph", "content": "Les demandes arrivent par e-mail (formulaire de contact Shopify). Pour un agenda synchronisé avec confirmation automatique, utilisez une app de réservation." },
+    { "type": "text", "id": "eyebrow", "label": "Sur-titre", "default": "Gratuit · sans engagement" },
+    { "type": "text", "id": "heading", "label": "Titre", "default": "Prendre rendez-vous." },
+    { "type": "text", "id": "text", "label": "Texte", "default": "Un opticien vous attend, sans file d’attente." },
+    { "type": "range", "id": "days", "label": "Jours proposés", "min": 7, "max": 28, "step": 7, "default": 14 },
+    { "type": "text", "id": "button", "label": "Bouton", "default": "Envoyer ma demande" },
+    { "type": "text", "id": "summary_note", "label": "Note du récapitulatif", "default": "Apportez votre ordonnance, votre carte Vitale, votre carte de mutuelle et vos lunettes actuelles." },
+    { "type": "text", "id": "legal", "label": "Mention", "default": "Vos coordonnées servent uniquement à organiser ce rendez-vous." },
+    { "type": "text", "id": "success_heading", "label": "Confirmation : titre", "default": "Demande envoyée !" },
+    { "type": "text", "id": "success_text", "label": "Confirmation : texte", "default": "Votre magasin vous confirme le créneau par e-mail ou SMS." }
+  ],
+  "blocks": [ { "type": "motif", "name": "Motif", "settings": [
+    { "type": "select", "id": "icon", "label": "Icône", "default": "eye", "options": [ { "value": "eye", "label": "Œil" }, { "value": "glasses", "label": "Lunettes" }, { "value": "store", "label": "Magasin" }, { "value": "refresh", "label": "SAV" }, { "value": "user", "label": "Personne" } ] },
+    { "type": "text", "id": "title", "label": "Motif", "default": "Examen de vue" },
+    { "type": "text", "id": "text", "label": "Détail", "default": "Offert · 20 min" }
+  ] } ],
+  "presets": [{ "name": "Prise de rendez-vous", "blocks": [ { "type": "motif" } ] }]
+}
+{% endschema %}

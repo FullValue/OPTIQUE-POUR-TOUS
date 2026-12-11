@@ -1,0 +1,74 @@
+{
+  "sections": {
+    "main": {
+      "type": "main-product",
+      "blocks": {
+        "perk_34": {
+          "type": "perk",
+          "settings": {
+            "icon": "bolt",
+            "text": "Prête en 10 minutes en magasin"
+          }
+        },
+        "perk_35": {
+          "type": "perk",
+          "settings": {
+            "icon": "gift",
+            "text": "Étui et lingette offerts"
+          }
+        },
+        "perk_36": {
+          "type": "perk",
+          "settings": {
+            "icon": "shield",
+            "text": "Garantie 2 ans · Retour gratuit 30 jours"
+          }
+        },
+        "perk_37": {
+          "type": "perk",
+          "settings": {
+            "icon": "euro",
+            "text": "Tiers payant et prise en charge mutuelle"
+          }
+        },
+        "tab_38": {
+          "type": "tab",
+          "settings": {
+            "title": "Nos verres",
+            "content": "<p><b>Unifocaux.</b> Pour la myopie, l’hypermétropie ou l’astigmatisme, même les fortes corrections.</p><p><b>Progressifs.</b> Une seule paire pour voir net de près comme de loin.</p><p><b>Solaires.</b> Teintés à votre vue, 100 % anti-UV.</p><p><b>Anti-lumière bleue.</b> Plus de confort sur écran.</p>",
+            "link_label": "Tout savoir sur nos verres",
+            "link": "/pages/nos-verres"
+          }
+        },
+        "tab_39": {
+          "type": "tab",
+          "settings": {
+            "title": "Livraison, retrait & retours",
+            "content": "<p>Livraison offerte en 3 à 5 jours ouvrés après fabrication, express 24 h en option. Retrait gratuit en magasin avec ajustement de la monture.</p><p>Vous changez d’avis ? Retour gratuit sous 30 jours pour les montures seules et les verres sans correction.</p>",
+            "link_label": "En savoir plus",
+            "link": "/pages/services#livraison"
+          }
+        }
+      },
+      "block_order": [
+        "perk_34",
+        "perk_35",
+        "perk_36",
+        "perk_37",
+        "tab_38",
+        "tab_39"
+      ]
+    },
+    "recos": {
+      "type": "product-recommendations",
+      "settings": {
+        "heading": "Vous aimerez aussi.",
+        "limit": 10
+      }
+    }
+  },
+  "order": [
+    "main",
+    "recos"
+  ]
+}

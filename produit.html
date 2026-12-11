@@ -1,0 +1,154 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>Monture · Optique pour tous</title>
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%231d1d1f'/%3E%3Ccircle cx='10.6' cy='16.6' r='4.6' fill='none' stroke='white' stroke-width='2'/%3E%3Ccircle cx='21.4' cy='16.6' r='4.6' fill='none' stroke='white' stroke-width='2'/%3E%3C/svg%3E">
+  <link rel="preconnect" href="https://cdn.shopify.com">
+  <link rel="stylesheet" href="assets/css/style.css?v=8">
+</head>
+<body>
+<div id="site-header"></div>
+<main id="main">
+  <div class="container wide">
+    <nav class="crumbs" aria-label="Fil d’Ariane" id="crumbs"></nav>
+    <div class="pdp" id="pdp"></div>
+  </div>
+
+  <section class="section alt" aria-labelledby="pdp-rev">
+    <div class="container wide section-head"><div><h2 class="h2" id="pdp-rev">Ils l’ont choisie.</h2><div class="rating-head" style="margin-top:12px"><span class="stars" id="stars"></span><b>4,8 / 5</b><span class="muted small">· avis clients vérifiés</span></div></div></div>
+    <div id="shelf-rev"></div>
+  </section>
+
+  <section class="section" aria-labelledby="pdp-like">
+    <div class="container wide section-head"><h2 class="h2" id="pdp-like">Vous aimerez aussi.</h2></div>
+    <div class="shelf-wrap"><div class="shelf" id="shelf-like"></div><div class="shelf-nav"><button id="like-prev" aria-label="Précédent"></button><button id="like-next" aria-label="Suivant"></button></div></div>
+  </section>
+
+  <div class="sticky-buy" id="sticky-buy" aria-hidden="true"><div class="container wide inner" id="sticky-inner"></div></div>
+</main>
+<div id="site-footer"></div>
+
+<script src="assets/js/data.js?v=5"></script>
+<script src="assets/js/catalog.js?v=5"></script>
+<script src="assets/js/frames.js?v=5"></script>
+<script src="assets/js/app.js?v=8"></script>
+<script>
+RC.boot(() => {
+  const { $, $$, icon, esc } = RC;
+  const P = RC.params();
+  const p = RC.product(P.get("id")) || RC.bestSellers("optique")[0];
+  let col = RC.colorOf(p, P.get("c"));
+  const CAT = RC.CATEGORIES[p.cat];
+  document.title = `${p.name} – ${CAT.title} ${p.shape.toLowerCase()} · Optique pour tous`;
+  $("#crumbs").innerHTML = `<a href="index.html">Accueil</a><span aria-hidden="true">›</span><a href="collection.html?c=${p.cat}">${CAT.label}</a><span aria-hidden="true">›</span><a href="collection.html?c=${p.cat}&forme=${encodeURIComponent(p.shape)}">${p.shape}</a><span aria-hidden="true">›</span><span>${esc(p.name)}</span>`;
+
+  const eligible = p.cat === "optique" || p.cat === "enfants";
+  const addDays = (d, n) => { const x = new Date(d); let k = 0; while (k < n) { x.setDate(x.getDate() + 1); if (x.getDay() !== 0 && x.getDay() !== 6) k++; } return x; };
+  const fmt = d => d.toLocaleDateString("fr-FR", { weekday: "long", day: "numeric", month: "long" });
+  const d1 = addDays(new Date(), 4), d2 = addDays(new Date(), 6);
+  const specs = (p.feats || []).map(f => f.split(/\s*:\s*/)).filter(a => a.length === 2);
+  const hasSpec = k => specs.some(([a]) => a.toLowerCase() === k);
+  if (!hasSpec("forme")) specs.unshift(["Forme", p.shape]);
+  if (!hasSpec("matière")) specs.splice(1, 0, ["Matière", p.material]);
+  specs.push(["Pour qui", p.genders.join(", ")]);
+  if (p.ref) specs.push(["Référence", p.ref]);
+
+  // disponibilité magasins (démo déterministe — à brancher sur le stock Shopify par lieu)
+  const stockFor = (s, code) => { const h = [...(s.id + p.id + code)].reduce((a, ch) => (a * 31 + ch.charCodeAt(0)) % 997, 7); return h % 7 === 0 ? "out" : h % 5 === 0 ? "low" : "in"; };
+  const country = RC.store.get("country", "FR");
+
+  $("#pdp").innerHTML = `
+    <div class="pdp-gallery">
+      <div class="pdp-stage" id="stage"></div>
+      <div class="pdp-thumbs" id="thumbs"></div>
+    </div>
+    <div class="pdp-info">
+      <div>
+        <p class="eyebrow">${p.isNew ? "Nouveau · " : ""}${CAT.label}${p.best && p.best <= 12 ? " · Meilleure vente" : ""}</p>
+        <h1 class="h1">${esc(p.name)}</h1>
+        <p class="muted" style="margin-top:6px">Monture ${p.shape.toLowerCase()} · ${p.material.toLowerCase()}</p>
+      </div>
+      <div class="pdp-price">${RC.euro(p.price)}<small>${p.cat === "blue" ? "verres anti-lumière bleue inclus" : "verres unifocaux inclus"}</small></div>
+      <div>
+        <div class="color-label">Coloris : <b id="colname"></b></div>
+        <div class="pdp-swatches" id="swatches" role="group" aria-label="Coloris"></div>
+      </div>
+      ${eligible ? `<div class="eligible-box">${icon.shield}<div><b>Éligible à l’offre 2 paires · 0 €*</b>Monture 100 % Santé avec une complémentaire responsable ou la CSS. Vision de loin, de près ou sans correction.</div></div>` : ""}
+      <div class="cta-stack">
+        <a class="btn lg block" id="cta-lenses" href="#">Choisir mes verres</a>
+        <div class="grid grid-2" style="gap:12px">
+          <button class="btn gray block" id="cta-try">${icon.camera.replace("<svg", '<svg width="18" height="18"')} Essayer virtuellement</button>
+          <button class="btn gray block" id="cta-frame">Monture seule</button>
+        </div>
+        <a class="link-arrow center" href="magasins.html" style="justify-content:center">Essayer en magasin</a>
+      </div>
+      <div class="delivery-est">${icon.truck}<span>Commandée aujourd’hui, livrée <b>entre le ${fmt(d1)} et le ${fmt(d2)}</b>. Gratuit. Ou retrait en magasin avec ajustement offert.</span></div>
+      <ul class="perks">
+        <li>${icon.bolt}<span>Prête en 10 minutes en magasin</span></li>
+        <li>${icon.gift}<span>Étui et lingette offerts</span></li>
+        <li>${icon.shield}<span>Garantie 2 ans · Retour gratuit 30 jours</span></li>
+        <li>${icon.euro}<span>Tiers payant et prise en charge mutuelle</span></li>
+      </ul>
+      <div class="accordion">
+        <div class="acc-item"><button aria-expanded="true">Description<span class="plus"></span></button><div class="acc-panel"><div><div class="acc-content"><p>${esc(RC.describe(p))}</p>${p.lensInfo ? `<p><b>Verres :</b> ${esc(p.lensInfo)}</p>` : ""}</div></div></div></div>
+        <div class="acc-item"><button aria-expanded="false">Caractéristiques<span class="plus"></span></button><div class="acc-panel"><div><div class="acc-content"><dl class="specs">${specs.map(([a, b]) => `<dt>${esc(a)}</dt><dd>${esc(b)}</dd>`).join("")}<dt>Teinte</dt><dd id="spec-color"></dd></dl></div></div></div></div>
+        <div class="acc-item"><button aria-expanded="false">Disponibilité en magasin<span class="plus"></span></button><div class="acc-panel"><div><div class="acc-content"><div class="stock-list" id="stock"></div><a class="link-arrow" href="magasins.html">Voir tous les magasins</a></div></div></div></div>
+        <div class="acc-item"><button aria-expanded="false">Nos verres<span class="plus"></span></button><div class="acc-panel"><div><div class="acc-content">${RC.LENSES.slice(0, 4).map(l => `<p><b style="color:var(--text)">${l.name}.</b> ${l.text}</p>`).join("")}<a class="link-arrow" href="verres.html">Tout savoir sur nos verres</a></div></div></div></div>
+        <div class="acc-item"><button aria-expanded="false">Livraison, retrait & retours<span class="plus"></span></button><div class="acc-panel"><div><div class="acc-content"><p>Livraison offerte en 3 à 5 jours ouvrés après fabrication, express 24 h en option. Retrait gratuit en magasin avec ajustement de la monture.</p><p>Vous changez d’avis ? Retour gratuit sous 30 jours pour les montures seules et les verres sans correction.</p><a class="link-arrow" href="services.html#livraison">En savoir plus</a></div></div></div></div>
+      </div>
+    </div>`;
+
+  function renderColor() {
+    $("#colname").textContent = col.n; $("#spec-color").textContent = col.n;
+    $("#swatches").innerHTML = p.colors.map(c => `<button aria-pressed="${c.c === col.c}" data-c="${c.c}" title="${esc(c.n)}" aria-label="${esc(c.n)}" style="background:${RC.FAMILY_HEX[c.f]} url('${RC.swatchImg(c.c)}') center/cover"></button>`).join("");
+    $$("#swatches button").forEach(b => b.onclick = () => { col = RC.colorOf(p, b.dataset.c); history.replaceState(null, "", RC.productUrl(p, col.c)); renderColor(); });
+    const imgs = col.i.length ? col.i : p.colors[0].i;
+    $("#stage").innerHTML = imgs.map((src, i) => `<div class="view${i === 0 ? " active" : ""}"><img src="${RC.img(src, 1200)}" alt="${esc(p.name)} ${esc(col.n)} – vue ${i + 1}" ${i ? 'loading="lazy"' : ""}></div>`).join("") +
+      `<button class="btn light small tryon-fab" data-tryon="${p.id}" data-color="${col.c}">${icon.camera.replace("<svg", '<svg width="16" height="16"')} Essayer sur moi</button>`;
+    $("#thumbs").innerHTML = imgs.slice(0, 4).map((src, i) => `<button class="${i === 0 ? "active" : ""}" data-v="${i}" aria-label="Vue ${i + 1}"><img src="${RC.img(src, 300)}" alt=""></button>`).join("");
+    $("#thumbs").classList.toggle("hide", imgs.length < 2);
+    $$("#thumbs button").forEach(b => b.onclick = () => {
+      $$("#thumbs button").forEach(x => x.classList.toggle("active", x === b));
+      $$("#stage .view").forEach((v, i) => v.classList.toggle("active", i === +b.dataset.v));
+    });
+    $("#cta-lenses").href = `configurateur.html?id=${encodeURIComponent(p.id)}&c=${encodeURIComponent(col.c)}`;
+    $("#cta-lenses").classList.toggle("hide", false);
+    const avail = col.a !== 0;
+    $("#cta-frame").disabled = !avail; $("#cta-frame").textContent = avail ? "Monture seule" : "Indisponible en ligne";
+    // stock magasins
+    const stores = RC.STORES.filter(s => s.country === country);
+    $("#stock").innerHTML = stores.map(s => { const st = stockFor(s, col.c); return `<div class="stock-row"><span><b>${esc(s.name)}</b>${esc(s.address)}, ${s.zip} ${esc(s.city)}</span><span class="status ${st}">${st === "in" ? "En stock" : st === "low" ? "Stock faible" : "Rupture"}</span></div>`; }).join("");
+    $("#sticky-inner").innerHTML = `<img src="${RC.img(col.i[0], 200)}" alt=""><div><div class="name">${esc(p.name)}</div><div class="meta">${esc(col.n)} · ${RC.euro(p.price)}</div></div><div class="btns"><button class="btn gray hide-sm" data-tryon="${p.id}" data-color="${col.c}">Essayer</button><a class="btn" href="configurateur.html?id=${encodeURIComponent(p.id)}&c=${encodeURIComponent(col.c)}">Choisir mes verres</a></div>`;
+  }
+  renderColor();
+  RC.accordions($("#pdp"));
+
+  $("#cta-try").onclick = () => RC.openTryOn(p.id, col.c);
+  $("#cta-frame").onclick = () => {
+    RC.cart.add({ id: p.id, color: col.c, cfg: null, price: p.price });
+    RC.toast(`${icon.check.replace("<svg", '<svg width="16" height="16"')} ${esc(p.name)} ajoutée au panier. <a href="#" onclick="RC.openCart();return false">Voir le panier</a>`);
+  };
+
+  // barre d'achat collante
+  const sticky = $("#sticky-buy"), cta = $("#cta-lenses");
+  new IntersectionObserver(([e]) => { const show = !e.isIntersecting && e.boundingClientRect.top < 0; sticky.classList.toggle("show", show); sticky.setAttribute("aria-hidden", !show); }).observe(cta);
+
+  // avis + suggestions
+  $("#stars").innerHTML = icon.star.repeat(5);
+  RC.reviewsMarquee($("#shelf-rev"));
+  const like = RC.PRODUCTS.filter(x => x !== p && x.cat === p.cat && x.avail).sort((a, b) => (b.shape === p.shape) - (a.shape === p.shape) || (b.material === p.material) - (a.material === p.material) || a.rank - b.rank).slice(0, 12);
+  $("#shelf-like").innerHTML = like.map(x => RC.card(x)).join("");
+  $("#like-prev").innerHTML = icon.left; $("#like-next").innerHTML = icon.right;
+  RC.initShelf($("#shelf-like"), $("#like-prev"), $("#like-next"));
+
+  // données structurées (SEO)
+  const ld = document.createElement("script"); ld.type = "application/ld+json";
+  ld.textContent = JSON.stringify({ "@context": "https://schema.org", "@type": "Product", name: p.name, image: p.colors.map(c => RC.img(c.i[0])), description: RC.describe(p), sku: p.ref, brand: { "@type": "Brand", name: "Optique pour tous" },
+    offers: { "@type": "AggregateOffer", priceCurrency: "EUR", lowPrice: p.price, highPrice: p.price, offerCount: p.colors.length, availability: p.avail ? "https://schema.org/InStock" : "https://schema.org/InStoreOnly" } });
+  document.head.appendChild(ld);
+});
+</script>
+</body>
+</html>

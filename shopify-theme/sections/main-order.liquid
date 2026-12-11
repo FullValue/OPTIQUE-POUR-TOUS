@@ -1,0 +1,28 @@
+<div class="container wide customer wide">
+  <p><a class="link-arrow small" href="{{ routes.account_url }}">Retour au compte</a></p>
+  <h1 class="h1">Commande {{ order.name }}</h1>
+  <p class="muted">Passée le {{ order.created_at | date: '%d/%m/%Y à %Hh%M' }}{% if order.cancelled %} · Annulée le {{ order.cancelled_at | date: '%d/%m/%Y' }}{% endif %}</p>
+  <div class="table-wrap"><table class="orders-table">
+    <thead><tr><th>Article</th><th>Prix</th><th>Qté</th><th>Total</th></tr></thead>
+    <tbody>
+      {%- for li in order.line_items -%}
+        <tr><td><b>{{ li.title }}</b>
+          {%- for p in li.properties -%}{%- assign first = p.first | slice: 0 -%}{%- if p.last != blank and first != '_' -%}<br><span class="small muted">{{ p.first }} : {% if p.last contains '/uploads/' %}<a href="{{ p.last }}" target="_blank" rel="noopener">fichier</a>{% else %}{{ p.last }}{% endif %}</span>{%- endif -%}{%- endfor -%}
+          {%- if li.fulfillment -%}<br><span class="small">Expédié {{ li.fulfillment.created_at | date: '%d/%m/%Y' }}{% if li.fulfillment.tracking_url %} · <a href="{{ li.fulfillment.tracking_url }}" target="_blank" rel="noopener">Suivre le colis</a>{% endif %}</span>{%- endif -%}
+        </td><td>{{ li.final_price | money }}</td><td>{{ li.quantity }}</td><td>{{ li.final_line_price | money }}</td></tr>
+      {%- endfor -%}
+    </tbody>
+    <tfoot>
+      <tr><td colspan="3">Sous-total</td><td>{{ order.line_items_subtotal_price | money }}</td></tr>
+      {%- for sl in order.shipping_methods -%}<tr><td colspan="3">Livraison ({{ sl.title }})</td><td>{{ sl.price | money }}</td></tr>{%- endfor -%}
+      <tr><td colspan="3"><b>Total</b></td><td><b>{{ order.total_price | money }}</b></td></tr>
+    </tfoot>
+  </table></div>
+  <div class="grid grid-2">
+    <div class="feature-card"><h3>Facturation</h3><p>Paiement : {{ order.financial_status_label }}</p>{{ order.billing_address | format_address }}</div>
+    <div class="feature-card"><h3>Livraison</h3><p>Statut : {{ order.fulfillment_status_label }}</p>{{ order.shipping_address | format_address }}</div>
+  </div>
+</div>
+{% schema %}
+{ "name": "Détail de commande" }
+{% endschema %}

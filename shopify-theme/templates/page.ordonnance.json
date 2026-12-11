@@ -1,0 +1,70 @@
+{
+  "sections": {
+    "hero": {
+      "type": "page-hero",
+      "settings": {
+        "eyebrow": "Ordonnance",
+        "heading": "Envoyer mon ordonnance.",
+        "text": "<p>Elle est vérifiée par un opticien avant toute fabrication.</p>",
+        "pb": 0
+      }
+    },
+    "ways": {
+      "type": "icon-cards",
+      "settings": {
+        "heading": "",
+        "columns": "3"
+      },
+      "blocks": {
+        "card_146": {
+          "type": "card",
+          "settings": {
+            "icon": "upload",
+            "title": "Nouvelle commande",
+            "text": "<p>Choisissez une monture puis « Choisir mes verres » : vous pouvez y importer votre ordonnance (photo ou PDF) ou saisir vos valeurs.</p>",
+            "link_label": "Choisir une monture",
+            "link": "/collections/optique"
+          }
+        },
+        "card_147": {
+          "type": "card",
+          "settings": {
+            "icon": "doc",
+            "title": "Commande déjà passée",
+            "text": "<p>Répondez à l’e-mail de confirmation de commande en joignant votre ordonnance, ou écrivez-nous ci-dessous en indiquant votre numéro de commande.</p>"
+          }
+        },
+        "card_148": {
+          "type": "card",
+          "settings": {
+            "icon": "store",
+            "title": "En magasin",
+            "text": "<p>Apportez-la directement : nous la vérifions et pouvons contrôler votre vue sur place.</p>",
+            "link_label": "Prendre rendez-vous",
+            "link": "/pages/rendez-vous"
+          }
+        }
+      },
+      "block_order": [
+        "card_146",
+        "card_147",
+        "card_148"
+      ]
+    },
+    "form": {
+      "type": "contact-form",
+      "settings": {
+        "heading": "Nous écrire",
+        "kind": "Ordonnance",
+        "subjects": "Ordonnance pour une commande, Question sur mon ordonnance, Mutuelle",
+        "bg": "alt",
+        "note": "<p>Ce formulaire ne permet pas de joindre de fichier : envoyez l’ordonnance en réponse à votre e-mail de confirmation.</p>"
+      }
+    }
+  },
+  "order": [
+    "hero",
+    "ways",
+    "form"
+  ]
+}

@@ -1,0 +1,17 @@
+{%- paginate blog.articles by 9 -%}
+<div class="container wide">
+  <header class="collection-hero"><h1 class="h1">{{ blog.title | escape }}</h1></header>
+  <div class="grid grid-3" style="padding-bottom:60px">
+    {%- for article in blog.articles -%}
+      <a class="feature-card" href="{{ article.url }}" style="padding:0;overflow:hidden">
+        {%- if article.image -%}{{ article.image | image_url: width: 800 | image_tag: loading: 'lazy', style: 'width:100%;aspect-ratio:3/2;object-fit:cover' }}{%- endif -%}
+        <div style="padding:22px;display:grid;gap:8px"><span class="tiny">{{ article.published_at | date: '%d/%m/%Y' }}</span><h3>{{ article.title | escape }}</h3><p>{{ article.excerpt_or_content | strip_html | truncatewords: 26 }}</p></div>
+      </a>
+    {%- endfor -%}
+  </div>
+  {%- if paginate.pages > 1 -%}<nav class="pagination">{%- for part in paginate.parts -%}{%- if part.is_link -%}<a href="{{ part.url }}">{{ part.title }}</a>{%- else -%}<span class="{% if part.title == paginate.current_page %}current{% endif %}">{{ part.title }}</span>{%- endif -%}{%- endfor -%}</nav>{%- endif -%}
+</div>
+{%- endpaginate -%}
+{% schema %}
+{ "name": "Blog" }
+{% endschema %}

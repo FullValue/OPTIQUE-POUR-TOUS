@@ -1,0 +1,15 @@
+{
+  "sections": {
+    "main": {
+      "type": "main-collection",
+      "settings": {
+        "per_page": 24,
+        "pills_menu": "categories",
+        "show_shapes": true
+      }
+    }
+  },
+  "order": [
+    "main"
+  ]
+}

@@ -1,0 +1,46 @@
+{%- assign s = section.settings -%}
+<section class="section {{ s.bg }}"{% if s.anchor != blank %} id="{{ s.anchor }}"{% endif %}>
+  <div class="container">
+    {%- if s.heading != blank -%}<h2 class="h2">{{ s.heading | escape }}</h2>{%- endif -%}
+    {%- if s.text != blank -%}<div class="lead rte" style="margin-top:10px">{{ s.text }}</div>{%- endif -%}
+    {%- form 'contact', id: section.id, class: 'stack', novalidate: 'novalidate' -%}
+      {%- if form.posted_successfully? -%}
+        <p class="form-msg ok" role="status" style="margin-top:20px">{{ s.success | escape }}</p>
+      {%- else -%}
+        {%- if form.errors -%}<p class="form-msg err">{{ form.errors | default_errors }}</p>{%- endif -%}
+        <input type="hidden" name="contact[Type]" value="{{ s.kind | escape }}">
+        <div class="form-grid" style="margin-top:24px">
+          <div class="field"><label for="{{ section.id }}-n">Nom</label><input class="input" id="{{ section.id }}-n" name="contact[name]" autocomplete="name" required></div>
+          <div class="field"><label for="{{ section.id }}-e">E-mail</label><input class="input" id="{{ section.id }}-e" type="email" name="contact[email]" autocomplete="email" required></div>
+          {%- if s.show_phone -%}<div class="field"><label for="{{ section.id }}-p">Téléphone</label><input class="input" id="{{ section.id }}-p" type="tel" name="contact[phone]" autocomplete="tel"></div>{%- endif -%}
+          {%- if s.show_order -%}<div class="field"><label for="{{ section.id }}-o">N° de commande</label><input class="input" id="{{ section.id }}-o" name="contact[Commande]" placeholder="#1001"></div>{%- endif -%}
+          {%- if s.subjects != blank -%}
+            <div class="field"><label for="{{ section.id }}-s">Sujet</label><select class="select" id="{{ section.id }}-s" name="contact[Sujet]">{%- assign subj = s.subjects | split: ',' -%}{%- for x in subj -%}<option>{{ x | strip | escape }}</option>{%- endfor -%}</select></div>
+          {%- endif -%}
+        </div>
+        <div class="field" style="margin-top:12px"><label for="{{ section.id }}-m">Message</label><textarea class="input" id="{{ section.id }}-m" name="contact[body]" rows="5" required></textarea></div>
+        {%- if s.note != blank -%}<div class="small muted rte">{{ s.note }}</div>{%- endif -%}
+        <button class="btn" type="submit" style="justify-self:start;margin-top:8px">{{ s.button | escape }}</button>
+      {%- endif -%}
+    {%- endform -%}
+  </div>
+</section>
+{% schema %}
+{
+  "name": "Formulaire de contact",
+  "settings": [
+    { "type": "text", "id": "heading", "label": "Titre", "default": "Nous contacter" },
+    { "type": "richtext", "id": "text", "label": "Texte" },
+    { "type": "text", "id": "kind", "label": "Type de demande (visible dans l’e-mail reçu)", "default": "Contact" },
+    { "type": "text", "id": "subjects", "label": "Sujets (séparés par des virgules)", "default": "Ma commande, Mon ordonnance, Mutuelle, Service après-vente, Autre" },
+    { "type": "checkbox", "id": "show_phone", "label": "Champ téléphone", "default": true },
+    { "type": "checkbox", "id": "show_order", "label": "Champ n° de commande", "default": true },
+    { "type": "richtext", "id": "note", "label": "Note sous le message" },
+    { "type": "text", "id": "button", "label": "Bouton", "default": "Envoyer" },
+    { "type": "text", "id": "success", "label": "Message de succès", "default": "Merci ! Nous vous répondons sous 24 h ouvrées." },
+    { "type": "select", "id": "bg", "label": "Fond", "default": "", "options": [ { "value": "", "label": "Blanc" }, { "value": "alt", "label": "Gris clair" } ] },
+    { "type": "text", "id": "anchor", "label": "Ancre (id)" }
+  ],
+  "presets": [{ "name": "Formulaire de contact" }]
+}
+{% endschema %}

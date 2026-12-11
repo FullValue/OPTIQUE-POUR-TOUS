@@ -1,0 +1,18 @@
+<div class="container customer">
+  <h1 class="h1">{{ 'customer.register' | t }}</h1>
+  {%- form 'create_customer', novalidate: 'novalidate', class: 'stack' -%}
+    {%- if form.errors -%}<div class="errors">{{ form.errors | default_errors }}</div>{%- endif -%}
+    <div class="form-grid">
+      <div class="field"><label for="rg-fn">Prénom</label><input class="input" id="rg-fn" name="customer[first_name]" autocomplete="given-name"></div>
+      <div class="field"><label for="rg-ln">Nom</label><input class="input" id="rg-ln" name="customer[last_name]" autocomplete="family-name"></div>
+    </div>
+    <div class="field"><label for="rg-em">E-mail</label><input class="input" type="email" id="rg-em" name="customer[email]" autocomplete="email" required></div>
+    <div class="field"><label for="rg-pw">Mot de passe</label><input class="input" type="password" id="rg-pw" name="customer[password]" autocomplete="new-password" required></div>
+    <label class="checkbox"><input type="checkbox" name="customer[accepts_marketing]"> Recevoir nos nouveautés par e-mail</label>
+    <button class="btn lg block" type="submit">{{ 'customer.register' | t }}</button>
+  {%- endform -%}
+  <p class="small">Déjà client ? <a href="{{ routes.account_login_url }}">{{ 'customer.login' | t }}</a></p>
+</div>
+{% schema %}
+{ "name": "Création de compte" }
+{% endschema %}

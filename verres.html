@@ -1,0 +1,68 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>Nos verres · Optique pour tous</title>
+  <meta name="description" content="Verres unifocaux, progressifs, solaires, anti-lumière bleue et myopie enfant. Traitements inclus, amincissement, teintes : tout savoir sur nos verres.">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%231d1d1f'/%3E%3Ccircle cx='10.6' cy='16.6' r='4.6' fill='none' stroke='white' stroke-width='2'/%3E%3Ccircle cx='21.4' cy='16.6' r='4.6' fill='none' stroke='white' stroke-width='2'/%3E%3C/svg%3E">
+  <link rel="stylesheet" href="assets/css/style.css?v=8">
+</head>
+<body>
+<div id="site-header"></div>
+<main id="main">
+  <section class="section center" style="padding-bottom:48px">
+    <div class="container"><p class="eyebrow">Nos verres</p><h1 class="h1">Voir net.<br>Sans voir la facture.</h1><p class="lead" style="margin-top:16px">Des verres de qualité pour toutes les corrections, avec les traitements essentiels toujours inclus.</p></div>
+  </section>
+  <section class="section" style="padding-top:0">
+    <div class="container wide">
+      <div class="lens-tabs"><div class="segmented" role="tablist" id="tabs" style="flex-wrap:wrap;justify-content:center"></div></div>
+      <div id="panels"></div>
+    </div>
+  </section>
+  <section class="section alt" id="traitements">
+    <div class="container wide">
+      <div class="section-head"><div><p class="eyebrow">Traitements</p><h2 class="h2">L’essentiel est inclus.</h2></div><a class="btn" href="configurateur.html">Configurer mes verres</a></div>
+      <div class="grid grid-3" id="treat"></div>
+    </div>
+  </section>
+  <section class="section" id="amincissement">
+    <div class="container wide">
+      <div class="section-head"><div><p class="eyebrow">Amincissement</p><h2 class="h2">Plus fins. Plus légers.</h2></div></div>
+      <div class="table-wrap"><table class="compare" id="idx"></table></div>
+    </div>
+  </section>
+</main>
+<div id="site-footer"></div>
+<script src="assets/js/data.js?v=5"></script>
+<script src="assets/js/catalog.js?v=5"></script>
+<script src="assets/js/frames.js?v=5"></script>
+<script src="assets/js/app.js?v=8"></script>
+<script>
+RC.boot(() => {
+  const { $, $$, icon } = RC;
+  const VIS = { unifocaux: ["Rond", "clear"], progressifs: ["Rectangle", "clear"], solaires: ["Aviateur", "#3d3f44"], bleue: ["Carré", "#e9eefc"], myopie: ["Ovale", "clear"] };
+  const EXTRA = {
+    unifocaux: ["Myopie, hypermétropie, astigmatisme", "Toutes les corrections, même fortes", "Lecture : privilégiez une petite monture ronde ou rectangulaire"],
+    progressifs: ["Vision de près, intermédiaire et de loin", "Champs de vision larges pour une adaptation rapide", "Fabriqués en France · 24 h pour la plupart des corrections"],
+    solaires: ["Filtre 100 % des UV", "Gris, brun, vert, bleu, rose ou jaune", "Option polarisante ou miroir"],
+    bleue: ["Confort visuel sur écran", "Avec ou sans correction", "Inclus dans l’offre 2 paires"],
+    myopie: ["Pour les enfants et adolescents", "Freine l’évolution de la myopie", "Conseils et suivi par nos opticiens"]
+  };
+  $("#tabs").innerHTML = RC.LENSES.map((l, i) => `<button role="tab" data-l="${l.id}" aria-selected="${i === 0}">${l.name}</button>`).join("");
+  $("#panels").innerHTML = RC.LENSES.map(l => `<div class="lens-panel" id="${l.id}" role="tabpanel">
+      <div class="lens-visual"><div style="width:78%">${RC.frame(VIS[l.id][0], "BLK", { material: "Acétate", lens: VIS[l.id][1], shadow: false })}</div></div>
+      <div class="stack"><p class="eyebrow">${l.short}</p><h2 class="h2">${l.name}</h2><p class="lead">${l.text}</p>
+        <ul class="feature-list" style="margin-top:8px">${EXTRA[l.id].map(t => `<li style="color:var(--text)">${icon.check}<span>${t}</span></li>`).join("")}</ul>
+        <div class="btns" style="margin-top:12px"><a class="btn" href="configurateur.html">Choisir ces verres</a><a class="link-arrow" href="collection.html?c=optique">Voir les montures</a></div></div></div>`).join("");
+  const show = id => { $$("#tabs button").forEach(b => b.setAttribute("aria-selected", b.dataset.l === id)); $$(".lens-panel").forEach(p => p.classList.toggle("active", p.id === id)); };
+  $$("#tabs button").forEach(b => b.onclick = () => { show(b.dataset.l); history.replaceState(null, "", "#" + b.dataset.l); });
+  const h = location.hash.slice(1); show(RC.LENSES.some(l => l.id === h) ? h : "unifocaux");
+  if (RC.LENSES.some(l => l.id === h)) setTimeout(() => $(".lens-tabs").scrollIntoView({ behavior: "smooth" }), 200);
+  $("#treat").innerHTML = RC.CONFIG.treatments.map(t => `<div class="feature-card reveal" style="background:#fff"><div class="ico">${t.included ? icon.check : icon.sparkle}</div><h3 class="h4">${t.name}</h3><p>${t.desc}</p><b style="color:${t.included ? "var(--green)" : "var(--text)"}">${t.included ? "Inclus" : "+ " + RC.euro(t.price)}</b></div>`).join("") +
+    `<div class="feature-card reveal" style="background:#fff"><div class="ico">${icon.lens}</div><h3 class="h4">Photochromiques</h3><p>Clairs à l’intérieur, teintés au soleil.</p><b>+ ${RC.euro(39)}</b></div>`;
+  $("#idx").innerHTML = `<thead><tr><th>Indice</th><th>Correction conseillée</th><th>Épaisseur relative</th><th>Supplément</th></tr></thead><tbody>${RC.CONFIG.index.map(i => `<tr><td><b>${i.name}</b></td><td>${i.desc}</td><td><span class="thickness" style="height:auto;justify-content:center"><i style="height:${Math.round(40 * i.thick)}px"></i></span></td><td>${i.price ? "+ " + RC.euro(i.price) : '<span class="yes">Inclus</span>'}</td></tr>`).join("")}</tbody>`;
+});
+</script>
+</body>
+</html>

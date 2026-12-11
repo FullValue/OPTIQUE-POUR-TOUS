@@ -1,0 +1,168 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>Montures · Optique pour tous</title>
+  <meta name="description" content="Toutes nos montures optiques et solaires, de 15 € à 100 €, verres inclus. Filtrez par forme, couleur, matière, prix et genre.">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%231d1d1f'/%3E%3Ccircle cx='10.6' cy='16.6' r='4.6' fill='none' stroke='white' stroke-width='2'/%3E%3Ccircle cx='21.4' cy='16.6' r='4.6' fill='none' stroke='white' stroke-width='2'/%3E%3C/svg%3E">
+  <link rel="preconnect" href="https://cdn.shopify.com">
+  <link rel="stylesheet" href="assets/css/style.css?v=8">
+</head>
+<body class="page-shop">
+<div id="site-header"></div>
+<main id="main">
+  <div class="container wide">
+    <nav class="crumbs" aria-label="Fil d’Ariane"><a href="index.html">Accueil</a><span aria-hidden="true">›</span><span id="crumb-cat">Montures</span></nav>
+    <header class="collection-hero">
+      <p class="eyebrow muted" id="col-eyebrow">Tous les regards</p>
+      <h1 class="h1" id="col-title">Montures</h1>
+      <p class="lead" id="col-lead" style="margin-top:10px"></p>
+      <div class="cat-pills" id="cat-pills"></div>
+      <div class="shape-nav" id="shape-nav" aria-label="Par forme"></div>
+    </header>
+  </div>
+
+  <div class="toolbar">
+    <div class="container wide toolbar-inner">
+      <span class="count" id="count" aria-live="polite"></span>
+      <div class="active-filters" id="active-filters"></div>
+      <button class="btn gray small" id="open-filters">Filtrer</button>
+      <label class="sr-only" for="sort">Trier par</label>
+      <select class="select" id="sort">
+        <option value="ventes">Meilleures ventes</option>
+        <option value="nouveautes">Nouveautés</option>
+        <option value="prix-asc">Prix croissant</option>
+        <option value="prix-desc">Prix décroissant</option>
+        <option value="az">Nom A → Z</option>
+      </select>
+    </div>
+  </div>
+
+  <div class="container wide">
+    <div class="product-grid" id="grid"></div>
+    <div class="center" style="padding-bottom:80px"><button class="btn secondary" id="more">Voir plus de montures</button></div>
+  </div>
+
+  <aside class="drawer filter-panel" id="filter-drawer" aria-label="Filtres" aria-hidden="true">
+    <div class="drawer-head"><h3>Filtrer</h3><button class="close-btn" id="close-filters" aria-label="Fermer"></button></div>
+    <div class="drawer-body" id="filter-body"></div>
+    <div class="drawer-foot"><button class="btn block" id="apply-filters">Voir les résultats</button><button class="btn gray block" id="reset-filters">Tout effacer</button></div>
+  </aside>
+</main>
+<div id="site-footer"></div>
+
+<script src="assets/js/data.js?v=5"></script>
+<script src="assets/js/catalog.js?v=5"></script>
+<script src="assets/js/frames.js?v=5"></script>
+<script src="assets/js/app.js?v=8"></script>
+<script>
+RC.boot(() => {
+  const { $, $$ } = RC;
+  const PAGE = 24;
+  const P = RC.params();
+  const state = {
+    c: P.get("c") || "", q: P.get("q") || "",
+    genre: P.getAll("genre"), forme: P.getAll("forme"), couleur: P.getAll("couleur"), matiere: P.getAll("matiere"),
+    min: P.get("min") || "", max: P.get("max") || "", tri: P.get("tri") || "ventes", dispo: P.get("dispo") === "1", page: 1
+  };
+  const CAT = RC.CATEGORIES[state.c];
+
+  /* En-tête */
+  const title = state.q ? `« ${RC.esc(state.q)} »` : CAT ? CAT.title : "Toutes les montures";
+  $("#col-title").innerHTML = title;
+  $("#crumb-cat").textContent = state.q ? "Recherche" : CAT ? CAT.label : "Montures";
+  $("#col-lead").textContent = state.q ? "Résultats de votre recherche." : CAT ? CAT.lead : "Optique, solaire, enfants : toutes nos montures, verres inclus.";
+  $("#col-eyebrow").textContent = state.genre.length === 1 ? (state.genre[0] === "Femme" ? "Pour elle" : state.genre[0] === "Homme" ? "Pour lui" : "Pour les enfants") : "Tous les regards";
+  document.title = `${state.q ? "Recherche" : CAT ? CAT.title : "Montures"} · Optique pour tous`;
+  $("#cat-pills").innerHTML = [["", "Tout"], ["optique", "Optique"], ["solaire", "Solaire"], ["blue", "Lumière bleue"], ["enfants", "Enfants"], ["sport", "Sport"]]
+    .map(([k, l]) => `<a class="pill${state.c === k && !state.q ? " active" : ""}" href="collection.html${k ? "?c=" + k : ""}">${l}</a>`).join("");
+
+  const base = () => RC.PRODUCTS.filter(p => (!state.c || p.cat === state.c) && (!state.q || RC.search(state.q).includes(p)));
+  const shapesHere = RC.SHAPES.filter(s => base().some(p => p.shape === s));
+  $("#shape-nav").innerHTML = shapesHere.map(s => `<a class="shape-chip${state.forme.length === 1 && state.forme[0] === s ? " active" : ""}" href="#" data-shape="${s}">${RC.frame(s, "BLK", { material: s === "Aviateur" ? "Métal" : "Acétate", lens: state.c === "solaire" ? "sun" : "clear", shadow: false })}${s}</a>`).join("");
+  $$("[data-shape]").forEach(a => a.onclick = e => { e.preventDefault(); state.forme = state.forme.length === 1 && state.forme[0] === a.dataset.shape ? [] : [a.dataset.shape]; $$("[data-shape]").forEach(x => x.classList.toggle("active", state.forme[0] === x.dataset.shape)); update(); });
+
+  /* Filtrage */
+  const apply = (list, skip) => list.filter(p =>
+    (skip === "genre" || !state.genre.length || state.genre.some(g => p.genders.includes(g))) &&
+    (skip === "forme" || !state.forme.length || state.forme.includes(p.shape)) &&
+    (skip === "matiere" || !state.matiere.length || state.matiere.includes(p.material)) &&
+    (skip === "couleur" || !state.couleur.length || p.colors.some(c => state.couleur.includes(c.f))) &&
+    (!state.min || p.price >= +state.min) && (!state.max || p.price <= +state.max) &&
+    (!state.dispo || p.avail));
+  const sorters = {
+    ventes: (a, b) => (a.best || 999) - (b.best || 999) || a.rank - b.rank || (b.avail - a.avail),
+    nouveautes: (a, b) => b.isNew - a.isNew || a.rank - b.rank,
+    "prix-asc": (a, b) => a.price - b.price, "prix-desc": (a, b) => b.price - a.price,
+    az: (a, b) => a.name.localeCompare(b.name, "fr")
+  };
+
+  const grid = $("#grid"), more = $("#more");
+  function update(keepPage) {
+    if (!keepPage) state.page = 1;
+    const list = apply(base()).sort(sorters[state.tri] || sorters.ventes);
+    $("#count").textContent = `${list.length} monture${list.length > 1 ? "s" : ""}`;
+    grid.innerHTML = list.length ? list.slice(0, state.page * PAGE).map(p => RC.card(p, { color: state.couleur.length ? (p.colors.find(c => state.couleur.includes(c.f)) || {}).c : null })).join("")
+      : `<div class="no-results"><h3 class="h3">Aucune monture ne correspond.</h3><p class="muted">Essayez d’enlever un filtre ou une autre forme.</p><button class="btn" id="nr-reset">Effacer les filtres</button></div>`;
+    const nr = $("#nr-reset"); if (nr) nr.onclick = reset;
+    more.classList.toggle("hide", list.length <= state.page * PAGE);
+    more.textContent = `Voir plus de montures (${list.length - state.page * PAGE})`;
+    // filtres actifs
+    const act = [];
+    ["genre", "forme", "couleur", "matiere"].forEach(k => state[k].forEach(v => act.push([k, v, v])));
+    if (state.min || state.max) act.push(["prix", "", `${state.min || 0} € – ${state.max || "∞"} €`]);
+    if (state.dispo) act.push(["dispo", "", "Disponibles en ligne"]);
+    $("#active-filters").innerHTML = act.map(([k, v, l]) => `<button class="pill" data-rm="${k}" data-v="${RC.esc(v)}">${RC.esc(l)} <span class="x" aria-hidden="true">×</span><span class="sr-only">Retirer</span></button>`).join("");
+    $$("#active-filters [data-rm]").forEach(b => b.onclick = () => {
+      const k = b.dataset.rm; if (k === "prix") { state.min = state.max = ""; } else if (k === "dispo") state.dispo = false; else state[k] = state[k].filter(x => x !== b.dataset.v);
+      if (k === "forme") $$("[data-shape]").forEach(x => x.classList.toggle("active", state.forme.length === 1 && state.forme[0] === x.dataset.shape));
+      update(); renderFilters();
+    });
+    // URL partageable
+    const u = new URLSearchParams();
+    if (state.c) u.set("c", state.c); if (state.q) u.set("q", state.q);
+    ["genre", "forme", "couleur", "matiere"].forEach(k => state[k].forEach(v => u.append(k, v)));
+    if (state.min) u.set("min", state.min); if (state.max) u.set("max", state.max); if (state.tri !== "ventes") u.set("tri", state.tri); if (state.dispo) u.set("dispo", "1");
+    history.replaceState(null, "", "collection.html" + (u.toString() ? "?" + u : ""));
+    RC.reveal();
+  }
+  more.onclick = () => { state.page++; update(true); };
+  const sort = $("#sort"); sort.value = state.tri; sort.onchange = () => { state.tri = sort.value; update(); };
+
+  /* Panneau filtres */
+  const drawer = $("#filter-drawer");
+  $("#close-filters").innerHTML = RC.icon.close;
+  const count = (k, v) => apply(base(), k).filter(p => k === "genre" ? p.genders.includes(v) : k === "forme" ? p.shape === v : k === "matiere" ? p.material === v : p.colors.some(c => c.f === v)).length;
+  function group(k, title, values, sw) {
+    const vals = values.map(v => [v, count(k, v)]).filter(([v, n]) => n || state[k].includes(v));
+    if (!vals.length) return "";
+    return `<div class="filter-group"><h4>${title}${state[k].length ? `<button data-clear="${k}">Effacer</button>` : ""}</h4><div class="chips">${vals.map(([v, n]) =>
+      `<label class="chip"><input type="checkbox" data-k="${k}" value="${RC.esc(v)}" ${state[k].includes(v) ? "checked" : ""}>${sw ? `<span class="sw" style="background:${RC.FAMILY_HEX[v]}"></span>` : ""}${RC.esc(v)} <span class="n">${n}</span></label>`).join("")}</div></div>`;
+  }
+  function renderFilters() {
+    const prices = base().map(p => p.price);
+    $("#filter-body").innerHTML =
+      group("genre", "Genre", ["Femme", "Homme", "Enfant"]) +
+      group("forme", "Forme", RC.SHAPES) +
+      group("couleur", "Couleur", Object.keys(RC.FAMILY_HEX), true) +
+      group("matiere", "Matière", RC.MATERIALS) +
+      `<div class="filter-group"><h4>Prix</h4><div class="range-row"><input class="input" type="number" inputmode="numeric" min="0" id="pmin" placeholder="${Math.min(...prices) || 0} €" value="${state.min}" aria-label="Prix minimum"><span>–</span><input class="input" type="number" inputmode="numeric" id="pmax" placeholder="${Math.max(...prices) || 100} €" value="${state.max}" aria-label="Prix maximum"></div></div>` +
+      `<div class="filter-group"><label class="checkbox"><input type="checkbox" id="dispo" ${state.dispo ? "checked" : ""}> Uniquement les montures disponibles en ligne</label></div>`;
+    $$("#filter-body [data-k]").forEach(i => i.onchange = () => { const k = i.dataset.k; state[k] = i.checked ? [...state[k], i.value] : state[k].filter(x => x !== i.value); update(); renderFilters(); });
+    $$("#filter-body [data-clear]").forEach(b => b.onclick = () => { state[b.dataset.clear] = []; update(); renderFilters(); });
+    $("#pmin").onchange = e => { state.min = e.target.value; update(); };
+    $("#pmax").onchange = e => { state.max = e.target.value; update(); };
+    $("#dispo").onchange = e => { state.dispo = e.target.checked; update(); renderFilters(); };
+    $("#apply-filters").textContent = `Voir les ${apply(base()).length} résultats`;
+  }
+  const openF = () => { renderFilters(); drawer.classList.add("show"); drawer.setAttribute("aria-hidden", "false"); $("#overlay").classList.add("show"); document.body.classList.add("no-scroll"); };
+  const closeF = () => { drawer.classList.remove("show"); drawer.setAttribute("aria-hidden", "true"); RC.closeAll(); };
+  function reset() { Object.assign(state, { genre: [], forme: [], couleur: [], matiere: [], min: "", max: "", dispo: false }); $$("[data-shape]").forEach(x => x.classList.remove("active")); update(); renderFilters(); }
+  $("#open-filters").onclick = openF; $("#close-filters").onclick = closeF; $("#apply-filters").onclick = closeF; $("#reset-filters").onclick = reset;
+  $("#overlay").addEventListener("click", closeF);
+  update();
+});
+</script>
+</body>
+</html>

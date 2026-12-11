@@ -1,0 +1,326 @@
+{
+  "sections": {
+    "subnav": {
+      "type": "subnav",
+      "settings": {
+        "title": "L’offre 2 paires",
+        "btn_label": "Trouver mon magasin",
+        "btn_link": "/pages/magasins"
+      },
+      "blocks": {
+        "link_79": {
+          "type": "link",
+          "settings": {
+            "label": "Ce qui est inclus",
+            "link": "/pages/offre-2-paires#offre"
+          }
+        },
+        "link_80": {
+          "type": "link",
+          "settings": {
+            "label": "Deux styles",
+            "link": "/pages/offre-2-paires#styles"
+          }
+        },
+        "link_81": {
+          "type": "link",
+          "settings": {
+            "label": "Comment ça marche",
+            "link": "/pages/offre-2-paires#etapes"
+          }
+        },
+        "link_82": {
+          "type": "link",
+          "settings": {
+            "label": "Questions",
+            "link": "/pages/offre-2-paires#questions"
+          }
+        }
+      },
+      "block_order": [
+        "link_79",
+        "link_80",
+        "link_81",
+        "link_82"
+      ]
+    },
+    "hero": {
+      "type": "page-hero",
+      "settings": {
+        "eyebrow": "Offre exceptionnelle",
+        "heading": "2 paires de lunettes,",
+        "big": "0 €",
+        "subheading": "de reste à charge*",
+        "text": "<p>Tout est inclus. <b>Montures, verres et options.</b></p>",
+        "btn1_label": "Trouver mon magasin",
+        "btn1_link": "/pages/magasins",
+        "btn1_style": "lg",
+        "btn2_label": "Choisir mes montures en ligne",
+        "btn2_link": "/collections/optique?offre=1",
+        "btn2_style": "secondary",
+        "note": "<p>* Avec le 100 % Santé, une complémentaire responsable ou la CSS et des droits au renouvellement ouverts. Éligibilité vérifiée sur ordonnance. <a href=\"#conditions\">Voir les conditions</a></p>",
+        "products": [
+          "thi",
+          "mattia"
+        ],
+        "radial": true,
+        "pb": 72
+      }
+    },
+    "included": {
+      "type": "icon-cards",
+      "settings": {
+        "eyebrow": "Montures, verres et options",
+        "heading": "Et oui, tout est inclus.",
+        "center": true,
+        "columns": "3",
+        "bg": "alt",
+        "anchor": "offre",
+        "pills": "Anti-rayures, Anti-reflets, Anti-salissures, Anti-lumière bleue, Photochromique, Solaire à votre vue"
+      },
+      "blocks": {
+        "card_83": {
+          "type": "card",
+          "settings": {
+            "icon": "glasses",
+            "title": "Toutes les montures du magasin",
+            "text": "<p>Plus de 400 modèles au choix, optique comme solaire.</p>"
+          }
+        },
+        "card_84": {
+          "type": "card",
+          "settings": {
+            "icon": "eye",
+            "title": "Verres à votre vue",
+            "text": "<p>Pour vos deux paires de lunettes, quelle que soit votre correction.</p>"
+          }
+        },
+        "card_85": {
+          "type": "card",
+          "settings": {
+            "icon": "sparkle",
+            "title": "Toutes les options",
+            "text": "<p>Les traitements qui coûtent cher ailleurs, inclus ici.</p>"
+          }
+        }
+      },
+      "block_order": [
+        "card_83",
+        "card_84",
+        "card_85"
+      ]
+    },
+    "conditions": {
+      "type": "rich-text",
+      "settings": {
+        "heading": "0 € de reste à charge : comment ça marche ?",
+        "lead": false,
+        "align": "left",
+        "bg": "alt",
+        "anchor": "conditions",
+        "text": "<p>Avec une complémentaire santé responsable ou la Complémentaire santé solidaire, et des droits au renouvellement ouverts, vous pouvez bénéficier de l’offre. Votre opticien vérifie votre éligibilité au 100 % Santé et vous remet un devis avant votre choix. Votre devis distingue la prise en charge et les avantages commerciaux de l’offre.</p>"
+      }
+    },
+    "styles": {
+      "type": "collection-tiles",
+      "settings": {
+        "heading": "Deux paires.\nDeux façons d’être vous.",
+        "text": "Une forme discrète pour tous les jours, une monture qui affirme votre style. Essayez, comparez et choisissez vos deux coups de cœur.",
+        "anchor": "styles"
+      },
+      "blocks": {
+        "tile_86": {
+          "type": "tile",
+          "settings": {
+            "style": "vue",
+            "title": "L’ovale, tout en douceur",
+            "text": "Des lignes arrondies, faciles à porter.",
+            "button": "Découvrir THI",
+            "link": "/products/thi",
+            "product": "thi"
+          }
+        },
+        "tile_87": {
+          "type": "tile",
+          "settings": {
+            "style": "kids",
+            "title": "Le carré, du caractère",
+            "text": "Une forme affirmée pour changer d’allure.",
+            "button": "Découvrir MATTIA",
+            "link": "/products/mattia",
+            "product": "mattia"
+          }
+        }
+      },
+      "block_order": [
+        "tile_86",
+        "tile_87"
+      ]
+    },
+    "steps": {
+      "type": "numbered-steps",
+      "settings": {
+        "heading": "Comment profiter de l’offre ?",
+        "text": "En magasin ou à distance, avec un opticien à vos côtés.",
+        "anchor": "etapes",
+        "btn1_label": "Venir les essayer",
+        "btn1_link": "/pages/magasins",
+        "btn1_style": "",
+        "btn2_label": "Commencer en ligne",
+        "btn2_link": "/collections/optique?offre=1",
+        "btn2_style": "secondary",
+        "bg": "alt"
+      },
+      "blocks": {
+        "step_88": {
+          "type": "step",
+          "settings": {
+            "title": "Vos droits, vérifiés.",
+            "text": "<p>Apportez ou envoyez votre ordonnance et votre carte de mutuelle. Nous vérifions votre prise en charge et vous expliquons l’offre adaptée.</p>"
+          }
+        },
+        "step_89": {
+          "type": "step",
+          "settings": {
+            "title": "Trouvez votre duo.",
+            "text": "<p>Essayez vos modèles préférés en magasin ou virtuellement. Deux formes, deux couleurs : composez les deux styles qui vous ressemblent.</p>"
+          }
+        },
+        "step_90": {
+          "type": "step",
+          "settings": {
+            "title": "Des lunettes faites pour vous.",
+            "text": "<p>Votre opticien confirme le devis et le délai. Prêtes en 10 minutes en magasin, ou livrées chez vous.</p>"
+          }
+        }
+      },
+      "block_order": [
+        "step_88",
+        "step_89",
+        "step_90"
+      ]
+    },
+    "visit": {
+      "type": "store-hero",
+      "settings": {
+        "eyebrow": "Votre visite en magasin",
+        "heading": "Venez comme vous êtes. On s’occupe de vos lunettes.",
+        "text": "Prenez le temps d’essayer vos montures. Nous vous conseillons sur les formes et les verres, puis ajustons vos lunettes.",
+        "btn1_label": "Trouver mon magasin",
+        "btn1_link": "/pages/magasins",
+        "btn1_style": "",
+        "btn2_style": "link",
+        "visual": "list",
+        "list_heading": "À glisser dans votre sac"
+      },
+      "blocks": {
+        "list_item_91": {
+          "type": "list_item",
+          "settings": {
+            "text": "Votre ordonnance et vos lunettes actuelles"
+          }
+        },
+        "list_item_92": {
+          "type": "list_item",
+          "settings": {
+            "text": "Votre carte Vitale et votre carte de mutuelle"
+          }
+        },
+        "list_item_93": {
+          "type": "list_item",
+          "settings": {
+            "text": "Vos envies : une paire discrète, une audacieuse, ou des solaires à votre vue"
+          }
+        }
+      },
+      "block_order": [
+        "list_item_91",
+        "list_item_92",
+        "list_item_93"
+      ]
+    },
+    "faq": {
+      "type": "faq",
+      "settings": {
+        "heading": "Les réponses à vos questions.",
+        "anchor": "questions"
+      },
+      "blocks": {
+        "qa_94": {
+          "type": "qa",
+          "settings": {
+            "question": "Le 0 € de reste à charge, pour qui ?",
+            "answer": "<p>Pour les bénéficiaires d’une complémentaire santé responsable ou de la Complémentaire santé solidaire, avec des droits au renouvellement ouverts et une prescription valide. L’équipement éligible relève de la classe A du 100 % Santé. Votre opticien vérifie votre situation avant votre choix.</p>"
+          }
+        },
+        "qa_95": {
+          "type": "qa",
+          "settings": {
+            "question": "Que comprend l’offre ?",
+            "answer": "<p>Deux paires de lunettes, avec toutes les montures du magasin au choix et des verres à votre vue. Anti-rayures, anti-reflets, anti-salissures, anti-lumière bleue, photochromique et solaire à votre vue sont inclus.</p>"
+          }
+        },
+        "qa_96": {
+          "type": "qa",
+          "settings": {
+            "question": "Puis-je en profiter en commandant en ligne ?",
+            "answer": "<p>Oui, vous pouvez tout préparer en ligne : choisissez vos deux montures, sélectionnez « Offre 2 paires » dans le configurateur de verres, ajoutez votre ordonnance et votre mutuelle, puis validez votre demande. Rien à payer en ligne : votre magasin vérifie vos droits, vous appelle, et vous finalisez sur place avec votre carte Vitale.</p>"
+          }
+        },
+        "qa_97": {
+          "type": "qa",
+          "settings": {
+            "question": "Que dois-je apporter en magasin ?",
+            "answer": "<p>Votre ordonnance, votre carte Vitale, votre carte de mutuelle et vos lunettes actuelles. Le tiers payant vous évite d’avancer les montants pris en charge lorsque les accords le permettent.</p>"
+          }
+        },
+        "qa_98": {
+          "type": "qa",
+          "settings": {
+            "question": "Tous les combien puis-je renouveler mes lunettes ?",
+            "answer": "<p>À partir de 16 ans, le renouvellement pris en charge intervient généralement tous les 2 ans, plus tôt si votre vue a changé et que les critères réglementaires sont remplis. Des règles particulières s’appliquent aux enfants.</p>"
+          }
+        },
+        "qa_99": {
+          "type": "qa",
+          "settings": {
+            "question": "Puis-je faire vérifier ma vue sur place ?",
+            "answer": "<p>Oui, un examen de vue non médical est proposé gratuitement par nos opticiens. Il ne remplace pas une consultation ophtalmologique.</p>"
+          }
+        }
+      },
+      "block_order": [
+        "qa_94",
+        "qa_95",
+        "qa_96",
+        "qa_97",
+        "qa_98",
+        "qa_99"
+      ]
+    },
+    "cta": {
+      "type": "rich-text",
+      "settings": {
+        "heading": "Votre duo vous attend.",
+        "text": "<p>Nous vérifions votre prise en charge et vous aidons à choisir vos deux styles.</p>",
+        "btn1_label": "Trouver mon magasin",
+        "btn1_link": "/pages/magasins",
+        "btn1_style": "lg",
+        "btn2_label": "Prendre rendez-vous",
+        "btn2_link": "/pages/rendez-vous",
+        "btn2_style": "secondary"
+      }
+    }
+  },
+  "order": [
+    "subnav",
+    "hero",
+    "included",
+    "conditions",
+    "styles",
+    "steps",
+    "visit",
+    "faq",
+    "cta"
+  ]
+}

@@ -1,0 +1,116 @@
+{%- comment -%}
+  Lignes du panier, groupées par paire : une monture + ses options de verres
+  (produits de type « Option verres » reliés par la propriété _bundle).
+  Utilisé par le tiroir panier et la page panier.
+{%- endcomment -%}
+{%- assign opt_type = settings.option_product_type -%}
+{%- assign req_type = settings.request_product_type -%}
+{%- assign req_count = 0 -%}
+{%- assign paid_count = 0 -%}
+{%- for item in cart.items -%}
+  {%- if item.product.type == req_type -%}{%- assign req_count = req_count | plus: item.quantity -%}{%- elsif item.product.type != opt_type -%}{%- assign paid_count = paid_count | plus: 1 -%}{%- endif -%}
+{%- endfor -%}
+{%- if req_count > 0 -%}
+  <div class="eligible-box cart-offer">
+    {% render 'icon', name: 'euro' %}
+    <div><b>Demande offre 2 paires · {{ req_count }} paire{% if req_count > 1 %}s{% endif %}</b><br>
+      Rien à payer en ligne pour ces paires : validez votre demande, votre magasin vérifie vos droits puis vous appelle pour finaliser sur place.
+      {%- if req_count < 2 %} <a href="{{ routes.all_products_collection_url }}">Ajouter ma 2e paire</a>{% endif -%}
+      {%- if paid_count > 0 %}<br><span class="muted">Les autres articles du panier seront payés normalement.</span>{% endif -%}
+    </div>
+  </div>
+{%- endif -%}
+{%- for item in cart.items -%}
+  {%- if item.product.type == opt_type -%}{%- continue -%}{%- endif -%}
+  {%- if item.product.type == req_type -%}
+    {%- liquid
+      assign frame_url = item.properties['_frame_url'] | default: item.url
+      assign sep = '?'
+      if frame_url contains '?'
+        assign sep = '&'
+      endif
+    -%}
+    <div class="line-item request">
+      <a class="thumb" href="{{ frame_url }}">{%- if item.properties['_img'] != blank -%}<img src="{{ item.properties['_img'] }}" alt="" loading="lazy" width="240" height="160">{%- endif -%}</a>
+      <div>
+        <h4><a href="{{ frame_url }}">{{ item.properties['Monture'] | split: ' (' | first | escape }}</a></h4>
+        <div class="opts">Offre 2 paires 100 % Santé{% if item.properties['Paire'] != blank %} · paire {{ item.properties['Paire'] | escape }}{% endif %}
+          <ul>
+            {%- for p in item.properties -%}
+              {%- assign first = p.first | slice: 0 -%}
+              {%- if p.last == blank or first == '_' or p.first == 'Monture' or p.first == 'Paire' -%}{%- continue -%}{%- endif -%}
+              <li>{{ p.first | escape }} :
+                {%- if p.last contains '/uploads/' or p.last contains 'cdn.shopify.com' -%}<a href="{{ p.last }}" target="_blank" rel="noopener">fichier joint</a>{%- else %} {{ p.last | escape }}{%- endif -%}
+              </li>
+            {%- endfor -%}
+          </ul>
+        </div>
+        <a class="remove" href="{{ frame_url }}{{ sep }}view=configurateur&mode=offre&replace={{ item.key | url_encode }}{% if item.properties['_cfg'] != blank %}&cfg={{ item.properties['_cfg'] | url_encode }}{% endif %}">Modifier</a>
+        <button type="button" class="remove" data-remove data-keys="{{ item.key }}">{{ 'cart.remove' | t }}</button>
+      </div>
+      <div class="price">0 €<span class="muted">*</span></div>
+    </div>
+    {%- continue -%}
+  {%- endif -%}
+  {%- liquid
+    assign bundle = item.properties['_bundle']
+    assign keys = item.key
+    assign line_total = item.final_line_price
+    assign opt_lines = ''
+    if bundle != blank
+      for o in cart.items
+        if o.product.type == opt_type and o.properties['_bundle'] == bundle
+          assign keys = keys | append: ',' | append: o.key
+          assign line_total = line_total | plus: o.final_line_price
+          capture l
+            echo '<li>+ ' | append: o.variant.title | append: ' <span class="muted">' | append: o.final_line_price | money | append: '</span></li>'
+          endcapture
+          assign opt_lines = opt_lines | append: l
+        endif
+      endfor
+    endif
+    assign img_class = 'photo'
+    assign src = item.image | image_url: width: 10
+    if src contains '.png'
+      assign img_class = ''
+    endif
+  -%}
+  <div class="line-item{% if bundle != blank %} bundle{% endif %}">
+    <a class="thumb" href="{{ item.url }}">{%- if item.image -%}{{ item.image | image_url: width: 240 | image_tag: alt: item.product.title, loading: 'lazy', class: img_class }}{%- endif -%}</a>
+    <div>
+      <h4><a href="{{ item.url }}">{{ item.product.title | escape }}</a></h4>
+      <div class="opts">
+        {{ item.product.type | escape }}{% unless item.variant.title == 'Default Title' %} · {{ item.variant.title | escape }}{% endunless %}
+        {%- if bundle == blank -%}
+          <br>{{ 'cart.frame_only' | t }}
+        {%- endif -%}
+        <ul>
+          {%- for p in item.properties -%}
+            {%- assign first = p.first | slice: 0 -%}
+            {%- if p.last == blank or first == '_' -%}{%- continue -%}{%- endif -%}
+            <li>{{ p.first | escape }} :
+              {%- if p.last contains '/uploads/' or p.last contains 'cdn.shopify.com' -%}
+                <a href="{{ p.last }}" target="_blank" rel="noopener">fichier joint</a>
+              {%- else %} {{ p.last | escape }}{%- endif -%}
+            </li>
+          {%- endfor -%}
+          {{ opt_lines }}
+        </ul>
+      </div>
+      <div class="qty">
+        <button type="button" aria-label="Diminuer" data-qty="-1" data-current="{{ item.quantity }}" data-keys="{{ keys }}">−</button>
+        <span>{{ item.quantity }}</span>
+        <button type="button" aria-label="Augmenter" data-qty="1" data-current="{{ item.quantity }}" data-keys="{{ keys }}">+</button>
+      </div>
+      {%- if item.product.template_suffix != 'option' -%}
+        {%- capture edit_url -%}{{ item.url }}&view=configurateur&replace={{ keys | url_encode }}{% if item.properties['_cfg'] != blank %}&cfg={{ item.properties['_cfg'] | url_encode }}{% endif %}{%- endcapture -%}
+        <a class="remove" href="{{ edit_url }}">{% if bundle == blank %}{{ 'cart.add_lenses' | t }}{% else %}Modifier les verres{% endif %}</a>
+      {%- endif -%}
+      <button type="button" class="remove" data-remove data-keys="{{ keys }}">{{ 'cart.remove' | t }}</button>
+    </div>
+    <div class="price">
+      {%- if item.original_line_price > item.final_line_price -%}<s class="muted small">{{ item.original_line_price | money }}</s><br>{%- endif -%}
+      {{ line_total | money }}
+    </div>
+  </div>
+{%- endfor -%}

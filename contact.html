@@ -1,0 +1,74 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>Contact · Optique pour tous</title>
+  <meta name="description" content="Une question sur une commande, une ordonnance, votre mutuelle ou un retour ? Écrivez-nous ou appelez-nous : réponse sous 24 h ouvrées.">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%231d1d1f'/%3E%3Ccircle cx='10.6' cy='16.6' r='4.6' fill='none' stroke='white' stroke-width='2'/%3E%3Ccircle cx='21.4' cy='16.6' r='4.6' fill='none' stroke='white' stroke-width='2'/%3E%3C/svg%3E">
+  <link rel="stylesheet" href="assets/css/style.css?v=8">
+</head>
+<body>
+<div id="site-header"></div>
+<main id="main">
+  <div class="container wide">
+    <header class="collection-hero"><p class="eyebrow">Contact</p><h1 class="h1">Parlons de vos lunettes.</h1><p class="lead" style="margin-top:10px">Commande, ordonnance, mutuelle, retour : nos opticiens vous répondent sous 24 h ouvrées.</p></header>
+  </div>
+
+  <section class="section" style="padding-top:8px"><div class="container wide">
+    <div class="grid grid-4" id="ways"></div>
+  </div></section>
+
+  <section class="section alt" id="formulaire"><div class="container grid grid-2" style="gap:56px;align-items:start">
+    <div class="stack">
+      <h2 class="h2">Écrivez-nous.</h2>
+      <p class="lead">Indiquez votre numéro de commande si votre demande en concerne une : nous irons plus vite.</p>
+      <div class="stack" style="margin-top:8px">
+        <p class="label">Avant d’écrire, vous trouverez peut-être la réponse ici :</p>
+        <div class="chip-row" id="shortcuts"></div>
+      </div>
+    </div>
+    <form id="contact-form" class="stack" novalidate style="display:grid;gap:16px">
+      <div class="form-grid">
+        <div class="field"><label for="cn">Nom</label><input class="input" id="cn" autocomplete="name" required><span class="error">Requis.</span></div>
+        <div class="field"><label for="ce">E-mail</label><input class="input" id="ce" type="email" autocomplete="email" required><span class="error">E-mail invalide.</span></div>
+        <div class="field"><label for="cp">Téléphone <span class="muted">(facultatif)</span></label><input class="input" id="cp" type="tel" autocomplete="tel"></div>
+        <div class="field"><label for="co">N° de commande <span class="muted">(facultatif)</span></label><input class="input" id="co" placeholder="#1001"></div>
+      </div>
+      <div class="field"><label for="cs">Sujet</label><select class="select" id="cs"><option>Ma commande</option><option>Mon ordonnance</option><option>Prise en charge / mutuelle</option><option>Retour / SAV</option><option>Offre pro</option><option>Presse / carrière</option><option>Autre</option></select></div>
+      <div class="field"><label for="cm">Message</label><textarea class="textarea" id="cm" rows="6" required></textarea><span class="error">Écrivez votre message.</span></div>
+      <p class="tiny">Ne joignez pas votre ordonnance ici : envoyez-la depuis le configurateur de verres ou en réponse à votre e-mail de confirmation. Vos données servent uniquement à traiter votre demande. <a href="infos.html#confidentialite">Confidentialité</a></p>
+      <button class="btn" type="submit" style="justify-self:start">Envoyer</button>
+      <p class="form-msg" id="cmsg" role="status"></p>
+    </form>
+  </div></section>
+</main>
+<div id="site-footer"></div>
+<script src="assets/js/data.js?v=5"></script>
+<script src="assets/js/catalog.js?v=5"></script>
+<script src="assets/js/frames.js?v=5"></script>
+<script src="assets/js/app.js?v=8"></script>
+<script>
+RC.boot(() => {
+  const { $, $$, icon } = RC;
+  const ways = [
+    [icon.phone, "Par téléphone", "01 00 00 00 00 · du lundi au samedi, 9 h – 19 h", "Appeler", "tel:+33100000000"],
+    [icon.doc, "Par e-mail", "contact@optiquepourtous.fr · réponse sous 24 h ouvrées", "Écrire", "#formulaire"],
+    [icon.store, "En magasin", "Un opticien vous conseille, sans rendez-vous.", "Trouver un magasin", "magasins.html"],
+    [icon.calendar, "Rendez-vous", "Examen de vue offert, essayage ou ajustement.", "Réserver", "rdv.html"]
+  ];
+  $("#ways").innerHTML = ways.map(([i, t, d, l, h]) => `<div class="feature-card reveal"><div class="ico">${i}</div><h3 class="h4">${t}</h3><p>${d}</p><a class="link-arrow small" href="${h}">${l}</a></div>`).join("");
+  $("#shortcuts").innerHTML = [["Suivre ma commande", "infos.html#suivi"], ["Retours", "infos.html#retours"], ["Questions fréquentes", "infos.html#faq"], ["Envoyer mon ordonnance", "configurateur.html#ordonnance"], ["Livraison & retrait", "services.html#livraison"]]
+    .map(([l, h]) => `<a class="pill" href="${h}">${l}</a>`).join("");
+  const subj = new URLSearchParams(location.search).get("sujet");
+  if (subj) { const o = [...$("#cs").options].find(o => o.text.toLowerCase().startsWith(subj.toLowerCase())); if (o) $("#cs").value = o.value; }
+  $("#contact-form").addEventListener("submit", e => {
+    e.preventDefault(); let ok = true;
+    $$("#contact-form [required]").forEach(i => { const bad = !i.value.trim() || (i.type === "email" && !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(i.value)); i.closest(".field").classList.toggle("has-error", bad); if (bad) ok = false; });
+    if (!ok) return;
+    $("#cmsg").className = "form-msg ok"; $("#cmsg").textContent = "Merci, votre message est envoyé. Réponse sous 24 h ouvrées."; e.target.reset();
+  });
+});
+</script>
+</body>
+</html>

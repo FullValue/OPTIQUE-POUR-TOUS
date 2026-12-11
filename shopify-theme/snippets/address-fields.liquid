@@ -1,0 +1,12 @@
+{%- assign id = form.id -%}
+<div class="form-grid">
+  <div class="field"><label for="{{ id }}-fn">Prénom</label><input class="input" id="{{ id }}-fn" name="address[first_name]" value="{{ form.first_name }}" autocomplete="given-name"></div>
+  <div class="field"><label for="{{ id }}-ln">Nom</label><input class="input" id="{{ id }}-ln" name="address[last_name]" value="{{ form.last_name }}" autocomplete="family-name"></div>
+  <div class="field"><label for="{{ id }}-a1">Adresse</label><input class="input" id="{{ id }}-a1" name="address[address1]" value="{{ form.address1 }}" autocomplete="address-line1"></div>
+  <div class="field"><label for="{{ id }}-a2">Complément</label><input class="input" id="{{ id }}-a2" name="address[address2]" value="{{ form.address2 }}" autocomplete="address-line2"></div>
+  <div class="field"><label for="{{ id }}-zip">Code postal</label><input class="input" id="{{ id }}-zip" name="address[zip]" value="{{ form.zip }}" autocomplete="postal-code"></div>
+  <div class="field"><label for="{{ id }}-city">Ville</label><input class="input" id="{{ id }}-city" name="address[city]" value="{{ form.city }}" autocomplete="address-level2"></div>
+  <div class="field"><label for="{{ id }}-country">Pays</label><select class="select" id="{{ id }}-country" name="address[country]" data-default="{{ form.country }}">{{ all_country_option_tags }}</select></div>
+  <div class="field"><label for="{{ id }}-ph">Téléphone</label><input class="input" id="{{ id }}-ph" name="address[phone]" value="{{ form.phone }}" autocomplete="tel"></div>
+</div>
+<label class="checkbox">{{ form.set_as_default_checkbox }} Adresse par défaut</label>

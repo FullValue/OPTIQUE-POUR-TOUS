@@ -1,0 +1,6 @@
+{%- assign b = block.settings -%}
+<figure class="review" style="margin:0" {{ block.shopify_attributes }}>
+  <div class="stars" aria-label="{{ b.rating }} étoiles sur 5">{% for i in (1..b.rating) %}{% render 'icon', name: 'star' %}{% endfor %}</div>
+  <p>« {{ b.text | escape }} »</p>
+  <figcaption class="who"><span class="avatar ghost" aria-hidden="true">{% render 'avatar-ghost' %}</span><span><b>{{ b.name | escape }}</b><span>{{ b.city | escape }}{% if b.verified %} · <span class="verified">{% render 'icon', name: 'check' %} Avis vérifié</span>{% endif %}</span></span></figcaption>
+</figure>

@@ -1,0 +1,24 @@
+<div class="container wide customer wide">
+  <header class="section-head" style="margin:0"><div><p class="eyebrow">{{ 'customer.account' | t }}</p><h1 class="h1">Bonjour {{ customer.first_name | escape }}.</h1></div><a class="btn gray small" href="{{ routes.account_logout_url }}">{{ 'customer.logout' | t }}</a></header>
+  <div class="grid grid-3">
+    <div class="feature-card" style="grid-column:span 2">
+      <h3>{{ 'customer.orders' | t }}</h3>
+      {%- paginate customer.orders by 10 -%}
+        {%- if customer.orders.size > 0 -%}
+          <div class="table-wrap"><table class="orders-table">
+            <thead><tr><th>Commande</th><th>Date</th><th>Paiement</th><th>Suivi</th><th>Total</th></tr></thead>
+            <tbody>{%- for order in customer.orders -%}<tr><td><a href="{{ order.customer_url }}">{{ order.name }}</a></td><td>{{ order.created_at | date: '%d/%m/%Y' }}</td><td>{{ order.financial_status_label }}</td><td>{{ order.fulfillment_status_label }}</td><td>{{ order.total_price | money }}</td></tr>{%- endfor -%}</tbody>
+          </table></div>
+        {%- else -%}<p>Vous n’avez pas encore passé de commande.</p><a class="btn small" href="{{ routes.all_products_collection_url }}">Découvrir les montures</a>{%- endif -%}
+      {%- endpaginate -%}
+    </div>
+    <div class="feature-card">
+      <h3>{{ 'customer.addresses' | t }}</h3>
+      {%- if customer.default_address -%}<p>{{ customer.default_address | format_address }}</p>{%- endif -%}
+      <a class="link-arrow small" href="{{ routes.account_addresses_url }}">Gérer mes adresses ({{ customer.addresses_count }})</a>
+    </div>
+  </div>
+</div>
+{% schema %}
+{ "name": "Compte client" }
+{% endschema %}

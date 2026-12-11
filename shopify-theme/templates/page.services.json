@@ -1,0 +1,375 @@
+{
+  "sections": {
+    "hero": {
+      "type": "page-hero",
+      "settings": {
+        "eyebrow": "Pourquoi nous choisir",
+        "heading": "Tout ce qu’un opticien devrait faire.",
+        "gradient_line": "Pour moins cher."
+      }
+    },
+    "prix": {
+      "type": "stats",
+      "settings": {
+        "anchor": "prix"
+      },
+      "blocks": {
+        "stat_100": {
+          "type": "stat",
+          "settings": {
+            "label": "Montures à partir de",
+            "value": "15 €",
+            "text": "verres unifocaux inclus"
+          }
+        },
+        "stat_101": {
+          "type": "stat",
+          "settings": {
+            "label": "Avec le 100 % Santé",
+            "value": "0 €",
+            "text": "pour 2 paires, options incluses*"
+          }
+        },
+        "stat_102": {
+          "type": "stat",
+          "settings": {
+            "label": "Progressifs dès",
+            "value": "79 €",
+            "text": "de supplément, fabriqués en France"
+          }
+        }
+      },
+      "block_order": [
+        "stat_100",
+        "stat_101",
+        "stat_102"
+      ]
+    },
+    "delais": {
+      "type": "stats",
+      "settings": {
+        "eyebrow": "Délais rapides",
+        "heading": "Prêtes en 10 minutes.\nLivrées en 3 jours.",
+        "bg": "dark",
+        "anchor": "delais",
+        "text": "<p>Nos ateliers en magasin taillent et montent vos verres pendant que vous patientez. En ligne, vos lunettes sont fabriquées sous 48 h après validation de l’ordonnance.</p>"
+      },
+      "blocks": {
+        "stat_103": {
+          "type": "stat",
+          "settings": {
+            "value": "10",
+            "suffix": "min",
+            "text": "en magasin",
+            "label": ""
+          }
+        },
+        "stat_104": {
+          "type": "stat",
+          "settings": {
+            "value": "48",
+            "suffix": "h",
+            "text": "fabrication en ligne",
+            "label": ""
+          }
+        },
+        "stat_105": {
+          "type": "stat",
+          "settings": {
+            "value": "24",
+            "suffix": "h",
+            "text": "progressifs éligibles",
+            "label": ""
+          }
+        },
+        "stat_106": {
+          "type": "stat",
+          "settings": {
+            "value": "0",
+            "suffix": "€",
+            "text": "de livraison",
+            "label": ""
+          }
+        }
+      },
+      "block_order": [
+        "stat_103",
+        "stat_104",
+        "stat_105",
+        "stat_106"
+      ]
+    },
+    "paire": {
+      "type": "offer-band",
+      "settings": {
+        "eyebrow": "Deuxième paire",
+        "heading": "Une paire pour voir. Une pour briller.",
+        "text": "<p>Avec l’offre 2 paires, choisissez une seconde monture optique, ou des solaires à votre vue, sans supplément.</p>",
+        "btn1_label": "Découvrir l’offre",
+        "btn1_link": "/pages/offre-2-paires",
+        "btn1_style": "",
+        "btn2_style": "link",
+        "note": "",
+        "products": [
+          "mattia",
+          "lyna-solaire"
+        ],
+        "bg": "alt",
+        "anchor": "deuxieme-paire"
+      }
+    },
+    "garanties": {
+      "type": "icon-cards",
+      "settings": {
+        "eyebrow": "Garanties",
+        "heading": "Achetez l’esprit tranquille.",
+        "columns": "4",
+        "bg": "",
+        "anchor": "garanties"
+      },
+      "blocks": {
+        "card_107": {
+          "type": "card",
+          "settings": {
+            "icon": "shield",
+            "title": "Garantie 2 ans",
+            "text": "<p>Monture et verres, contre les défauts de fabrication.</p>"
+          }
+        },
+        "card_108": {
+          "type": "card",
+          "settings": {
+            "icon": "refresh",
+            "title": "Satisfait ou remboursé",
+            "text": "<p>Retour gratuit sous 30 jours.</p>"
+          }
+        },
+        "card_109": {
+          "type": "card",
+          "settings": {
+            "icon": "eye",
+            "title": "Adaptation garantie",
+            "text": "<p>Vous ne vous habituez pas à vos verres ? Nous les refaisons.</p>"
+          }
+        },
+        "card_110": {
+          "type": "card",
+          "settings": {
+            "icon": "gift",
+            "title": "Étui et lingette offerts",
+            "text": "<p>Avec chaque paire, en magasin comme en ligne.</p>"
+          }
+        }
+      },
+      "block_order": [
+        "card_107",
+        "card_108",
+        "card_109",
+        "card_110"
+      ]
+    },
+    "perso": {
+      "type": "tint-showcase",
+      "settings": {
+        "btn1_label": "Configurer mes verres",
+        "btn1_link": "/collections/optique",
+        "btn1_style": "",
+        "btn2_style": "link",
+        "anchor": "perso",
+        "shape": "Aviateur"
+      },
+      "blocks": {
+        "tint_111": {
+          "type": "tint",
+          "settings": {
+            "name": "Brun",
+            "color": "#5a3a22"
+          }
+        },
+        "tint_112": {
+          "type": "tint",
+          "settings": {
+            "name": "Gris",
+            "color": "#3d3f44"
+          }
+        },
+        "tint_113": {
+          "type": "tint",
+          "settings": {
+            "name": "Vert G15",
+            "color": "#3c4a35"
+          }
+        },
+        "tint_114": {
+          "type": "tint",
+          "settings": {
+            "name": "Bleu",
+            "color": "#2b3f66"
+          }
+        },
+        "tint_115": {
+          "type": "tint",
+          "settings": {
+            "name": "Rose",
+            "color": "#c97f8c"
+          }
+        },
+        "tint_116": {
+          "type": "tint",
+          "settings": {
+            "name": "Jaune",
+            "color": "#d9a826"
+          }
+        }
+      },
+      "block_order": [
+        "tint_111",
+        "tint_112",
+        "tint_113",
+        "tint_114",
+        "tint_115",
+        "tint_116"
+      ]
+    },
+    "enfants": {
+      "type": "collection-tiles",
+      "settings": {
+        "columns": "1",
+        "anchor": "enfants"
+      },
+      "blocks": {
+        "tile_117": {
+          "type": "tile",
+          "settings": {
+            "style": "kids",
+            "eyebrow": "Enfants",
+            "title": "Des lunettes qui suivent le rythme.",
+            "text": "Montures souples et solides, verres freinant la myopie, renouvellement simplifié.",
+            "button": "Voir les montures enfants",
+            "collection": "enfants",
+            "product": "liam"
+          }
+        }
+      },
+      "block_order": [
+        "tile_117"
+      ]
+    },
+    "livraison": {
+      "type": "icon-cards",
+      "settings": {
+        "eyebrow": "Livraison & retrait",
+        "heading": "Où vous voulez. Quand vous voulez.",
+        "columns": "3",
+        "bg": "alt",
+        "anchor": "livraison"
+      },
+      "blocks": {
+        "card_118": {
+          "type": "card",
+          "settings": {
+            "icon": "store",
+            "title": "Retrait en magasin",
+            "text": "<p>Gratuit · ajustement offert sur place.</p>"
+          }
+        },
+        "card_119": {
+          "type": "card",
+          "settings": {
+            "icon": "truck",
+            "title": "Livraison à domicile",
+            "text": "<p>Colissimo suivi · 3 à 5 jours ouvrés après fabrication. Offerte.</p>"
+          }
+        },
+        "card_120": {
+          "type": "card",
+          "settings": {
+            "icon": "bolt",
+            "title": "Livraison express",
+            "text": "<p>Chronopost · 24 h après fabrication. 9,90 €.</p>"
+          }
+        }
+      },
+      "block_order": [
+        "card_118",
+        "card_119",
+        "card_120"
+      ]
+    },
+    "delais-table": {
+      "type": "compare-table",
+      "settings": {
+        "heading": "",
+        "columns": "Étape | Retrait en magasin | Domicile | Express",
+        "bg": "alt"
+      },
+      "blocks": {
+        "row_121": {
+          "type": "row",
+          "settings": {
+            "cells": "Vérification de l’ordonnance | 24 h | 24 h | 24 h"
+          }
+        },
+        "row_122": {
+          "type": "row",
+          "settings": {
+            "cells": "Fabrication | 48 h | 48 h | 48 h"
+          }
+        },
+        "row_123": {
+          "type": "row",
+          "settings": {
+            "cells": "Transport | — | 3 à 5 jours | 24 h"
+          }
+        },
+        "row_124": {
+          "type": "row",
+          "settings": {
+            "cells": "Ajustement | Offert sur place | En magasin, offert | En magasin, offert"
+          }
+        },
+        "row_125": {
+          "type": "row",
+          "settings": {
+            "cells": "Prix | Offert | Offert | 9,90 €"
+          }
+        }
+      },
+      "block_order": [
+        "row_121",
+        "row_122",
+        "row_123",
+        "row_124",
+        "row_125"
+      ]
+    },
+    "examen": {
+      "type": "store-hero",
+      "settings": {
+        "eyebrow": "Examen de vue",
+        "heading": "Offert. Sans rendez-vous.",
+        "text": "Nos opticiens contrôlent votre vue en 20 minutes. Ce contrôle ne remplace pas une consultation médicale.",
+        "btn1_label": "Prendre rendez-vous",
+        "btn1_link": "/pages/rendez-vous",
+        "btn1_style": "",
+        "btn2_label": "Trouver un magasin",
+        "btn2_link": "/pages/magasins",
+        "btn2_style": "ghost-light",
+        "visual": "worn",
+        "anchor": "examen"
+      }
+    }
+  },
+  "order": [
+    "hero",
+    "prix",
+    "delais",
+    "paire",
+    "garanties",
+    "perso",
+    "enfants",
+    "livraison",
+    "delais-table",
+    "examen"
+  ]
+}

@@ -1,0 +1,80 @@
+<!doctype html>
+<html class="no-js" lang="{{ request.locale.iso_code }}">
+<head>
+  <meta charset="utf-8">
+  <meta http-equiv="X-UA-Compatible" content="IE=edge">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#fbfbfd">
+  <link rel="canonical" href="{{ canonical_url }}">
+  {%- if settings.favicon != blank -%}
+    <link rel="icon" type="image/png" href="{{ settings.favicon | image_url: width: 64, height: 64 }}">
+  {%- endif -%}
+  <title>{{ page_title }}{% if current_tags %} – {{ current_tags | join: ', ' }}{% endif %}{% if current_page != 1 %} – Page {{ current_page }}{% endif %}{% unless page_title contains shop.name %} · {{ shop.name }}{% endunless %}</title>
+  {%- if page_description -%}<meta name="description" content="{{ page_description | escape }}">{%- endif -%}
+  {% render 'meta-tags' %}
+
+  {{ 'base.css' | asset_url | stylesheet_tag }}
+  <style>
+    :root {
+      --blue: {{ settings.color_accent }};
+      --blue-hover: {{ settings.color_accent | color_lighten: 4 }};
+      --text: {{ settings.color_text }};
+      --bg-alt: {{ settings.color_alt }};
+      --orange: {{ settings.color_eyebrow }};
+    }
+  </style>
+
+  <script>
+    document.documentElement.className = document.documentElement.className.replace('no-js', 'js');
+    window.RC = window.RC || {};
+    RC.routes = {
+      root: {{ routes.root_url | json }},
+      cart: {{ routes.cart_url | json }},
+      cart_add: {{ routes.cart_add_url | json }},
+      cart_change: {{ routes.cart_change_url | json }},
+      cart_update: {{ routes.cart_update_url | json }},
+      search: {{ routes.search_url | json }},
+      predictive: {{ routes.predictive_search_url | json }},
+      recommendations: {{ routes.product_recommendations_url | json }}
+    };
+    RC.settings = {
+      currency: {{ cart.currency.iso_code | json }},
+      locale: {{ request.locale.iso_code | json }},
+      swatchPattern: {{ settings.swatch_url_pattern | json }},
+      colorOptions: {{ settings.color_option_names | json }},
+      optionType: {{ settings.option_product_type | json }},
+      tryon: {{ settings.enable_tryon | json }}
+    };
+    RC.strings = {
+      added: {{ 'products.added' | t | json }},
+      empty: {{ 'cart.empty' | t | json }}
+    };
+  </script>
+  <script src="{{ 'frames.js' | asset_url }}" defer></script>
+  <script src="{{ 'theme.js' | asset_url }}" defer></script>
+  {%- if settings.enable_tryon -%}<script src="{{ 'tryon.js' | asset_url }}" defer></script>{%- endif -%}
+
+  {{ content_for_header }}
+</head>
+<body class="template-{{ template.name | handle }}{% if template.suffix %} template-{{ template.suffix | handle }}{% endif %}">
+  <a class="skip" href="#main">{{ 'general.skip' | t }}</a>
+  {% sections 'header-group' %}
+
+  <main id="main" role="main" tabindex="-1">
+    {{ content_for_layout }}
+  </main>
+
+  {% sections 'footer-group' %}
+  {% section 'cart-drawer' %}
+
+  <div class="overlay" id="overlay"></div>
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+  {%- if settings.cookie_banner -%}
+    <div class="cookie" id="cookie" role="dialog" aria-label="Cookies">
+      {{ settings.cookie_text }}
+      <div class="btns"><button class="btn gray small" data-cookie="refuse">Refuser</button><button class="btn small" data-cookie="accept">Accepter</button></div>
+    </div>
+  {%- endif -%}
+</body>
+</html>

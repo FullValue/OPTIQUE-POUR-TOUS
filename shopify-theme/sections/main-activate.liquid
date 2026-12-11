@@ -1,0 +1,13 @@
+<div class="container customer">
+  <h1 class="h1">Activer mon compte</h1>
+  {%- form 'activate_customer_password', class: 'stack' -%}
+    {%- if form.errors -%}<div class="errors">{{ form.errors | default_errors }}</div>{%- endif -%}
+    <div class="field"><label for="ac-pw">Mot de passe</label><input class="input" type="password" id="ac-pw" name="customer[password]" autocomplete="new-password"></div>
+    <div class="field"><label for="ac-pw2">Confirmation</label><input class="input" type="password" id="ac-pw2" name="customer[password_confirmation]" autocomplete="new-password"></div>
+    <button class="btn block" type="submit">Activer</button>
+    <button class="btn gray block" type="submit" name="decline">Refuser l’invitation</button>
+  {%- endform -%}
+</div>
+{% schema %}
+{ "name": "Activation du compte" }
+{% endschema %}

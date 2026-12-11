@@ -1,0 +1,34 @@
+{
+  "type": "header",
+  "name": "Groupe en-tête",
+  "sections": {
+    "announcement": {
+      "type": "announcement-bar",
+      "blocks": {
+        "m1": { "type": "message", "settings": { "text": "2 paires · 0 € de reste à charge*", "link": "/pages/offre-2-paires", "hide_mobile": false } },
+        "m2": { "type": "message", "settings": { "text": "Fabriquées en 10 min en magasin", "link": "", "hide_mobile": true } },
+        "m3": { "type": "message", "settings": { "text": "Livraison offerte", "link": "", "hide_mobile": false } }
+      },
+      "block_order": ["m1", "m2", "m3"]
+    },
+    "header": {
+      "type": "header",
+      "blocks": {
+        "shapes_optique": { "type": "shapes", "settings": { "parent": "Optique", "heading": "Par forme", "collection": "optique", "shapes": "Rond, Aviateur, Carré, Ovale, Papillon, Rectangle", "lens": "clear" } },
+        "shapes_solaire": { "type": "shapes", "settings": { "parent": "Solaire", "heading": "Par forme", "collection": "solaire", "shapes": "Rond, Aviateur, Carré, Ovale, Papillon, Rectangle", "lens": "sun" } }
+      },
+      "block_order": ["shapes_optique", "shapes_solaire"],
+      "settings": {
+        "menu": "main-menu",
+        "show_account": true,
+        "cta_label": "Prendre RDV",
+        "cta_link": "/pages/rendez-vous",
+        "cta2_label": "Envoyer mon ordonnance",
+        "cta2_link": "/pages/ordonnance",
+        "search_placeholder": "Rechercher une monture…",
+        "quick_menu": "liens-rapides"
+      }
+    }
+  },
+  "order": ["announcement", "header"]
+}

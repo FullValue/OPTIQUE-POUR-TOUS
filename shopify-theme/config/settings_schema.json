@@ -1,0 +1,58 @@
+[
+  {
+    "name": "theme_info",
+    "theme_name": "Optique pour tous",
+    "theme_version": "1.0.0",
+    "theme_author": "Ulycom",
+    "theme_documentation_url": "https://help.shopify.com/manual/online-store/themes",
+    "theme_support_url": "https://help.shopify.com"
+  },
+  {
+    "name": "Marque",
+    "settings": [
+      { "type": "image_picker", "id": "logo", "label": "Logo" },
+      { "type": "range", "id": "logo_width", "label": "Largeur du logo", "min": 60, "max": 240, "step": 10, "unit": "px", "default": 140 },
+      { "type": "text", "id": "brand_first", "label": "Nom (partie forte)", "default": "Optique" },
+      { "type": "text", "id": "brand_second", "label": "Nom (partie légère)", "default": "pour tous" },
+      { "type": "image_picker", "id": "favicon", "label": "Favicon" }
+    ]
+  },
+  {
+    "name": "Couleurs",
+    "settings": [
+      { "type": "color", "id": "color_accent", "label": "Accent (boutons, liens)", "default": "#0071e3" },
+      { "type": "color", "id": "color_text", "label": "Texte", "default": "#1d1d1f" },
+      { "type": "color", "id": "color_alt", "label": "Fond secondaire", "default": "#f5f5f7" },
+      { "type": "color", "id": "color_eyebrow", "label": "Sur-titres", "default": "#b64400" }
+    ]
+  },
+  {
+    "name": "Produits",
+    "settings": [
+      { "type": "text", "id": "color_option_names", "label": "Nom(s) de l’option couleur", "default": "Couleur,Color,Coloris", "info": "Séparés par des virgules." },
+      { "type": "text", "id": "swatch_url_pattern", "label": "URL des pastilles couleur", "default": "https://lpt-prod-others.imgix.net/frame-color/54/{code}.png", "info": "{code} = fin du SKU après le dernier tiret. Laisser vide pour des pastilles de couleur unie." },
+      { "type": "text", "id": "eligible_types", "label": "Types éligibles à l’offre 2 paires", "default": "Optique,Enfants" },
+      { "type": "text", "id": "request_product_type", "label": "Type du produit « Demande offre 2 paires »", "default": "Demande offre", "info": "Produit à 0 € qui porte les demandes sans paiement. Masqué des listes de produits." },
+      { "type": "text", "id": "option_product_type", "label": "Type des produits « option de verres »", "default": "Option verres", "info": "Ces produits sont masqués des listes de produits." },
+      { "type": "checkbox", "id": "enable_tryon", "label": "Activer l’essayage virtuel", "default": true },
+      { "type": "text", "id": "card_price_suffix", "label": "Mention sous le prix", "default": "verres inclus" }
+    ]
+  },
+  {
+    "name": "Réseaux sociaux",
+    "settings": [
+      { "type": "url", "id": "social_instagram", "label": "Instagram" },
+      { "type": "url", "id": "social_tiktok", "label": "TikTok" },
+      { "type": "url", "id": "social_facebook", "label": "Facebook" },
+      { "type": "url", "id": "social_linkedin", "label": "LinkedIn" }
+    ]
+  },
+  {
+    "name": "Cookies",
+    "settings": [
+      { "type": "paragraph", "content": "Recommandé : utiliser la bannière de consentement native de Shopify (Paramètres > Confidentialité des clients). N’activez celle-ci que si vous n’utilisez pas la bannière native." },
+      { "type": "checkbox", "id": "cookie_banner", "label": "Afficher la bannière du thème", "default": false },
+      { "type": "richtext", "id": "cookie_text", "label": "Texte", "default": "<p>Nous utilisons des cookies pour mesurer l’audience et personnaliser nos publicités.</p>" }
+    ]
+  }
+]

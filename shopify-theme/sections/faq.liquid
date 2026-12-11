@@ -1,0 +1,31 @@
+{%- assign s = section.settings -%}
+<section class="section {{ s.bg }}"{% if s.anchor != blank %} id="{{ s.anchor }}"{% endif %}>
+  <div class="container">
+    {%- if s.heading != blank -%}<h2 class="h2 center" style="margin-bottom:40px">{{ s.heading | escape }}</h2>{%- endif -%}
+    <div class="accordion">
+      {%- for block in section.blocks -%}
+        <div class="acc-item" {{ block.shopify_attributes }}>
+          <button aria-expanded="false" id="q-{{ block.id }}" aria-controls="a-{{ block.id }}">{{ block.settings.question | escape }}<span class="plus" aria-hidden="true"></span></button>
+          <div class="acc-panel" id="a-{{ block.id }}" role="region" aria-labelledby="q-{{ block.id }}"><div><div class="acc-content rte">{{ block.settings.answer }}</div></div></div>
+        </div>
+      {%- endfor -%}
+    </div>
+  </div>
+</section>
+{%- if s.schema and section.blocks.size > 0 -%}
+<script type="application/ld+json">
+{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{%- for block in section.blocks -%}{"@type":"Question","name":{{ block.settings.question | json }},"acceptedAnswer":{"@type":"Answer","text":{{ block.settings.answer | strip_html | json }}}}{% unless forloop.last %},{% endunless %}{%- endfor -%}]}
+</script>
+{%- endif -%}
+{% schema %}
+{
+  "name": "Questions fréquentes",
+  "settings": [
+    { "type": "text", "id": "heading", "label": "Titre", "default": "Les réponses à vos questions." },
+    { "type": "checkbox", "id": "schema", "label": "Données structurées FAQ (SEO)", "default": true },
+    { "type": "select", "id": "bg", "label": "Fond", "default": "alt", "options": [ { "value": "", "label": "Blanc" }, { "value": "alt", "label": "Gris clair" }, { "value": "dark", "label": "Noir" } ] }, { "type": "text", "id": "anchor", "label": "Ancre (id)", "info": "Pour les liens du type /pages/services#garanties." }
+  ],
+  "blocks": [ { "type": "qa", "name": "Question", "settings": [ { "type": "text", "id": "question", "label": "Question", "default": "Question ?" }, { "type": "richtext", "id": "answer", "label": "Réponse", "default": "<p>Réponse.</p>" } ] } ],
+  "presets": [{ "name": "Questions fréquentes", "blocks": [ { "type": "qa" }, { "type": "qa" } ] }]
+}
+{% endschema %}

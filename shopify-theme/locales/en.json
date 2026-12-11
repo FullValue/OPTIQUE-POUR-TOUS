@@ -1,0 +1,7 @@
+{
+  "general": { "skip": "Skip to content", "search": "Search", "cart": "Cart", "menu": "Menu", "close": "Close", "previous": "Previous", "next": "Next", "try_on": "Try on", "from": "From" },
+  "cart": { "title": "Your cart", "empty": "Your cart is empty.", "checkout": "Check out", "subtotal": "Subtotal", "continue": "Continue shopping", "remove": "Remove", "frame_only": "Frame only · lenses to choose", "add_lenses": "Add lenses" },
+  "products": { "sold_out": "Sold out", "unavailable": "Unavailable online", "add_frame": "Frame only", "choose_lenses": "Choose my lenses", "added": "Added to cart" },
+  "customer": { "login": "Log in", "register": "Create account", "account": "My account", "logout": "Log out", "orders": "My orders", "addresses": "My addresses" },
+  "newsletter": { "success": "Thanks for subscribing!" }
+}

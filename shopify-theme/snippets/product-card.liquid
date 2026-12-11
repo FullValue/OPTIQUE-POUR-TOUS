@@ -1,0 +1,92 @@
+{%- comment -%}
+  Carte produit (grille, carrousels).
+  Paramètres : product (requis), class (optionnel), max_swatches (5 par défaut)
+{%- endcomment -%}
+{%- liquid
+  assign max_swatches = max_swatches | default: 5
+  capture ci
+    render 'color-index', product: product
+  endcapture
+  assign ci = ci | plus: 0
+  capture forme
+    render 'product-attr', product: product, key: 'forme', label: 'Forme'
+  endcapture
+  capture matiere
+    render 'product-attr', product: product, key: 'matiere', label: 'Matière'
+  endcapture
+  assign eligible_types = settings.eligible_types | split: ','
+  assign eligible = false
+  for t in eligible_types
+    assign tt = t | strip
+    if product.type == tt
+      assign eligible = true
+    endif
+  endfor
+  assign current = product.selected_or_first_available_variant
+  assign img = current.featured_image | default: product.featured_media.preview_image
+  assign img_url = img | image_url: width: 10
+  assign img_class = 'photo'
+  if img_url contains '.png'
+    assign img_class = ''
+  endif
+-%}
+<article class="card{% if class %} {{ class }}{% endif %}">
+  <div class="card-badges">
+    {%- liquid
+      assign nb = 0
+      if product.tags contains 'Nouveauté'
+        echo '<span class="badge new">Nouveau</span>'
+        assign nb = nb | plus: 1
+      endif
+      if eligible
+        echo '<span class="badge eligible">2 paires · 0 €</span>'
+        assign nb = nb | plus: 1
+      elsif product.type == 'Solaire' and nb < 2
+        echo '<span class="badge">À votre vue</span>'
+        assign nb = nb | plus: 1
+      endif
+      if product.available == false and nb < 2
+        echo '<span class="badge">En magasin</span>'
+      endif
+    -%}
+  </div>
+  {%- if settings.enable_tryon -%}
+    <button class="card-try" data-tryon data-color="{{ current.options[ci] | escape }}" data-product="{% render 'tryon-json', product: product %}" aria-label="Essayer {{ product.title | escape }} virtuellement">{% render 'icon', name: 'camera' %}Essayer</button>
+  {%- endif -%}
+  <a class="card-media" href="{{ current.url | default: product.url }}" data-card-link tabindex="-1" aria-hidden="true">
+    {%- if img -%}
+      {{ img | image_url: width: 700 | image_tag: loading: 'lazy', widths: '300, 450, 600, 700', sizes: '(min-width: 1068px) 320px, (min-width: 735px) 45vw, 80vw', alt: product.title, class: img_class }}
+    {%- else -%}
+      <div class="img-fallback" data-frame="{{ forme | default: 'Carré' }}" data-material="{{ matiere | default: 'Acétate' }}"></div>
+    {%- endif -%}
+  </a>
+  <div class="card-body">
+    {%- if product.has_only_default_variant == false -%}
+      {%- assign seen = '|' -%}
+      {%- assign shown = 0 -%}
+      {%- assign total_colors = product.options_with_values[ci].values.size -%}
+      <div class="swatches" role="group" aria-label="Coloris">
+        {%- for v in product.variants -%}
+          {%- assign cname = v.options[ci] -%}
+          {%- assign key = '|' | append: cname | append: '|' -%}
+          {%- if seen contains key or shown >= max_swatches -%}{%- continue -%}{%- endif -%}
+          {%- assign seen = seen | append: cname | append: '|' -%}
+          {%- assign shown = shown | plus: 1 -%}
+          {%- assign vimg = v.featured_image | default: img -%}
+          <button class="swatch-btn{% if v.options[ci] == current.options[ci] %} active{% endif %}" data-swatch data-name="{{ cname | escape }}" data-img="{{ vimg | image_url: width: 700 }}" data-url="{{ v.url }}" aria-label="{{ cname | escape }}" title="{{ cname | escape }}">
+            <span class="swatch" style="{% render 'swatch-style', variant: v %}"></span>
+          </button>
+        {%- endfor -%}
+        {%- assign more = total_colors | minus: shown -%}
+        {%- if more > 0 -%}<span class="swatch-more">+{{ more }}</span>{%- endif -%}
+      </div>
+    {%- endif -%}
+    <h3 class="card-title"><a href="{{ current.url | default: product.url }}" data-card-link>{{ product.title | escape }}</a></h3>
+    <div class="card-meta">{{ forme }}{% if forme != blank and matiere != blank %} · {% endif %}{{ matiere }}</div>
+    <div class="card-price">
+      <b>{% if product.price_varies %}{{ 'general.from' | t }} {% endif %}{{ product.price_min | money }}</b>
+      {%- if product.compare_at_price_min > product.price_min -%}<s class="muted small">{{ product.compare_at_price_min | money }}</s>{%- endif -%}
+      {%- if settings.card_price_suffix != blank -%}<span class="muted small">{{ settings.card_price_suffix }}</span>{%- endif -%}
+    </div>
+  </div>
+</article>

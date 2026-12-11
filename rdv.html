@@ -1,0 +1,98 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>Prendre rendez-vous · Optique pour tous</title>
+  <meta name="description" content="Réservez en quelques secondes un examen de vue offert, un essayage ou un ajustement dans votre magasin Optique pour tous.">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%231d1d1f'/%3E%3Ccircle cx='10.6' cy='16.6' r='4.6' fill='none' stroke='white' stroke-width='2'/%3E%3Ccircle cx='21.4' cy='16.6' r='4.6' fill='none' stroke='white' stroke-width='2'/%3E%3C/svg%3E">
+  <link rel="stylesheet" href="assets/css/style.css?v=8">
+</head>
+<body>
+<div id="site-header"></div>
+<main id="main">
+  <div class="container wide" id="rdv">
+    <header class="collection-hero"><p class="eyebrow">Gratuit · sans engagement</p><h1 class="h1">Prendre rendez-vous.</h1><p class="lead" style="margin-top:10px">Un opticien vous attend, sans file d’attente.</p></header>
+    <div class="flow" style="padding-top:0">
+      <form id="rdv-form" class="stack" novalidate style="display:grid;gap:36px">
+        <div class="step-group"><label class="label" for="store">1. Votre magasin</label><select class="select" id="store"></select></div>
+        <div class="step-group"><span class="label">2. Le motif</span><div class="options cols-2" id="motifs"></div></div>
+        <div class="step-group"><span class="label">3. Le jour</span><div class="days" id="days" role="group" aria-label="Jour"></div></div>
+        <div class="step-group"><span class="label">4. L’horaire</span><div class="slots" id="slots" role="group" aria-label="Horaire"></div></div>
+        <div class="step-group"><span class="label">5. Vos coordonnées</span>
+          <div class="form-grid">
+            <div class="field"><label for="fn">Prénom</label><input class="input" id="fn" autocomplete="given-name" required><span class="error">Requis.</span></div>
+            <div class="field"><label for="ln">Nom</label><input class="input" id="ln" autocomplete="family-name" required><span class="error">Requis.</span></div>
+            <div class="field"><label for="em">E-mail</label><input class="input" id="em" type="email" autocomplete="email" required><span class="error">E-mail invalide.</span></div>
+            <div class="field"><label for="tel">Téléphone</label><input class="input" id="tel" type="tel" autocomplete="tel" required><span class="error">Requis.</span><span class="hint">Rappel par SMS la veille.</span></div>
+          </div>
+        </div>
+        <button class="btn lg" type="submit" style="justify-self:start">Confirmer le rendez-vous</button>
+      </form>
+      <aside class="summary" id="summary"></aside>
+    </div>
+  </div>
+</main>
+<div id="site-footer"></div>
+<script src="assets/js/data.js?v=5"></script>
+<script src="assets/js/catalog.js?v=5"></script>
+<script src="assets/js/frames.js?v=5"></script>
+<script src="assets/js/app.js?v=8"></script>
+<script>
+RC.boot(() => {
+  const { $, $$, icon, esc } = RC;
+  const MOTIFS = [["examen", "Examen de vue", "Offert · 20 min", icon.eye], ["essayage", "Essayage & conseils", "30 min", icon.glasses], ["retrait", "Retrait de commande", "10 min", icon.store], ["sav", "Ajustement / SAV", "15 min", icon.refresh]];
+  const country = RC.store.get("country", "FR");
+  const stores = RC.STORES.filter(s => s.country === country);
+  const st = { store: RC.params().get("store") || stores[0].id, motif: RC.params().get("motif") || "examen", day: null, slot: null };
+  $("#store").innerHTML = stores.map(s => `<option value="${s.id}" ${s.id === st.store ? "selected" : ""}>${esc(s.name)} – ${esc(s.city)}</option>`).join("");
+  $("#store").onchange = e => { st.store = e.target.value; st.slot = null; renderDays(); };
+  $("#motifs").innerHTML = MOTIFS.map(([v, b, s, i]) => `<label class="opt"><input type="radio" name="motif" value="${v}" ${st.motif === v ? "checked" : ""}><span class="opt-ico">${i}</span><span class="opt-main"><b>${b}</b><span>${s}</span></span></label>`).join("");
+  $$("#motifs input").forEach(i => i.onchange = () => { st.motif = i.value; summary(); });
+
+  const store = () => RC.STORES.find(s => s.id === st.store);
+  const days = [...Array(14)].map((_, i) => { const d = new Date(); d.setHours(0, 0, 0, 0); d.setDate(d.getDate() + i); return d; });
+  // créneaux simulés (à brancher sur l'agenda des magasins)
+  const taken = (d, t) => ([...(st.store + d.toDateString() + t)].reduce((a, c) => (a * 33 + c.charCodeAt(0)) % 101, 3) % 4 === 0);
+  function renderDays() {
+    const s = store();
+    $("#days").innerHTML = days.map((d, i) => { const closed = d.getDay() === 0 && !s.sunday; return `<button type="button" class="day" data-i="${i}" ${closed ? "disabled" : ""} aria-pressed="${st.day === i}"><span>${d.toLocaleDateString("fr-FR", { weekday: "short" })}</span><b>${d.getDate()}</b><span>${d.toLocaleDateString("fr-FR", { month: "short" })}</span></button>`; }).join("");
+    if (st.day === null || (days[st.day].getDay() === 0 && !s.sunday)) st.day = days.findIndex(d => !(d.getDay() === 0 && !s.sunday));
+    $$("#days .day").forEach(b => { b.setAttribute("aria-pressed", +b.dataset.i === st.day); b.onclick = () => { st.day = +b.dataset.i; st.slot = null; renderDays(); }; });
+    const d = days[st.day], now = new Date();
+    const slots = []; for (let h = s.hours[0]; h < s.hours[1] - .25; h += .5) slots.push(h);
+    $("#slots").innerHTML = slots.map(h => { const t = `${Math.floor(h)}:${h % 1 ? "30" : "00"}`; const past = st.day === 0 && h <= now.getHours() + now.getMinutes() / 60 + .5; const dis = past || taken(d, t); return `<button type="button" class="slot" data-t="${t}" ${dis ? "disabled" : ""} aria-pressed="${st.slot === t}">${t.replace(":", "h")}</button>`; }).join("") || `<p class="muted">Plus de créneau aujourd’hui.</p>`;
+    $$("#slots .slot").forEach(b => b.onclick = () => { st.slot = b.dataset.t; $$("#slots .slot").forEach(x => x.setAttribute("aria-pressed", x === b)); summary(); });
+    summary();
+  }
+  function summary() {
+    const s = store(), m = MOTIFS.find(x => x[0] === st.motif), d = days[st.day];
+    $("#summary").innerHTML = `<h4>Votre rendez-vous</h4><dl>
+      <div><dt>Magasin</dt><dd>${esc(s.name)}</dd></div><div><dt>Adresse</dt><dd>${esc(s.address)}, ${esc(s.city)}</dd></div>
+      <div><dt>Motif</dt><dd>${m[1]}</dd></div><div><dt>Date</dt><dd>${d.toLocaleDateString("fr-FR", { weekday: "long", day: "numeric", month: "long" })}</dd></div>
+      <div><dt>Heure</dt><dd>${st.slot ? st.slot.replace(":", "h") : "—"}</dd></div></dl>
+      <p class="tiny">Apportez votre ordonnance, votre carte Vitale, votre carte de mutuelle et vos lunettes actuelles.</p>`;
+  }
+  renderDays();
+
+  $("#rdv-form").addEventListener("submit", e => {
+    e.preventDefault();
+    if (!st.slot) { RC.toast("Choisissez un horaire."); return; }
+    let ok = true;
+    $$("#rdv-form input[required]").forEach(i => { const bad = !i.value.trim() || (i.type === "email" && !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(i.value)); i.closest(".field").classList.toggle("has-error", bad); if (bad) ok = false; });
+    if (!ok) return;
+    const s = store(), d = days[st.day], m = MOTIFS.find(x => x[0] === st.motif);
+    const list = RC.store.get("rdv", []); list.unshift({ store: s.id, motif: st.motif, date: d.toISOString(), slot: st.slot }); RC.store.set("rdv", list);
+    const start = new Date(d); const [H, M] = st.slot.split(":"); start.setHours(+H, +M);
+    const end = new Date(start.getTime() + 30 * 60000), f = x => x.toISOString().replace(/[-:]/g, "").slice(0, 15) + "Z";
+    const ics = `BEGIN:VCALENDAR\nVERSION:2.0\nPRODID:-//Optique pour tous//RDV//FR\nBEGIN:VEVENT\nUID:${Date.now()}@optiquepourtous\nDTSTAMP:${f(new Date())}\nDTSTART:${f(start)}\nDTEND:${f(end)}\nSUMMARY:${m[1]} – Optique pour tous\nLOCATION:${s.address}, ${s.zip} ${s.city}\nEND:VEVENT\nEND:VCALENDAR`;
+    $("#rdv").innerHTML = `<div class="done-hero"><div class="tick">${icon.check}</div><h1 class="h2">C’est noté, ${esc($("#fn").value)} !</h1>
+      <p class="lead">${m[1]} le <b>${d.toLocaleDateString("fr-FR", { weekday: "long", day: "numeric", month: "long" })} à ${st.slot.replace(":", "h")}</b><br>${esc(s.name)} · ${esc(s.address)}, ${esc(s.city)}</p>
+      <div class="btns center"><a class="btn" download="rendez-vous.ics" href="data:text/calendar;charset=utf-8,${encodeURIComponent(ics)}">${icon.calendar.replace("<svg", '<svg width="16" height="16"')} Ajouter à mon calendrier</a><a class="btn gray" href="index.html">Retour à l’accueil</a></div>
+      <p class="tiny">Un SMS de rappel vous sera envoyé la veille.</p></div>`;
+    window.scrollTo({ top: 0 });
+  });
+});
+</script>
+</body>
+</html>

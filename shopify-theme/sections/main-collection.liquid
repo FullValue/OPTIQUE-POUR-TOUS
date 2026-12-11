@@ -1,0 +1,167 @@
+{%- liquid
+  assign s = section.settings
+  assign per_page = s.per_page
+  assign forme_filter = nil
+  for f in collection.filters
+    assign fl = f.label | downcase
+    if fl == 'forme' or fl == 'formes'
+      assign forme_filter = f
+    endif
+  endfor
+  assign active_count = 0
+  for f in collection.filters
+    assign active_count = active_count | plus: f.active_values.size
+    if f.type == 'price_range'
+      if f.min_value.value or f.max_value.value
+        assign active_count = active_count | plus: 1
+      endif
+    endif
+  endfor
+-%}
+<div class="container wide">
+  <nav class="crumbs" aria-label="Fil d’Ariane"><a href="{{ routes.root_url }}">Accueil</a><span aria-hidden="true">›</span><span>{{ collection.title | escape }}</span></nav>
+  <header class="collection-hero">
+    {%- if collection.metafields.custom.surtitre != blank -%}<p class="eyebrow muted">{{ collection.metafields.custom.surtitre }}</p>{%- endif -%}
+    <h1 class="h1">{{ collection.title | escape }}</h1>
+    {%- if collection.description != blank -%}<div class="lead rte" style="margin-top:10px">{{ collection.description }}</div>{%- endif -%}
+    {%- if s.pills_menu != blank -%}
+      <div class="cat-pills">
+        {%- for l in s.pills_menu.links -%}
+          <a class="pill{% if l.url == collection.url or l.active %} active{% endif %}" href="{{ l.url }}">{{ l.title | escape }}</a>
+        {%- endfor -%}
+      </div>
+    {%- endif -%}
+    {%- if s.show_shapes -%}
+      <div class="shape-nav" aria-label="Par forme">
+        {%- if forme_filter -%}
+          {%- for v in forme_filter.values -%}
+            {%- if v.count == 0 and v.active == false -%}{%- continue -%}{%- endif -%}
+            <a class="shape-chip{% if v.active %} active{% endif %}" href="{% if v.active %}{{ v.url_to_remove }}{% else %}{{ v.url_to_add }}{% endif %}"><span data-frame="{{ v.label }}" data-material="{% if v.label == 'Aviateur' %}Métal{% else %}Acétate{% endif %}" data-lens="{% if collection.handle contains 'solaire' %}sun{% else %}clear{% endif %}" data-shadow="false"></span>{{ v.label }}</a>
+          {%- endfor -%}
+        {%- else -%}
+          {%- assign shapes = s.shapes | split: ',' -%}
+          {%- for sh in shapes -%}
+            {%- assign sh = sh | strip -%}
+            {%- assign tag = 'Forme:' | append: sh -%}
+            {%- assign on = false -%}{%- if current_tags contains tag -%}{%- assign on = true -%}{%- endif -%}
+            <a class="shape-chip{% if on %} active{% endif %}" href="{% if on %}{{ collection.url }}{% else %}{{ collection.url }}/{{ tag | handle }}{% endif %}"><span data-frame="{{ sh }}" data-material="{% if sh == 'Aviateur' %}Métal{% else %}Acétate{% endif %}" data-lens="{% if collection.handle contains 'solaire' %}sun{% else %}clear{% endif %}" data-shadow="false"></span>{{ sh }}</a>
+          {%- endfor -%}
+        {%- endif -%}
+      </div>
+    {%- endif -%}
+  </header>
+</div>
+
+{%- paginate collection.products by per_page -%}
+<form class="toolbar" id="collection-form" action="{{ collection.url }}" method="get" data-collection-form>
+  <div class="container wide toolbar-inner">
+    <span class="count" aria-live="polite">{{ collection.products_count }} monture{% if collection.products_count > 1 %}s{% endif %}</span>
+    <div class="active-filters">
+      {%- for tag in current_tags -%}<a class="pill" href="{{ collection.url }}">{{ tag | remove_first: 'Forme:' | escape }} <span class="x" aria-hidden="true">×</span></a>{%- endfor -%}
+      {%- for f in collection.filters -%}
+        {%- for v in f.active_values -%}<a class="pill" href="{{ v.url_to_remove }}">{{ v.label | escape }} <span class="x" aria-hidden="true">×</span></a>{%- endfor -%}
+        {%- if f.type == 'price_range' -%}
+          {%- if f.min_value.value or f.max_value.value -%}<a class="pill" href="{{ f.url_to_remove }}">{{ f.min_value.value | default: 0 | money_without_trailing_zeros }} – {{ f.max_value.value | default: f.range_max | money_without_trailing_zeros }} <span class="x" aria-hidden="true">×</span></a>{%- endif -%}
+        {%- endif -%}
+      {%- endfor -%}
+    </div>
+    {%- if collection.filters.size > 0 -%}<button type="button" class="btn gray small" data-open-filters>Filtrer{% if active_count > 0 %} ({{ active_count }}){% endif %}</button>{%- endif -%}
+    <label class="sr-only" for="sort-by">Trier par</label>
+    <select class="select" id="sort-by" name="sort_by" onchange="this.form.submit()">
+      {%- assign sort_by = collection.sort_by | default: collection.default_sort_by -%}
+      {%- for option in collection.sort_options -%}<option value="{{ option.value }}"{% if option.value == sort_by %} selected{% endif %}>{{ option.name }}</option>{%- endfor -%}
+    </select>
+  </div>
+</form>
+
+  {%- if collection.filters.size > 0 -%}
+  <aside class="drawer filter-panel" id="filter-drawer" aria-label="Filtres" aria-hidden="true">
+    <div class="drawer-head"><h3>Filtrer</h3><button type="button" class="close-btn" data-close-filters aria-label="{{ 'general.close' | t }}">{% render 'icon', name: 'close' %}</button></div>
+    <div class="drawer-body">
+      {%- for f in collection.filters -%}
+        <div class="filter-group">
+          <h4>{{ f.label | escape }}</h4>
+          {%- case f.type -%}
+            {%- when 'boolean', 'list' -%}
+              <div class="chips">
+                {%- for v in f.values -%}
+                  {%- if v.count == 0 and v.active == false -%}{%- continue -%}{%- endif -%}
+                  <label class="chip">
+                    <input type="checkbox" form="collection-form" name="{{ v.param_name }}" value="{{ v.value }}"{% if v.active %} checked{% endif %}>
+                    {%- if v.swatch.color -%}<span class="sw" style="background:{{ v.swatch.color }}"></span>{%- elsif v.swatch.image -%}<span class="sw" style="background:url('{{ v.swatch.image | image_url: width: 40 }}') center/cover"></span>{%- endif -%}
+                    {{ v.label | escape }} <span class="n">{{ v.count }}</span>
+                  </label>
+                {%- endfor -%}
+              </div>
+            {%- when 'price_range' -%}
+              <div class="form-grid">
+                <div class="field"><label for="pmin">Min (€)</label><input class="input" id="pmin" type="number" min="0" form="collection-form" name="{{ f.min_value.param_name }}" value="{% if f.min_value.value %}{{ f.min_value.value | money_without_currency | replace: ',', '.' | remove: ' ' }}{% endif %}" placeholder="0"></div>
+                <div class="field"><label for="pmax">Max (€)</label><input class="input" id="pmax" type="number" min="0" form="collection-form" name="{{ f.max_value.param_name }}" value="{% if f.max_value.value %}{{ f.max_value.value | money_without_currency | replace: ',', '.' | remove: ' ' }}{% endif %}" placeholder="{{ f.range_max | money_without_currency | replace: ',', '.' | remove: ' ' }}"></div>
+              </div>
+          {%- endcase -%}
+        </div>
+      {%- endfor -%}
+    </div>
+    <div class="drawer-foot"><button class="btn block" type="submit" form="collection-form">Voir les résultats</button><a class="btn gray block" href="{{ collection.url }}?sort_by={{ sort_by }}">Tout effacer</a></div>
+  </aside>
+  {%- endif -%}
+
+<div class="container wide">
+  <div class="product-grid" data-grid>
+    {%- for product in collection.products -%}
+      {%- if product.type == settings.option_product_type or product.type == settings.request_product_type -%}{%- continue -%}{%- endif -%}
+      {% render 'product-card', product: product %}
+    {%- else -%}
+      <div class="empty-state" style="grid-column:1/-1"><b style="color:var(--text);font-size:19px">Aucune monture ne correspond.</b><p>Retirez un filtre ou essayez une autre forme.</p><a class="btn gray small" href="{{ collection.url }}">Tout afficher</a></div>
+    {%- endfor -%}
+  </div>
+  {%- if paginate.next -%}
+    <div class="center" style="padding-bottom:40px"><a class="btn secondary" data-load-more href="{{ paginate.next.url }}">Voir plus de montures</a></div>
+  {%- endif -%}
+  {%- if paginate.pages > 1 -%}
+    <nav class="pagination" aria-label="Pagination" data-pagination>
+      {%- for part in paginate.parts -%}
+        {%- if part.is_link -%}<a href="{{ part.url }}">{{ part.title }}</a>{%- elsif part.title == paginate.current_page -%}<span class="current" aria-current="page">{{ part.title }}</span>{%- else -%}<span>{{ part.title }}</span>{%- endif -%}
+      {%- endfor -%}
+    </nav>
+  {%- endif -%}
+</div>
+{%- endpaginate -%}
+
+<script>
+(function () {
+  var form = document.querySelector('[data-collection-form]'), drawer = document.getElementById('filter-drawer');
+  var open = function () { drawer.classList.add('show'); drawer.setAttribute('aria-hidden', 'false'); document.getElementById('overlay').classList.add('show'); document.body.classList.add('no-scroll'); };
+  document.querySelectorAll('[data-open-filters]').forEach(function (b) { b.addEventListener('click', open); });
+  document.querySelectorAll('[data-close-filters]').forEach(function (b) { b.addEventListener('click', function () { window.RC && RC.closeAll(); }); });
+  // supprime les champs vides de l'URL
+  if (form) form.addEventListener('submit', function () { document.querySelectorAll('input[type=number][form=collection-form]').forEach(function (i) { if (!i.value) i.disabled = true; }); });
+  // « Voir plus » : charge la page suivante sans recharger
+  document.addEventListener('click', function (e) {
+    var a = e.target.closest('[data-load-more]'); if (!a) return;
+    e.preventDefault(); a.textContent = 'Chargement…';
+    fetch(a.href).then(function (r) { return r.text(); }).then(function (html) {
+      var doc = new DOMParser().parseFromString(html, 'text/html');
+      var grid = document.querySelector('[data-grid]');
+      doc.querySelectorAll('[data-grid] > .card').forEach(function (c) { grid.appendChild(c); });
+      var next = doc.querySelector('[data-load-more]');
+      if (next) { a.href = next.href; a.textContent = 'Voir plus de montures'; } else a.parentElement.remove();
+      var p = document.querySelector('[data-pagination]'); if (p) p.remove();
+      if (window.RC) RC.drawFrames(grid);
+    });
+  });
+})();
+</script>
+
+{% schema %}
+{
+  "name": "Collection",
+  "settings": [
+    { "type": "range", "id": "per_page", "label": "Produits par page", "min": 12, "max": 48, "step": 4, "default": 24 },
+    { "type": "link_list", "id": "pills_menu", "label": "Menu des catégories (pastilles)", "info": "Ex. Tout, Optique, Solaire, Lumière bleue, Enfants, Sport." },
+    { "type": "checkbox", "id": "show_shapes", "label": "Afficher les formes", "default": true },
+    { "type": "text", "id": "shapes", "label": "Formes (si aucun filtre « Forme » n’est configuré)", "default": "Rond, Aviateur, Carré, Ovale, Papillon, Rectangle, Hexagonal", "info": "Liens vers les produits tagués « Forme:<forme> ». Avec l’app Search & Discovery, créez plutôt un filtre « Forme » sur le métachamp custom.forme." },
+    { "type": "paragraph", "content": "Les filtres (prix, coloris, forme, matière, genre, disponibilité) se configurent dans l’app Shopify Search & Discovery." }
+  ]
+}
+{% endschema %}

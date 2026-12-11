@@ -1,0 +1,328 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>Configurer mes verres · Optique pour tous</title>
+  <meta name="description" content="Configurez vos verres en ligne : correction, amincissement, traitements, teintes. Envoyez votre ordonnance et recevez vos lunettes chez vous.">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%231d1d1f'/%3E%3Ccircle cx='10.6' cy='16.6' r='4.6' fill='none' stroke='white' stroke-width='2'/%3E%3Ccircle cx='21.4' cy='16.6' r='4.6' fill='none' stroke='white' stroke-width='2'/%3E%3C/svg%3E">
+  <link rel="preconnect" href="https://cdn.shopify.com">
+  <link rel="stylesheet" href="assets/css/style.css?v=8">
+</head>
+<body>
+<div id="site-header"></div>
+<main id="main">
+  <div class="container wide">
+    <nav class="crumbs" aria-label="Fil d’Ariane"><a href="index.html">Accueil</a><span aria-hidden="true">›</span><span>Configurer mes verres</span></nav>
+    <h1 class="sr-only">Configurer mes verres</h1>
+    <div class="flow">
+      <div>
+        <div class="step-group pay-mode" style="margin-bottom:28px">
+          <span class="label">Comment souhaitez-vous régler ?</span>
+          <div class="options cols-2" id="pay-mode">
+            <label class="opt"><input type="radio" name="paymode" value="ligne"><span class="opt-ico" data-ico="truck"></span><span class="opt-main"><b>Je commande en ligne</b><span>Prix affichés, paiement sécurisé, livraison ou retrait.</span></span></label>
+            <label class="opt"><input type="radio" name="paymode" value="offre"><span class="opt-ico" data-ico="euro"></span><span class="opt-main"><b>Offre 2 paires 100 % Santé</b><span>0 € de reste à charge*. Rien à payer en ligne : votre magasin vérifie vos droits.</span></span></label>
+          </div>
+        </div>
+        <ol class="stepper" id="stepper"></ol>
+        <form id="cfg-form" novalidate>
+
+          <!-- 0. Monture -->
+          <section class="step" data-step="monture" aria-labelledby="t-monture">
+            <div class="step-title"><p class="eyebrow">Étape 1</p><h2 class="h3" id="t-monture">Choisissez votre monture.</h2><p class="muted">Ou parcourez <a href="collection.html?c=optique">toute la collection</a> et revenez ici.</p></div>
+            <div class="search-box">${search}<input class="input" type="search" id="frame-q" placeholder="Nom, forme, couleur…" aria-label="Rechercher une monture"></div>
+            <div class="product-grid" id="frame-grid" style="padding:0;grid-template-columns:repeat(auto-fill,minmax(200px,1fr))"></div>
+          </section>
+
+          <!-- 1. Correction -->
+          <section class="step" data-step="correction" aria-labelledby="t-corr">
+            <div class="step-title"><p class="eyebrow">Étape 2</p><h2 class="h3" id="t-corr">De quelle correction avez-vous besoin ?</h2><p class="muted">Indiquée sur votre ordonnance. Un doute ? Nos opticiens vérifient tout avant fabrication.</p></div>
+            <div class="options" id="opt-correction"></div>
+          </section>
+
+          <!-- 2. Verres -->
+          <section class="step" data-step="verres" aria-labelledby="t-verres">
+            <div class="step-title"><p class="eyebrow">Étape 3</p><h2 class="h3" id="t-verres">Choisissez vos verres.</h2></div>
+            <div class="step-group"><span class="label">Usage</span><div class="options cols-3" id="opt-usage"></div></div>
+            <div class="step-group" id="tint-group"><span class="label">Teinte & coloration</span>
+              <div class="tint-grid" id="opt-tint"></div>
+              <div class="options cols-2" id="opt-tintstyle" style="margin-top:6px"></div>
+            </div>
+            <div class="step-group" id="index-group"><span class="label">Amincissement</span>
+              <p class="small muted" id="index-hint">Plus votre correction est forte, plus un verre aminci est fin, léger et esthétique.</p>
+              <div class="options cols-2" id="opt-index"></div>
+            </div>
+          </section>
+
+          <!-- 3. Options -->
+          <section class="step" data-step="options" aria-labelledby="t-opt">
+            <div class="step-title"><p class="eyebrow">Étape 4</p><h2 class="h3" id="t-opt">Traitements et options.</h2><p class="muted">Anti-reflets, anti-rayures et anti-salissures sont toujours inclus.</p></div>
+            <div class="options" id="opt-treat"></div>
+          </section>
+
+          <!-- 4. Ordonnance -->
+          <section class="step" data-step="ordonnance" id="ordonnance" aria-labelledby="t-rx">
+            <div class="step-title"><p class="eyebrow">Étape 5</p><h2 class="h3" id="t-rx">Votre ordonnance.</h2><p class="muted">Moins de 3 ans pour les adultes de 16 à 42 ans, 5 ans au-delà (1 an pour les moins de 16 ans). Vos documents sont transmis de façon sécurisée à nos opticiens.</p></div>
+            <div class="options cols-3" id="rx-mode"></div>
+
+            <div id="rx-upload" class="step-group">
+              <label class="dropzone" id="drop">${upload}<b>Déposez votre ordonnance ici</b><span class="small muted">Photo ou PDF · 10 Mo max par fichier</span><span class="btn small secondary">Choisir un fichier</span><input type="file" id="rx-files" accept="image/*,application/pdf" multiple></label>
+              <div class="files" id="rx-list"></div>
+            </div>
+
+            <div id="rx-manual" class="step-group hide">
+              <div class="rx-wrap"><table class="rx-table">
+                <thead><tr><th></th><th>Sphère (SPH)</th><th>Cylindre (CYL)</th><th>Axe</th><th class="add-col">Addition (ADD)</th></tr></thead>
+                <tbody>
+                  <tr><td>Œil droit (OD)</td><td><select class="select" name="od_sph"></select></td><td><select class="select" name="od_cyl"></select></td><td><select class="select" name="od_axe"></select></td><td class="add-col"><select class="select" name="od_add"></select></td></tr>
+                  <tr><td>Œil gauche (OG)</td><td><select class="select" name="og_sph"></select></td><td><select class="select" name="og_cyl"></select></td><td><select class="select" name="og_axe"></select></td><td class="add-col"><select class="select" name="og_add"></select></td></tr>
+                </tbody></table></div>
+              <div class="form-grid">
+                <div class="field"><label for="ep">Écart pupillaire (mm)</label><select class="select" id="ep" name="ep"></select><span class="hint">Inconnu ? Laissez « Je ne sais pas », nous le mesurons avec votre photo.</span></div>
+                <div class="field"><label for="rx-date">Date de l’ordonnance</label><input class="input" type="date" id="rx-date" name="rx_date"></div>
+              </div>
+              <p class="small muted">Vous devrez tout de même nous transmettre une copie de l’ordonnance avant fabrication.</p>
+            </div>
+
+            <div id="rx-later" class="step-group hide">
+              <div class="eligible-box" style="background:#f2f8ff;border-color:#cfe3fb">${clock}<div><b style="color:var(--blue)">Envoyez-la après votre commande</b>Vous recevrez un lien par e-mail pour déposer votre ordonnance. La fabrication démarre à réception.</div></div>
+              <p class="small muted">Pas d’ordonnance ? <a href="rdv.html">Prenez rendez-vous</a> pour un examen de vue offert en magasin (non médical).</p>
+            </div>
+
+            <div class="step-group">
+              <span class="label">Prise en charge (facultatif)</span>
+              <p class="small muted hide" id="mut-offer">Indiquez votre mutuelle : nous vérifions vos droits avant votre venue. Ajoutez votre carte si vous l’avez sous la main.</p><label class="checkbox" id="mut-check"><input type="checkbox" id="mutuelle"> Je souhaite bénéficier de ma mutuelle (tiers payant ou devis)</label>
+              <div id="mutuelle-box" class="hide step-group">
+                <div class="form-grid"><div class="field"><label for="mut-name">Nom de la mutuelle</label><input class="input" id="mut-name" autocomplete="off"><span class="error">Requis pour vérifier vos droits.</span></div><div class="field"><label for="mut-num">N° d’adhérent</label><input class="input" id="mut-num" autocomplete="off"></div></div>
+                <label class="dropzone" style="padding:20px">${upload}<span class="small">Carte de mutuelle / attestation (photo ou PDF)</span><input type="file" id="mut-files" accept="image/*,application/pdf" multiple></label>
+                <div class="files" id="mut-list"></div>
+              </div>
+            </div>
+          </section>
+
+          <!-- 5. Récapitulatif -->
+          <section class="step" data-step="recap" aria-labelledby="t-recap">
+            <div class="step-title"><p class="eyebrow">Dernière étape</p><h2 class="h3" id="t-recap">Tout est prêt.</h2><p class="muted">Vérifiez votre configuration avant de l’ajouter au panier.</p></div>
+            <div id="recap"></div>
+          </section>
+
+          <div class="step-nav"><button type="button" class="btn gray" id="prev">Retour</button><button type="button" class="btn" id="next">Continuer</button></div>
+        </form>
+      </div>
+
+      <aside class="summary" aria-label="Récapitulatif" id="summary"></aside>
+    </div>
+  </div>
+</main>
+<div id="site-footer"></div>
+
+<script src="assets/js/data.js?v=5"></script>
+<script src="assets/js/catalog.js?v=5"></script>
+<script src="assets/js/frames.js?v=5"></script>
+<script src="assets/js/app.js?v=8"></script>
+<script>
+RC.boot(() => {
+  const { $, $$, icon, esc, CONFIG: C } = RC;
+  // icônes inline dans le HTML statique
+  $$(".step").forEach(s => s.innerHTML = s.innerHTML.replace(/\$\{search\}/g, icon.search).replace(/\$\{upload\}/g, icon.upload).replace(/\$\{clock\}/g, icon.clock));
+
+  const P = RC.params();
+  const editKey = P.get("edit"), replaceKey = P.get("replace");
+  const editing = editKey ? RC.cart.items().find(i => i.key === editKey) : null;
+  let product = RC.product(P.get("id")) || (editing && RC.product(editing.id));
+  let color = product ? RC.colorOf(product, P.get("c") || (editing && editing.color)).c : null;
+
+  const cfg = Object.assign({ correction: "unifocal", usage: product && product.cat === "solaire" ? "soleil" : "clair", index: "1.5", tint: "gris", tintStyle: "uni", treatments: C.treatments.filter(t => t.included).map(t => t.id) }, editing && editing.cfg);
+  if (product && product.cat === "blue" && !cfg.treatments.includes("blue")) cfg.treatments.push("blue");
+  const rx = { mode: "upload", files: [], mutuelle: false, mutFiles: [] };
+  // Mode de règlement : en ligne, ou demande « offre 2 paires » (0 €, finalisée en magasin)
+  const OFFER_MAX = 2;
+  let pay = P.get("mode") === "offre" || (editing && editing.offer) || RC.store.get("mode", "") === "offre" ? "offre" : "ligne";
+  const offer = () => pay === "offre";
+  const offerCount = () => RC.cart.items().filter(i => i.offer && i.key !== (editKey || replaceKey)).length;
+
+  const ALL = ["monture", "correction", "verres", "options", "ordonnance", "recap"];
+  const LABELS = { monture: "Monture", correction: "Correction", verres: "Verres", options: "Options", ordonnance: "Ordonnance", recap: "Récapitulatif" };
+  const steps = () => ALL.filter(s => !(s === "monture" && product && P.get("id")) && !(s === "ordonnance" && cfg.correction === "neutre"));
+  let cur = 0;
+  if (location.hash === "#ordonnance" && product) cur = steps().indexOf("ordonnance");
+
+  const priceTag = (n, incl) => offer() ? `<span class="opt-price incl">Inclus</span>` : `<span class="opt-price${!n || incl ? " incl" : ""}">${incl ? "Inclus" : n ? "+ " + RC.euro(n) : "Inclus"}</span>`;
+  const radioOpts = (host, list, key, opts = {}) => {
+    $(host).innerHTML = list.map(o => `<label class="opt${opts.disabled && opts.disabled(o) ? " disabled" : ""}"><input type="radio" name="${key}" value="${o.id}" ${cfg[key] === o.id ? "checked" : ""}>${opts.ico ? `<span class="opt-ico">${opts.ico(o)}</span>` : ""}<span class="opt-main"><b>${o.name}</b><span>${o.desc || ""}</span></span>${priceTag(o.price)}</label>`).join("");
+    $$(`${host} input`).forEach(i => i.onchange = () => { cfg[key] = i.value; renderAll(); });
+  };
+
+  /* ---------- Monture ---------- */
+  function renderFrames() {
+    const q = $("#frame-q").value;
+    const list = (q ? RC.search(q) : RC.bestSellers(null, 60)).filter(p => p.avail).slice(0, 24);
+    $("#frame-grid").innerHTML = list.map(p => `<button type="button" class="card on-white" data-pick="${p.id}" style="text-align:left;border:2px solid ${product === p ? "var(--blue)" : "transparent"}"><div class="card-media" style="aspect-ratio:16/9;padding:14px">${RC.imgTag(p, p.colors[0], 400)}</div><div class="card-body" style="padding:6px 16px 16px"><b>${esc(p.name)}</b><span class="small muted">${RC.catLabel(p.cat)} · ${RC.euro(p.price)}</span></div></button>`).join("");
+    $$("[data-pick]").forEach(b => b.onclick = () => { product = RC.product(b.dataset.pick); color = product.colors[0].c; if (product.cat === "solaire") cfg.usage = "soleil"; renderFrames(); renderSummary(); });
+  }
+  $("#frame-q").addEventListener("input", renderFrames);
+
+  /* ---------- Ordonnance : listes de valeurs ---------- */
+  const range = (a, b, s, f) => { const r = []; for (let v = a; v <= b + 1e-9; v += s) r.push(f(+v.toFixed(2))); return r; };
+  const signed = v => (v > 0 ? "+" : v < 0 ? "−" : "") + Math.abs(v).toFixed(2);
+  const fill = (name, vals, def) => $$(`[name="${name}"]`).forEach(s => s.innerHTML = vals.map(v => `<option value="${v[0]}" ${v[0] === def ? "selected" : ""}>${v[1]}</option>`).join(""));
+  ["od", "og"].forEach(e => {
+    fill(e + "_sph", range(-12, 8, .25, v => [String(v), signed(v)]), "0");
+    fill(e + "_cyl", range(-6, 0, .25, v => [String(v), signed(v)]), "0");
+    fill(e + "_axe", [["", "—"]].concat(range(0, 180, 1, v => [String(v), v + "°"])), "");
+    fill(e + "_add", [["", "—"]].concat(range(.75, 3.5, .25, v => [String(v), signed(v)])), "");
+  });
+  $("#ep").innerHTML = `<option value="">Je ne sais pas</option>` + range(50, 76, .5, v => `<option>${v}</option>`).join("");
+  $("#rx-date").max = new Date().toISOString().slice(0, 10);
+  const maxSph = () => Math.max(...["od", "og"].map(e => Math.abs(+$(`[name="${e}_sph"]`).value) + Math.abs(+$(`[name="${e}_cyl"]`).value) / 2));
+  const suggestedIndex = () => { const m = maxSph(); return m > 6 ? "1.74" : m > 4 ? "1.67" : m > 2 ? "1.6" : "1.5"; };
+  $$("#rx-manual select").forEach(s => s.addEventListener("change", () => { if (rx.mode === "manual") { cfg.index = suggestedIndex(); renderAll(); } }));
+
+  /* ---------- Fichiers ---------- */
+  const fmtSize = n => n > 1e6 ? (n / 1e6).toFixed(1) + " Mo" : Math.round(n / 1e3) + " Ko";
+  function bindFiles(input, listEl, arr) {
+    const draw = () => {
+      listEl.innerHTML = arr.map((f, i) => `<div class="file-row">${f.type.startsWith("image/") ? `<img src="${f.url}" alt="">` : `<span class="fi">PDF</span>`}<span class="fn">${esc(f.name)}<br><span class="fs">${fmtSize(f.size)}</span></span><button type="button" class="remove" data-i="${i}" style="margin:0">Retirer</button></div>`).join("");
+      $$("[data-i]", listEl).forEach(b => b.onclick = () => { arr.splice(+b.dataset.i, 1); draw(); renderSummary(); });
+    };
+    const add = files => {
+      [...files].forEach(f => {
+        if (f.size > 10e6) { RC.toast(`« ${esc(f.name)} » dépasse 10 Mo.`); return; }
+        if (!/^image\/|application\/pdf/.test(f.type)) { RC.toast("Formats acceptés : photo ou PDF."); return; }
+        arr.push({ name: f.name, size: f.size, type: f.type, url: f.type.startsWith("image/") ? URL.createObjectURL(f) : "", file: f });
+      });
+      draw(); renderSummary();
+    };
+    input.addEventListener("change", e => { add(e.target.files); e.target.value = ""; });
+    const zone = input.closest(".dropzone");
+    ["dragenter", "dragover"].forEach(ev => zone.addEventListener(ev, e => { e.preventDefault(); zone.classList.add("drag"); }));
+    ["dragleave", "drop"].forEach(ev => zone.addEventListener(ev, e => { e.preventDefault(); zone.classList.remove("drag"); }));
+    zone.addEventListener("drop", e => add(e.dataTransfer.files));
+  }
+  bindFiles($("#rx-files"), $("#rx-list"), rx.files);
+  bindFiles($("#mut-files"), $("#mut-list"), rx.mutFiles);
+  $("#mutuelle").onchange = e => { rx.mutuelle = e.target.checked; $("#mutuelle-box").classList.toggle("hide", !rx.mutuelle); };
+
+  /* ---------- Rendu des étapes ---------- */
+  function renderAll() {
+    const lensIco = o => RC.frame("Rond", "ARG", { material: "Métal", lens: o.id === "soleil" ? "sun" : o.id === "photo" ? "#7a8597" : "clear", shadow: false });
+    radioOpts("#opt-correction", C.correction, "correction", { ico: o => ({ unifocal: icon.eye, progressif: icon.glasses, lecture: icon.doc, neutre: icon.sparkle }[o.id]) });
+    radioOpts("#opt-usage", C.usage, "usage", { ico: lensIco });
+    $("#tint-group").classList.toggle("hide", cfg.usage !== "soleil");
+    $("#opt-tint").innerHTML = C.tints.map(t => `<label class="tint-opt"><input type="radio" name="tint" value="${t.id}" ${cfg.tint === t.id ? "checked" : ""}><span class="tint-dot" style="background:linear-gradient(180deg,${RC.mix(t.hex, "#000", .2)},${RC.mix(t.hex, "#fff", .25)})"></span>${t.name}</label>`).join("");
+    $$("#opt-tint input").forEach(i => i.onchange = () => { cfg.tint = i.value; renderAll(); });
+    radioOpts("#opt-tintstyle", C.tintStyles, "tintStyle");
+    $("#index-group").classList.toggle("hide", cfg.correction === "neutre");
+    radioOpts("#opt-index", C.index, "index", { ico: o => `<span class="thickness" style="height:30px"><i style="height:${Math.round(30 * o.thick)}px"></i></span>` });
+    if (rx.mode === "manual") $("#index-hint").innerHTML = `D’après votre ordonnance, nous recommandons <b>${(C.index.find(i => i.id === suggestedIndex()) || {}).name}</b>.`;
+    $("#opt-treat").innerHTML = C.treatments.map(t => `<label class="opt${t.included ? " selected" : ""}"><input type="checkbox" value="${t.id}" ${cfg.treatments.includes(t.id) ? "checked" : ""} ${t.included ? "disabled" : ""}><span class="opt-ico">${t.included ? icon.check : icon.sparkle}</span><span class="opt-main"><b>${t.name}</b><span>${t.desc}</span></span>${priceTag(t.price, t.included || (t.id === "blue" && product && product.cat === "blue"))}</label>`).join("");
+    $$("#opt-treat input").forEach(i => i.onchange = () => { cfg.treatments = i.checked ? [...cfg.treatments, i.value] : cfg.treatments.filter(x => x !== i.value); renderSummary(); });
+    if (offer() && cfg.correction === "neutre") cfg.correction = "unifocal";
+    $$('#opt-correction input[value="neutre"]').forEach(i => i.closest(".opt").classList.toggle("hide", offer()));
+    $("#rx-mode").innerHTML = [["upload", "Importer", "Photo ou PDF", icon.upload], ["manual", "Saisir", "Je recopie mes valeurs", icon.doc], offer() ? ["later", "En magasin", "J’apporte mon ordonnance en magasin", icon.store] : ["later", "Plus tard", "Après la commande", icon.clock]]
+      .map(([v, b, s, i]) => `<label class="opt"><input type="radio" name="rxmode" value="${v}" ${rx.mode === v ? "checked" : ""}><span class="opt-ico">${i}</span><span class="opt-main"><b>${b}</b><span>${s}</span></span></label>`).join("");
+    $$("#rx-mode input").forEach(i => i.onchange = () => { rx.mode = i.value; ["upload", "manual", "later"].forEach(m => $("#rx-" + m).classList.toggle("hide", m !== rx.mode)); renderAll(); });
+    $$(".add-col").forEach(td => td.classList.toggle("hide", cfg.correction !== "progressif"));
+    if (offer()) { $("#mutuelle").checked = true; rx.mutuelle = true; }
+    $("#mut-check").classList.toggle("hide", offer()); $("#mut-offer").classList.toggle("hide", !offer());
+    $("#mutuelle-box").classList.toggle("hide", !rx.mutuelle);
+    renderSummary();
+  }
+
+  function lensForPreview() {
+    if (cfg.usage === "soleil") return cfg.tintStyle === "miroir" ? "mirror" : (C.tints.find(t => t.id === cfg.tint) || {}).hex;
+    if (cfg.usage === "photo") return "#8a93a3";
+    return "clear";
+  }
+
+  function renderSummary() {
+    const s = $("#summary");
+    if (!product) { s.innerHTML = `<div class="sum-frame">${RC.frame("Carré", "BLK", { lens: "clear", shadow: false })}</div><h4>Aucune monture choisie</h4><p class="small muted">Sélectionnez une monture pour voir le prix.</p>`; return; }
+    const col = RC.colorOf(product, color);
+    const n = (l, id) => (l.find(x => x.id === id) || {});
+    const line = (label, value, price) => `<div><dt>${label}</dt><dd>${value}${price ? ` <span class="muted">+${RC.euro(price)}</span>` : ""}</dd></div>`;
+    const extras = cfg.treatments.filter(t => !n(C.treatments, t).included);
+    const blueIncl = product.cat === "blue";
+    const total = offer() ? 0 : RC.configPrice(product, cfg) - (blueIncl && cfg.treatments.includes("blue") ? n(C.treatments, "blue").price : 0);
+    s.innerHTML = `
+      <div class="sum-frame"><img src="${RC.img(col.i[0], 600)}" alt="${esc(product.name)}"></div>
+      <div><h4>${esc(product.name)}</h4><p class="small muted">${esc(col.n)} · ${product.shape}</p></div>
+      <div class="lens-preview" style="padding:10px 14px">${RC.frame(product.shape === "Masque" ? "Carré" : product.shape, "BLK", { material: product.material, lens: lensForPreview(), shadow: false })}<span class="small muted">Aperçu de vos verres</span></div>
+      <dl>
+        ${offer() ? line("Offre", "2 paires 100 % Santé") : line("Monture", RC.euro(product.price))}
+        ${line("Correction", n(C.correction, cfg.correction).name, n(C.correction, cfg.correction).price)}
+        ${cfg.correction !== "neutre" ? line("Verres", n(C.index, cfg.index).name, n(C.index, cfg.index).price) : ""}
+        ${line("Usage", n(C.usage, cfg.usage).name, n(C.usage, cfg.usage).price)}
+        ${cfg.usage === "soleil" ? line("Teinte", `${n(C.tints, cfg.tint).name} · ${n(C.tintStyles, cfg.tintStyle).name}`, n(C.tintStyles, cfg.tintStyle).price) : ""}
+        ${extras.map(t => line("Option", n(C.treatments, t).name, blueIncl && t === "blue" ? 0 : n(C.treatments, t).price)).join("")}
+        ${line("Traitements", "Anti-reflets, rayures, salissures")}
+        ${cfg.correction !== "neutre" ? line("Ordonnance", rx.mode === "upload" ? (rx.files.length ? `${rx.files.length} fichier(s)` : "À importer") : rx.mode === "manual" ? "Saisie manuelle" : "Envoi ultérieur") : ""}
+      </dl>
+      ${offer() ? `<div class="total"><span>Reste à charge<small>estimé</small></span><span>${RC.euro(0)}*</span></div>
+      <p class="tiny">* Sous réserve de vos droits (complémentaire responsable ou CSS, renouvellement ouvert), vérifiés par votre magasin.</p>` : `<div class="total"><span>Total<small>TTC · livraison offerte</small></span><span>${RC.euro(total)}</span></div>
+      <p class="tiny">Prise en charge mutuelle possible : nous vous envoyons un devis normalisé avant fabrication.</p>`}`;
+    s.dataset.total = total;
+  }
+
+  function renderRecap() {
+    const col = RC.colorOf(product, color);
+    $("#recap").innerHTML = `
+      <div class="perks" style="padding:6px 22px"><ul>
+        <li>${icon.glasses}<span><b>${esc(product.name)}</b> · ${esc(col.n)}</span></li>
+        <li>${icon.lens}<span>${RC.cfgLabel(cfg)}</span></li>
+        <li>${icon.sparkle}<span>Anti-reflets, anti-rayures et anti-salissures inclus</span></li>
+        ${cfg.correction !== "neutre" ? `<li>${icon.doc}<span>Ordonnance : ${rx.mode === "upload" ? rx.files.map(f => esc(f.name)).join(", ") : rx.mode === "manual" ? "valeurs saisies" : "envoi après commande"}</span></li>` : ""}
+        ${offer() ? `<li>${icon.euro}<span>Paire ${Math.min(offerCount() + 1, OFFER_MAX)} sur ${OFFER_MAX} · mutuelle : ${esc($("#mut-name").value)}</span></li>` : `<li>${icon.bolt}<span>Fabrication sous 48 h après validation de l’ordonnance par un opticien</span></li>`}
+      </ul></div>
+      ${offer() ? `<div class="eligible-box" style="margin-top:12px">${icon.store}<div><b>Finalisation en magasin</b><br>Rien à payer maintenant. Votre magasin vérifie votre prise en charge (100 % Santé, mutuelle) et vous appelle sous 48 h. Vous finalisez sur place avec votre carte Vitale et repartez avec vos lunettes.</div></div>` : ""}
+      <label class="checkbox" style="margin-top:8px"><input type="checkbox" id="rx-consent" ${cfg.correction === "neutre" ? "checked" : ""}> J’accepte que mes données de santé (ordonnance) soient utilisées uniquement pour la fabrication de mes lunettes. <a href="infos.html#confidentialite">En savoir plus</a></label>`;
+  }
+
+  function validate(step) {
+    if (step === "monture" && !product) { RC.toast("Choisissez une monture pour continuer."); return false; }
+    if (step === "ordonnance" && rx.mode === "upload" && !rx.files.length) { RC.toast("Ajoutez votre ordonnance, saisissez-la, ou choisissez « Plus tard »."); return false; }
+    if (step === "ordonnance" && offer()) { const bad = !$("#mut-name").value.trim(); $("#mut-name").closest(".field").classList.toggle("has-error", bad); if (bad) { RC.toast("Indiquez votre mutuelle pour que nous vérifiions vos droits."); return false; } }
+    if (step === "recap" && offer() && offerCount() >= OFFER_MAX) { RC.toast(`Votre demande compte déjà ${OFFER_MAX} paires.`); return false; }
+    if (step === "recap" && cfg.correction !== "neutre" && !$("#rx-consent").checked) { RC.toast("Merci d’accepter le traitement de votre ordonnance."); return false; }
+    return true;
+  }
+
+  function go(i) {
+    const S = steps(); cur = Math.max(0, Math.min(S.length - 1, i));
+    const name = S[cur];
+    $$(".step").forEach(s => s.classList.toggle("active", s.dataset.step === name));
+    $("#stepper").innerHTML = S.map((s, j) => `<li class="${j < cur ? "done" : j === cur ? "current" : ""}"><div class="bar-step"><i></i></div><span>${LABELS[s]}</span></li>`).join("");
+    $("#prev").style.visibility = cur === 0 ? "hidden" : "visible";
+    $("#next").textContent = name === "recap" ? (editing ? "Mettre à jour le panier" : offer() ? "Ajouter ma paire à la demande" : "Ajouter au panier") : "Continuer";
+    if (name === "monture") renderFrames();
+    if (name === "recap") renderRecap();
+    if (name === "ordonnance") ["upload", "manual", "later"].forEach(m => $("#rx-" + m).classList.toggle("hide", m !== rx.mode));
+    window.scrollTo({ top: 0, behavior: "smooth" });
+  }
+  $("#prev").onclick = () => go(cur - 1);
+  $("#next").onclick = () => {
+    const S = steps(), name = S[cur];
+    if (!validate(name)) return;
+    if (name !== "recap") return go(cur + 1);
+    // ajout au panier
+    const rxLabel = cfg.correction === "neutre" ? "" : rx.mode === "upload" ? rx.files.map(f => f.name).join(", ") : rx.mode === "manual" ? "saisie manuelle" : offer() ? "apportée en magasin" : "à envoyer";
+    const manual = rx.mode === "manual" ? Object.fromEntries($$("#rx-manual select, #rx-manual input").map(e => [e.name || e.id, e.value])) : null;
+    const item = { id: product.id, color, cfg: { ...cfg }, rx: rxLabel, rxValues: manual, mutuelle: rx.mutuelle ? { name: $("#mut-name").value, num: $("#mut-num").value, files: rx.mutFiles.map(f => f.name) } : null, price: offer() ? 0 : +$("#summary").dataset.total, offer: offer() };
+    let items = RC.cart.items();
+    const k = editKey || replaceKey;
+    if (k && items.some(i => i.key === k)) { items = items.map(i => i.key === k ? { ...item, key: k, qty: i.qty } : i); RC.cart.save(items); }
+    else RC.cart.add(item);
+    // NB : en production, les fichiers (rx.files / rx.mutFiles) sont envoyés à l'application Shopify (pièces jointes de commande).
+    RC.openCart();
+    const n = RC.cart.items().filter(i => i.offer).length, ok = icon.check.replace("<svg", '<svg width="16" height="16"');
+    RC.toast(!offer() ? `${ok} Vos lunettes sont dans le panier.` : n < OFFER_MAX ? `${ok} Paire ${n} ajoutée. <a href="collection.html?c=optique" style="color:inherit;text-decoration:underline">Choisissez votre 2e paire</a>` : `${ok} Vos ${OFFER_MAX} paires sont prêtes : validez votre demande.`);
+  };
+
+  $$("#pay-mode [data-ico]").forEach(e => e.innerHTML = icon[e.dataset.ico] || "");
+  $$("#pay-mode input").forEach(i => { i.checked = i.value === pay; i.onchange = () => { pay = i.value; RC.store.set("mode", offer() ? "offre" : ""); renderAll(); go(cur); }; });
+  renderAll();
+  go(cur);
+});
+</script>
+</body>
+</html>

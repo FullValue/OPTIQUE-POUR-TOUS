@@ -1,0 +1,52 @@
+<section class="section" style="padding-top:0" data-lens-tabs>
+  <div class="container wide">
+    <div class="lens-tabs"><div class="segmented" role="tablist" style="flex-wrap:wrap;justify-content:center">
+      {%- for block in section.blocks -%}<button role="tab" data-l="{{ block.settings.anchor | default: block.id }}" aria-selected="{{ forloop.first }}">{{ block.settings.name | escape }}</button>{%- endfor -%}
+    </div></div>
+    {%- for block in section.blocks -%}
+      {%- assign b = block.settings -%}
+      <div class="lens-panel{% if forloop.first %} active{% endif %}" id="{{ b.anchor | default: block.id }}" role="tabpanel" {{ block.shopify_attributes }}>
+        <div class="lens-visual">
+          {%- if b.image != blank -%}{{ b.image | image_url: width: 1000 | image_tag: sizes: '50vw', style: 'width:100%;height:100%;object-fit:cover' }}
+          {%- else -%}<div style="width:78%" data-frame="{{ b.shape }}" data-lens="{{ b.lens }}" data-shadow="false"></div>{%- endif -%}
+        </div>
+        <div class="stack">
+          <p class="eyebrow">{{ b.short | escape }}</p><h2 class="h2">{{ b.name | escape }}</h2><div class="lead">{{ b.text }}</div>
+          {%- if b.bullets != blank -%}
+            <ul class="feature-list" style="margin-top:8px">{%- assign bl = b.bullets | newline_to_br | split: '<br />' -%}{%- for t in bl -%}{%- assign t = t | strip -%}{%- if t != blank -%}<li style="color:var(--text)">{% render 'icon', name: 'check' %}<span>{{ t | escape }}</span></li>{%- endif -%}{%- endfor -%}</ul>
+          {%- endif -%}
+          {% render 'buttons', s: b, style: 'margin-top:12px' %}
+        </div>
+      </div>
+    {%- endfor -%}
+  </div>
+</section>
+<script>
+(function () {
+  var root = document.currentScript.previousElementSibling;
+  var show = function (id) {
+    root.querySelectorAll('[data-l]').forEach(function (b) { b.setAttribute('aria-selected', b.dataset.l === id); });
+    root.querySelectorAll('.lens-panel').forEach(function (p) { p.classList.toggle('active', p.id === id); });
+  };
+  root.querySelectorAll('[data-l]').forEach(function (b) { b.addEventListener('click', function () { show(b.dataset.l); history.replaceState(null, '', '#' + b.dataset.l); }); });
+  var h = location.hash.slice(1); if (h && root.querySelector('[data-l="' + h + '"]')) show(h);
+  root.addEventListener('shopify:block:select', function (e) { if (e.target.id) show(e.target.id); });
+})();
+</script>
+{% schema %}
+{
+  "name": "Onglets verres",
+  "blocks": [ { "type": "lens", "name": "Verre", "settings": [
+    { "type": "text", "id": "name", "label": "Nom", "default": "Unifocaux" },
+    { "type": "text", "id": "anchor", "label": "Ancre (id)", "default": "unifocaux" },
+    { "type": "text", "id": "short", "label": "Sur-titre", "default": "Vision de loin ou de près" },
+    { "type": "richtext", "id": "text", "label": "Texte", "default": "<p>Pour la myopie, l’hypermétropie ou l’astigmatisme.</p>" },
+    { "type": "textarea", "id": "bullets", "label": "Points forts (un par ligne)" },
+    { "type": "image_picker", "id": "image", "label": "Image (sinon illustration)" },
+    { "type": "select", "id": "shape", "label": "Forme de l’illustration", "default": "Rond", "options": [ { "value": "Rond", "label": "Rond" }, { "value": "Rectangle", "label": "Rectangle" }, { "value": "Aviateur", "label": "Aviateur" }, { "value": "Carré", "label": "Carré" }, { "value": "Ovale", "label": "Ovale" } ] },
+    { "type": "select", "id": "lens", "label": "Verres de l’illustration", "default": "clear", "options": [ { "value": "clear", "label": "Clairs" }, { "value": "sun", "label": "Solaires" }, { "value": "#e9eefc", "label": "Reflet bleu" }, { "value": "#8a93a3", "label": "Photochromiques" } ] },
+ { "type": "header", "content": "Boutons" }, { "type": "text", "id": "btn1_label", "label": "Bouton 1", "default": "Choisir ces verres" }, { "type": "url", "id": "btn1_link", "label": "Lien 1" }, { "type": "select", "id": "btn1_style", "label": "Style 1", "default": "", "options": [ { "value": "", "label": "Bleu" }, { "value": "dark", "label": "Noir" }, { "value": "light", "label": "Blanc" }, { "value": "gray", "label": "Gris" }, { "value": "secondary", "label": "Contour" }, { "value": "ghost-light", "label": "Transparent (fond sombre)" }, { "value": "lg", "label": "Grand bleu" } ] }, { "type": "text", "id": "btn2_label", "label": "Bouton 2", "default": "Voir les montures" }, { "type": "url", "id": "btn2_link", "label": "Lien 2" }, { "type": "select", "id": "btn2_style", "label": "Style 2", "default": "link", "options": [ { "value": "", "label": "Bleu" }, { "value": "dark", "label": "Noir" }, { "value": "light", "label": "Blanc" }, { "value": "gray", "label": "Gris" }, { "value": "secondary", "label": "Contour" }, { "value": "ghost-light", "label": "Transparent (fond sombre)" }, { "value": "lg", "label": "Grand bleu" }, { "value": "link", "label": "Lien flèche" } ] }
+  ] } ],
+  "presets": [{ "name": "Onglets verres", "blocks": [ { "type": "lens" } ] }]
+}
+{% endschema %}

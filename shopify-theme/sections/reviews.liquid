@@ -1,0 +1,88 @@
+{%- assign s = section.settings -%}
+<section class="section {{ s.bg }}" aria-labelledby="h-{{ section.id }}"{% if s.anchor != blank %} id="{{ s.anchor }}"{% endif %}>
+  <div class="container wide">
+    <div class="section-head reveal">
+      <div><h2 class="h2" id="h-{{ section.id }}">{{ s.heading | escape }}</h2>
+        {%- if s.score != blank -%}
+          <div class="rating-head" style="margin-top:12px"><span class="stars">{% for i in (1..5) %}{% render 'icon', name: 'star' %}{% endfor %}</span><b>{{ s.score | escape }}</b><span class="muted small">{{ s.count_text | escape }}</span></div>
+        {%- endif -%}
+      </div>
+    </div>
+  </div>
+  {%- assign apps = section.blocks | where: 'type', '@app' -%}
+  {%- if apps.size > 0 -%}
+    <div class="container wide">{%- for block in apps -%}{% render block %}{%- endfor -%}</div>
+  {%- else -%}
+    {%- liquid
+      assign reviews = section.blocks | where: 'type', 'review'
+      assign total = reviews.size
+      assign half = total | plus: 1 | divided_by: 2
+      assign two_rows = false
+      if s.rows == '2' and total > 3
+        assign two_rows = true
+      endif
+      assign reps = 1
+      if total > 0 and total < 8
+        assign reps = 8 | divided_by: total | plus: 1
+      endif
+    -%}
+    {%- if s.layout == 'marquee' and total > 0 -%}
+      <div class="reveal">
+        <div class="reviews-marquee" data-marquee>
+          {%- for row in (1..2) -%}
+            {%- if row == 2 and two_rows == false -%}{%- break -%}{%- endif -%}
+            {%- capture group -%}
+              {%- for r in (1..reps) -%}
+                {%- for block in reviews -%}
+                  {%- if two_rows -%}
+                    {%- if row == 1 and forloop.index > half -%}{%- continue -%}{%- endif -%}
+                    {%- if row == 2 and forloop.index <= half -%}{%- continue -%}{%- endif -%}
+                  {%- endif -%}
+                  {% render 'review-card', block: block %}
+                {%- endfor -%}
+              {%- endfor -%}
+            {%- endcapture -%}
+            <div class="marquee-row{% if row == 2 %} reverse{% endif %}" style="--dur:{% if row == 2 %}{{ s.speed | times: 1.2 | round }}{% else %}{{ s.speed }}{% endif %}s">
+              <div class="marquee-group">{{ group }}</div>
+              <div class="marquee-group" aria-hidden="true">{{ group }}</div>
+            </div>
+          {%- endfor -%}
+        </div>
+        <div class="container wide marquee-toggle"><button type="button" data-marquee-toggle aria-label="Mettre en pause le défilement des avis">{% render 'icon', name: 'pause' %}</button></div>
+      </div>
+    {%- else -%}
+      <div class="shelf-wrap reveal" data-shelf-wrap>
+        <div class="shelf" style="grid-auto-columns:minmax(300px,380px)">
+          {%- for block in reviews -%}{% render 'review-card', block: block %}{%- endfor -%}
+        </div>
+        <div class="shelf-nav"><button data-shelf-prev aria-label="{{ 'general.previous' | t }}">{% render 'icon', name: 'left' %}</button><button data-shelf-next aria-label="{{ 'general.next' | t }}">{% render 'icon', name: 'right' %}</button></div>
+      </div>
+    {%- endif -%}
+  {%- endif -%}
+</section>
+{% schema %}
+{
+  "name": "Avis clients",
+  "settings": [
+    { "type": "paragraph", "content": "Ne publiez que de vrais avis. Pour des avis vérifiés et synchronisés, ajoutez le bloc d’une app d’avis." },
+    { "type": "text", "id": "heading", "label": "Titre", "default": "À vos yeux." },
+    { "type": "text", "id": "score", "label": "Note globale (ex. 4,8 / 5)" },
+    { "type": "text", "id": "count_text", "label": "Nombre d’avis (ex. · 1 200 avis vérifiés)" },
+    { "type": "select", "id": "layout", "label": "Présentation", "default": "marquee", "options": [ { "value": "marquee", "label": "Défilement automatique" }, { "value": "carousel", "label": "Carrousel avec flèches" } ] },
+    { "type": "select", "id": "rows", "label": "Rangées (défilement)", "default": "2", "options": [ { "value": "1", "label": "1" }, { "value": "2", "label": "2 (sens inverse)" } ] },
+    { "type": "range", "id": "speed", "label": "Durée d’un tour (secondes)", "min": 30, "max": 150, "step": 10, "default": 80 },
+    { "type": "select", "id": "bg", "label": "Fond", "default": "alt", "options": [ { "value": "", "label": "Blanc" }, { "value": "alt", "label": "Gris clair" }, { "value": "dark", "label": "Noir" } ] }, { "type": "text", "id": "anchor", "label": "Ancre (id)", "info": "Pour les liens du type /pages/services#garanties." }
+  ],
+  "blocks": [
+    { "type": "@app" },
+    { "type": "review", "name": "Avis", "settings": [
+      { "type": "text", "id": "name", "label": "Prénom", "default": "Prénom N." },
+      { "type": "text", "id": "city", "label": "Ville" },
+      { "type": "range", "id": "rating", "label": "Note", "min": 1, "max": 5, "step": 1, "default": 5 },
+      { "type": "textarea", "id": "text", "label": "Avis", "default": "Remplacez ce texte par un avis client réel." },
+      { "type": "checkbox", "id": "verified", "label": "Avis vérifié", "default": false }
+    ] }
+  ],
+  "presets": [{ "name": "Avis clients", "blocks": [ { "type": "review" }, { "type": "review" }, { "type": "review" } ] }]
+}
+{% endschema %}

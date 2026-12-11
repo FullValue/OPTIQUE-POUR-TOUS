@@ -1,0 +1,10 @@
+{%- comment -%} Style d'une pastille couleur à partir du SKU (code coloris) ou de l'image de la variante. {%- endcomment -%}
+{%- liquid
+  assign code = variant.sku | split: '-' | last
+  if settings.swatch_url_pattern != blank and code != blank
+    assign url = settings.swatch_url_pattern | replace: '{code}', code
+  elsif variant.featured_image
+    assign url = variant.featured_image | image_url: width: 60
+  endif
+-%}
+background:#c8c8cc{% if url %} url('{{ url }}') center/cover{% endif %}

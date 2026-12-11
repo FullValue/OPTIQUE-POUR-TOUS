@@ -1,0 +1,26 @@
+<div class="container customer">
+  <p><a class="link-arrow small" href="{{ routes.account_url }}">Retour au compte</a></p>
+  <h1 class="h1">{{ 'customer.addresses' | t }}</h1>
+  {%- paginate customer.addresses by 10 -%}
+    {%- for address in customer.addresses -%}
+      <div class="feature-card">
+        {%- if address == customer.default_address -%}<span class="badge">Par défaut</span>{%- endif -%}
+        {{ address | format_address }}
+        {%- form 'customer_address', address, class: 'stack' -%}
+          <details><summary class="small">Modifier</summary>{% render 'address-fields', form: form, address: address %}<button class="btn small" type="submit">Enregistrer</button></details>
+        {%- endform -%}
+        <form method="post" action="{{ address.url }}" onsubmit="return confirm('Supprimer cette adresse ?')"><input type="hidden" name="_method" value="delete"><button class="remove" type="submit">Supprimer</button></form>
+      </div>
+    {%- endfor -%}
+  {%- endpaginate -%}
+  <div class="feature-card">
+    <h3>Nouvelle adresse</h3>
+    {%- form 'customer_address', customer.new_address, class: 'stack' -%}
+      {% render 'address-fields', form: form, address: customer.new_address %}
+      <button class="btn" type="submit">Ajouter</button>
+    {%- endform -%}
+  </div>
+</div>
+{% schema %}
+{ "name": "Adresses" }
+{% endschema %}

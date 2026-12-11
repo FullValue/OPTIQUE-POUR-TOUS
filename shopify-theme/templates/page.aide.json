@@ -1,0 +1,82 @@
+{
+  "sections": {
+    "hero": {
+      "type": "page-hero",
+      "settings": {
+        "eyebrow": "Aide",
+        "heading": "Comment pouvons-nous vous aider ?",
+        "pb": 0
+      }
+    },
+    "faq": {
+      "type": "faq",
+      "settings": {
+        "heading": "Questions fréquentes",
+        "anchor": "faq",
+        "bg": ""
+      },
+      "blocks": {
+        "qa_141": {
+          "type": "qa",
+          "settings": {
+            "question": "Comment envoyer mon ordonnance ?",
+            "answer": "<p>Lors de la configuration de vos verres : importez une photo ou un PDF, saisissez vos valeurs, ou choisissez de l’envoyer après la commande.</p>"
+          }
+        },
+        "qa_142": {
+          "type": "qa",
+          "settings": {
+            "question": "Quels sont les délais ?",
+            "answer": "<p>Fabrication sous 48 h après validation de l’ordonnance, puis 3 à 5 jours ouvrés de livraison (24 h en express). En magasin, la plupart des lunettes sont prêtes en 10 minutes.</p>"
+          }
+        },
+        "qa_143": {
+          "type": "qa",
+          "settings": {
+            "question": "Puis-je utiliser ma mutuelle ?",
+            "answer": "<p>Oui. Indiquez votre mutuelle dans le configurateur ou en magasin : nous vous envoyons un devis normalisé et pratiquons le tiers payant lorsque les accords le permettent.</p>"
+          }
+        },
+        "qa_144": {
+          "type": "qa",
+          "settings": {
+            "question": "Comment retourner mes lunettes ?",
+            "answer": "<p>Contactez-nous dans les 30 jours suivant la réception. Les montures seules et les verres sans correction sont repris gratuitement ; les verres correcteurs fabriqués sur mesure relèvent de notre garantie d’adaptation.</p>"
+          }
+        },
+        "qa_145": {
+          "type": "qa",
+          "settings": {
+            "question": "Puis-je retirer ma commande en magasin ?",
+            "answer": "<p>Oui, choisissez le retrait en magasin au moment du paiement. L’ajustement de la monture est offert sur place.</p>"
+          }
+        }
+      },
+      "block_order": [
+        "qa_141",
+        "qa_142",
+        "qa_143",
+        "qa_144",
+        "qa_145"
+      ]
+    },
+    "suivi": {
+      "type": "order-tracking",
+      "settings": {
+        "bg": "alt"
+      }
+    },
+    "contact": {
+      "type": "contact-form",
+      "settings": {
+        "anchor": "contact"
+      }
+    }
+  },
+  "order": [
+    "hero",
+    "faq",
+    "suivi",
+    "contact"
+  ]
+}

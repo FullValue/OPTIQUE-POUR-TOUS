@@ -1,0 +1,46 @@
+{%- assign s = section.settings -%}
+<section class="section {{ s.bg }}"{% if s.compact %} style="padding-top:0"{% endif %}{% if s.anchor != blank %} id="{{ s.anchor }}"{% endif %}>
+  <div class="container wide">
+    <div class="offer-band reveal"{% if s.band_bg != blank %} style="background:{{ s.band_bg }}"{% endif %}>
+      <div>
+        {%- if s.eyebrow != blank -%}<p class="eyebrow">{{ s.eyebrow | escape }}</p>{%- endif -%}
+        <h2 class="h2">{{ s.heading | escape }}</h2>
+        {%- if s.text != blank -%}<div class="lead" style="margin-top:16px">{{ s.text }}</div>{%- endif -%}
+        {%- if section.blocks.size > 0 -%}
+          <ul class="offer-list">{%- for block in section.blocks -%}<li {{ block.shopify_attributes }}><span class="check">{% render 'icon', name: 'check' %}</span>{{ block.settings.text | escape }}</li>{%- endfor -%}</ul>
+        {%- endif -%}
+        {% render 'buttons', s: s, style: 'margin-top:28px' %}
+        {%- if s.note != blank -%}<p class="tiny" style="margin-top:16px">{{ s.note | escape }}</p>{%- endif -%}
+      </div>
+      <div class="art">
+        {%- if s.image != blank -%}
+          {{ s.image | image_url: width: 1000 | image_tag: sizes: '40vw', widths: '500, 800, 1000' }}
+        {%- else -%}
+          {%- for p in s.products -%}{% render 'product-hero-image', product: p, width: 800, style: 'margin-top:-12px', sizes: '40vw' %}{%- endfor -%}
+          {%- if s.products == blank -%}<div data-frame="Carré" data-color="TRC" style="width:82%"></div><div data-frame="Rond" data-color="BLK" style="width:82%"></div>{%- endif -%}
+        {%- endif -%}
+      </div>
+    </div>
+  </div>
+</section>
+{% schema %}
+{
+  "name": "Bandeau offre",
+  "settings": [
+    { "type": "text", "id": "eyebrow", "label": "Sur-titre", "default": "100 % Santé · et encore plus" },
+    { "type": "text", "id": "heading", "label": "Titre", "default": "Deux paires à votre vue. Sans reste à charge." },
+    { "type": "richtext", "id": "text", "label": "Texte", "default": "<p>Deux paires avec les montures, les verres et les options incluses.</p>" },
+ { "type": "header", "content": "Boutons" }, { "type": "text", "id": "btn1_label", "label": "Bouton 1", "default": "Découvrir l’offre" }, { "type": "url", "id": "btn1_link", "label": "Lien 1" }, { "type": "select", "id": "btn1_style", "label": "Style 1", "default": "", "options": [ { "value": "", "label": "Bleu" }, { "value": "dark", "label": "Noir" }, { "value": "light", "label": "Blanc" }, { "value": "gray", "label": "Gris" }, { "value": "secondary", "label": "Contour" }, { "value": "ghost-light", "label": "Transparent (fond sombre)" }, { "value": "lg", "label": "Grand bleu" } ] }, { "type": "text", "id": "btn2_label", "label": "Bouton 2", "default": "Voir les conditions" }, { "type": "url", "id": "btn2_link", "label": "Lien 2" }, { "type": "select", "id": "btn2_style", "label": "Style 2", "default": "link", "options": [ { "value": "", "label": "Bleu" }, { "value": "dark", "label": "Noir" }, { "value": "light", "label": "Blanc" }, { "value": "gray", "label": "Gris" }, { "value": "secondary", "label": "Contour" }, { "value": "ghost-light", "label": "Transparent (fond sombre)" }, { "value": "lg", "label": "Grand bleu" }, { "value": "link", "label": "Lien flèche" } ] },
+    { "type": "text", "id": "note", "label": "Mention", "default": "Avec une complémentaire responsable ou la CSS et des droits au renouvellement ouverts. Éligibilité vérifiée sur votre ordonnance." },
+    { "type": "header", "content": "Visuel" },
+    { "type": "product_list", "id": "products", "label": "Produits (2 conseillés)", "limit": 2 },
+    { "type": "image_picker", "id": "image", "label": "Ou une image" },
+    { "type": "color", "id": "band_bg", "label": "Fond du bandeau" },
+    { "type": "select", "id": "bg", "label": "Fond", "default": "alt", "options": [ { "value": "", "label": "Blanc" }, { "value": "alt", "label": "Gris clair" }, { "value": "dark", "label": "Noir" } ] },
+    { "type": "checkbox", "id": "compact", "label": "Sans marge haute", "default": false },
+    { "type": "text", "id": "anchor", "label": "Ancre (id)", "info": "Pour les liens du type /pages/services#garanties." }
+  ],
+  "blocks": [ { "type": "item", "name": "Élément inclus", "settings": [ { "type": "text", "id": "text", "label": "Texte", "default": "Verres à votre vue" } ] } ],
+  "presets": [{ "name": "Bandeau offre", "blocks": [ { "type": "item" } ] }]
+}
+{% endschema %}

@@ -1,0 +1,27 @@
+{
+  "type": "footer",
+  "name": "Groupe pied de page",
+  "sections": {
+    "footer": {
+      "type": "footer",
+      "blocks": {
+        "c1": { "type": "menu", "settings": { "heading": "À propos", "menu": "a-propos" } },
+        "c2": { "type": "menu", "settings": { "heading": "Nos montures", "menu": "nos-montures" } },
+        "c3": { "type": "menu", "settings": { "heading": "Nos verres", "menu": "nos-verres" } },
+        "c4": { "type": "menu", "settings": { "heading": "Services", "menu": "services" } },
+        "c5": { "type": "menu", "settings": { "heading": "Besoin d’aide ?", "menu": "aide" } },
+        "newsletter": { "type": "newsletter" }
+      },
+      "block_order": ["c1", "c2", "c3", "c4", "c5", "newsletter"],
+      "settings": {
+        "cta_link": "/collections/optique",
+        "cta_secondary_link": "/pages/rendez-vous",
+        "legal_menu": "footer",
+        "copyright": "Tous droits réservés.",
+        "show_localization": true,
+        "show_payment": false
+      }
+    }
+  },
+  "order": ["footer"]
+}

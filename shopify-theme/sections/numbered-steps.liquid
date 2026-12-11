@@ -1,0 +1,26 @@
+{%- assign s = section.settings -%}
+<section class="section {{ s.bg }}"{% if s.anchor != blank %} id="{{ s.anchor }}"{% endif %}>
+  <div class="container wide">
+    <div class="section-head"><div><h2 class="h2">{{ s.heading | escape }}</h2>{%- if s.text != blank -%}<p class="lead" style="margin-top:10px">{{ s.text | escape }}</p>{%- endif -%}</div></div>
+    <div class="steps-num">
+      {%- for block in section.blocks -%}
+        <div class="reveal" {{ block.shopify_attributes }}><span class="n">{{ forloop.index | prepend: '0' | slice: -2, 2 }}</span><h3 class="h4">{{ block.settings.title | escape }}</h3><div class="muted">{{ block.settings.text }}</div></div>
+      {%- endfor -%}
+    </div>
+    {% render 'buttons', s: s, center: true, style: 'margin-top:36px' %}
+  </div>
+</section>
+{% schema %}
+{
+  "name": "Étapes numérotées",
+  "settings": [
+    { "type": "text", "id": "heading", "label": "Titre", "default": "Comment profiter de l’offre ?" },
+    { "type": "text", "id": "text", "label": "Texte", "default": "En magasin ou à distance, avec un opticien à vos côtés." },
+ { "type": "header", "content": "Boutons" }, { "type": "text", "id": "btn1_label", "label": "Bouton 1", "default": "Venir les essayer" }, { "type": "url", "id": "btn1_link", "label": "Lien 1" }, { "type": "select", "id": "btn1_style", "label": "Style 1", "default": "", "options": [ { "value": "", "label": "Bleu" }, { "value": "dark", "label": "Noir" }, { "value": "light", "label": "Blanc" }, { "value": "gray", "label": "Gris" }, { "value": "secondary", "label": "Contour" }, { "value": "ghost-light", "label": "Transparent (fond sombre)" }, { "value": "lg", "label": "Grand bleu" } ] }, { "type": "text", "id": "btn2_label", "label": "Bouton 2", "default": "Commencer en ligne" }, { "type": "url", "id": "btn2_link", "label": "Lien 2" }, { "type": "select", "id": "btn2_style", "label": "Style 2", "default": "secondary", "options": [ { "value": "", "label": "Bleu" }, { "value": "dark", "label": "Noir" }, { "value": "light", "label": "Blanc" }, { "value": "gray", "label": "Gris" }, { "value": "secondary", "label": "Contour" }, { "value": "ghost-light", "label": "Transparent (fond sombre)" }, { "value": "lg", "label": "Grand bleu" }, { "value": "link", "label": "Lien flèche" } ] },
+    { "type": "select", "id": "bg", "label": "Fond", "default": "alt", "options": [ { "value": "", "label": "Blanc" }, { "value": "alt", "label": "Gris clair" }, { "value": "dark", "label": "Noir" } ] }, { "type": "text", "id": "anchor", "label": "Ancre (id)", "info": "Pour les liens du type /pages/services#garanties." }
+  ],
+  "max_blocks": 6,
+  "blocks": [ { "type": "step", "name": "Étape", "settings": [ { "type": "text", "id": "title", "label": "Titre", "default": "Vos droits, vérifiés." }, { "type": "richtext", "id": "text", "label": "Texte", "default": "<p>Apportez ou envoyez votre ordonnance et votre carte de mutuelle.</p>" } ] } ],
+  "presets": [{ "name": "Étapes numérotées", "blocks": [ { "type": "step" }, { "type": "step" }, { "type": "step" } ] }]
+}
+{% endschema %}

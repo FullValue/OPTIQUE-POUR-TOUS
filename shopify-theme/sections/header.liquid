@@ -1,0 +1,165 @@
+{%- liquid
+  assign menu = section.settings.menu
+  assign shape_blocks = section.blocks | where: 'type', 'shapes'
+-%}
+<header class="nav" id="nav">
+  <div class="container wide nav-inner">
+    <a href="{{ routes.root_url }}" class="logo" aria-label="{{ shop.name | escape }} – Accueil">{% render 'logo' %}</a>
+    <ul class="nav-links" role="menubar">
+      {%- for link in menu.links -%}
+        {%- liquid
+          assign has_shapes = false
+          for b in shape_blocks
+            if b.settings.parent == link.title
+              assign has_shapes = true
+            endif
+          endfor
+        -%}
+        <li>
+          {%- if link.links.size > 0 or has_shapes -%}
+            <button data-mega="{{ link.handle }}" aria-expanded="false" aria-haspopup="true">{{ link.title | escape }}</button>
+          {%- else -%}
+            <a href="{{ link.url }}"{% if link.active %} aria-current="page"{% endif %}>{{ link.title | escape }}</a>
+          {%- endif -%}
+        </li>
+      {%- endfor -%}
+    </ul>
+    <div class="nav-actions">
+      <button class="icon-btn" data-open-search aria-label="{{ 'general.search' | t }}">{% render 'icon', name: 'search' %}</button>
+      {%- if shop.customer_accounts_enabled and section.settings.show_account -%}
+        <a class="icon-btn account-link" href="{% if customer %}{{ routes.account_url }}{% else %}{{ routes.account_login_url }}{% endif %}" aria-label="{{ 'customer.account' | t }}">{% render 'icon', name: 'user' %}</a>
+      {%- endif -%}
+      <a class="icon-btn" href="{{ routes.cart_url }}" data-open-cart aria-label="{{ 'general.cart' | t }}">{% render 'icon', name: 'bag' %}<span class="cart-count" data-cart-count data-n="{{ cart.item_count }}"></span></a>
+      {%- if section.settings.cta_label != blank -%}
+        <a class="btn small nav-cta" href="{{ section.settings.cta_link }}">{{ section.settings.cta_label | escape }}</a>
+      {%- endif -%}
+      <button class="icon-btn burger" data-open-menu aria-label="{{ 'general.menu' | t }}">{% render 'icon', name: 'menu' %}</button>
+    </div>
+  </div>
+</header>
+
+{%- for link in menu.links -%}
+  {%- liquid
+    assign shapes = null
+    for b in shape_blocks
+      if b.settings.parent == link.title
+        assign shapes = b
+      endif
+    endfor
+  -%}
+  {%- if link.links.size > 0 or shapes -%}
+    <div class="mega" id="mega-{{ link.handle }}" role="menu">
+      <div class="container mega-inner">
+        {%- assign nested = false -%}
+        {%- for child in link.links -%}{%- if child.links.size > 0 -%}{%- assign nested = true -%}{%- endif -%}{%- endfor -%}
+        {%- if nested -%}
+          {%- for child in link.links -%}
+            <div class="mega-col{% if forloop.first %} primary{% endif %}">
+              <h6>{% if child.url != '#' %}<a href="{{ child.url }}">{{ child.title | escape }}</a>{% else %}{{ child.title | escape }}{% endif %}</h6>
+              <ul>{%- for g in child.links -%}<li><a href="{{ g.url }}">{{ g.title | escape }}</a></li>{%- endfor -%}</ul>
+            </div>
+          {%- endfor -%}
+        {%- elsif link.links.size > 0 -%}
+          <div class="mega-col primary"><h6>{{ link.title | escape }}</h6>
+            <ul>{%- for child in link.links -%}<li><a href="{{ child.url }}">{{ child.title | escape }}</a></li>{%- endfor -%}</ul>
+          </div>
+        {%- endif -%}
+        {%- if shapes -%}
+          {%- assign coll = shapes.settings.collection -%}
+          <div class="mega-col" {{ shapes.shopify_attributes }}><h6>{{ shapes.settings.heading | escape }}</h6>
+            <div class="mega-shapes">
+              {%- assign list = shapes.settings.shapes | split: ',' -%}
+              {%- for s in list -%}
+                {%- assign s = s | strip -%}
+                {%- assign tag = 'Forme:' | append: s -%}
+                <a class="mega-shape" href="{{ coll.url | default: routes.all_products_collection_url }}/{{ tag | handle }}">
+                  <span data-frame="{{ s }}" data-material="{% if s == 'Aviateur' %}Métal{% else %}Acétate{% endif %}" data-lens="{{ shapes.settings.lens }}" data-shadow="false"></span>{{ s }}
+                </a>
+              {%- endfor -%}
+            </div>
+          </div>
+        {%- endif -%}
+      </div>
+    </div>
+  {%- endif -%}
+{%- endfor -%}
+<div class="scrim" id="scrim"></div>
+
+<div class="mobile-menu" id="mobile-menu" aria-hidden="true">
+  <div class="mm-top"><a href="{{ routes.root_url }}" class="logo">{% render 'logo' %}</a><button class="close-btn" data-close-menu aria-label="{{ 'general.close' | t }}">{% render 'icon', name: 'close' %}</button></div>
+  <ul class="mm-list">
+    {%- for link in menu.links -%}
+      {%- if link.links.size > 0 -%}
+        <li><button aria-expanded="false" data-mm>{{ link.title | escape }}<span class="mm-chev">›</span></button>
+          <ul class="mm-sub">
+            {%- for child in link.links -%}
+              {%- if child.links.size > 0 -%}
+                {%- for g in child.links -%}<li><a href="{{ g.url }}">{{ g.title | escape }}</a></li>{%- endfor -%}
+              {%- else -%}
+                <li><a href="{{ child.url }}">{{ child.title | escape }}</a></li>
+              {%- endif -%}
+            {%- endfor -%}
+          </ul>
+        </li>
+      {%- else -%}
+        <li><a href="{{ link.url }}">{{ link.title | escape }}</a></li>
+      {%- endif -%}
+    {%- endfor -%}
+    {%- if shop.customer_accounts_enabled and section.settings.show_account -%}
+      <li><a href="{% if customer %}{{ routes.account_url }}{% else %}{{ routes.account_login_url }}{% endif %}">{{ 'customer.account' | t }}</a></li>
+    {%- endif -%}
+  </ul>
+  <div class="mm-cta">
+    {%- if section.settings.cta_label != blank -%}<a class="btn lg" href="{{ section.settings.cta_link }}">{{ section.settings.cta_label | escape }}</a>{%- endif -%}
+    {%- if section.settings.cta2_label != blank -%}<a class="btn lg gray" href="{{ section.settings.cta2_link }}">{{ section.settings.cta2_label | escape }}</a>{%- endif -%}
+  </div>
+</div>
+
+<div class="search-panel" id="search-panel" role="dialog" aria-label="{{ 'general.search' | t }}" aria-hidden="true">
+  <div class="container wide">
+    <form class="search-field" action="{{ routes.search_url }}" method="get" role="search">
+      {% render 'icon', name: 'search' %}
+      <input type="search" name="q" id="search-input" placeholder="{{ section.settings.search_placeholder | escape }}" autocomplete="off" aria-label="{{ section.settings.search_placeholder | escape }}">
+      <input type="hidden" name="type" value="product">
+      <button type="button" class="close-btn" data-close-search aria-label="{{ 'general.close' | t }}">{% render 'icon', name: 'close' %}</button>
+    </form>
+    <div class="search-results" id="search-results">
+      {%- if section.settings.quick_menu != blank -%}
+        <h6>{{ section.settings.quick_menu.title | escape }}</h6>
+        <ul class="search-quick">{%- for l in section.settings.quick_menu.links -%}<li><a href="{{ l.url }}">→ {{ l.title | escape }}</a></li>{%- endfor -%}</ul>
+      {%- endif -%}
+    </div>
+  </div>
+</div>
+
+{% schema %}
+{
+  "name": "En-tête",
+  "class": "section-header",
+  "settings": [
+    { "type": "link_list", "id": "menu", "label": "Menu principal", "default": "main-menu", "info": "Un lien avec des sous-liens ouvre un méga-menu. Des sous-liens qui ont eux-mêmes des sous-liens deviennent des colonnes." },
+    { "type": "checkbox", "id": "show_account", "label": "Afficher l’accès au compte client", "default": true },
+    { "type": "header", "content": "Boutons" },
+    { "type": "text", "id": "cta_label", "label": "Bouton principal", "default": "Prendre RDV" },
+    { "type": "url", "id": "cta_link", "label": "Lien du bouton principal" },
+    { "type": "text", "id": "cta2_label", "label": "Bouton secondaire (menu mobile)", "default": "Envoyer mon ordonnance" },
+    { "type": "url", "id": "cta2_link", "label": "Lien du bouton secondaire" },
+    { "type": "header", "content": "Recherche" },
+    { "type": "text", "id": "search_placeholder", "label": "Texte du champ", "default": "Rechercher une monture…" },
+    { "type": "link_list", "id": "quick_menu", "label": "Liens rapides", "info": "Affichés à l’ouverture de la recherche." }
+  ],
+  "blocks": [
+    {
+      "type": "shapes",
+      "name": "Formes dans un méga-menu",
+      "settings": [
+        { "type": "text", "id": "parent", "label": "Titre du lien de menu concerné", "default": "Optique", "info": "Doit correspondre exactement au titre du lien du menu principal." },
+        { "type": "text", "id": "heading", "label": "Titre de la colonne", "default": "Par forme" },
+        { "type": "collection", "id": "collection", "label": "Collection" },
+        { "type": "text", "id": "shapes", "label": "Formes", "default": "Rond, Aviateur, Carré, Ovale, Papillon, Rectangle", "info": "Liens vers les produits tagués « Forme:<forme> »." },
+        { "type": "select", "id": "lens", "label": "Verres de l’illustration", "default": "clear", "options": [ { "value": "clear", "label": "Clairs" }, { "value": "sun", "label": "Solaires" } ] }
+      ]
+    }
+  ]
+}
+{% endschema %}

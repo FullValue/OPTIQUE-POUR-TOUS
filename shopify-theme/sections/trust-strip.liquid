@@ -1,0 +1,16 @@
+<section class="trust" aria-label="{{ section.settings.label | escape }}">
+  <div class="container wide trust-row">
+    {%- for block in section.blocks -%}
+      <div class="trust-item" {{ block.shopify_attributes }}>{% render 'icon', name: block.settings.icon %}<b>{{ block.settings.title | escape }}</b><span>{{ block.settings.text | escape }}</span></div>
+    {%- endfor -%}
+  </div>
+</section>
+{% schema %}
+{
+  "name": "Réassurance",
+  "settings": [ { "type": "text", "id": "label", "label": "Libellé accessible", "default": "Nos engagements" } ],
+  "max_blocks": 6,
+  "blocks": [ { "type": "item", "name": "Engagement", "settings": [ { "type": "select", "id": "icon", "label": "Icône", "default": "sparkle", "options": [{"value": "bolt", "label": "bolt"}, {"value": "euro", "label": "euro"}, {"value": "truck", "label": "truck"}, {"value": "camera", "label": "camera"}, {"value": "eye", "label": "eye"}, {"value": "glasses", "label": "glasses"}, {"value": "lens", "label": "lens"}, {"value": "doc", "label": "doc"}, {"value": "store", "label": "store"}, {"value": "shield", "label": "shield"}, {"value": "sparkle", "label": "sparkle"}, {"value": "calendar", "label": "calendar"}, {"value": "refresh", "label": "refresh"}, {"value": "user", "label": "user"}, {"value": "gift", "label": "gift"}, {"value": "clock", "label": "clock"}, {"value": "phone", "label": "phone"}, {"value": "pin", "label": "pin"}, {"value": "upload", "label": "upload"}, {"value": "check", "label": "check"}, {"value": "star", "label": "star"}, {"value": "globe", "label": "globe"}] }, { "type": "text", "id": "title", "label": "Titre", "default": "Livraison offerte" }, { "type": "text", "id": "text", "label": "Texte", "default": "ou retrait en magasin" } ] } ],
+  "presets": [{ "name": "Réassurance", "blocks": [ { "type": "item" }, { "type": "item" }, { "type": "item" } ] }]
+}
+{% endschema %}

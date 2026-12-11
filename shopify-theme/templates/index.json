@@ -1,0 +1,483 @@
+{
+  "sections": {
+    "hero": {
+      "type": "slideshow",
+      "settings": {
+        "label": "Nos campagnes",
+        "first_h1": true,
+        "autoplay": true,
+        "speed": 7
+      },
+      "blocks": {
+        "slide_1": {
+          "type": "slide",
+          "settings": {
+            "style": "offer",
+            "eyebrow": "Offre exceptionnelle",
+            "heading": "2 paires de lunettes.",
+            "big": "0",
+            "big_suffix": "€",
+            "text": "de reste à charge*. <b>Montures, verres et options : tout est inclus.</b>",
+            "btn1_label": "J’en profite",
+            "btn1_link": "/pages/offre-2-paires",
+            "btn1_style": "",
+            "btn2_label": "Voir les montures",
+            "btn2_link": "/collections/optique",
+            "btn2_style": "link",
+            "note": "* Offre 100 % Santé, avec une complémentaire responsable ou la CSS et des droits au renouvellement ouverts.",
+            "art": "products",
+            "products": [
+              "katty",
+              "mattia"
+            ]
+          }
+        },
+        "slide_2": {
+          "type": "slide",
+          "settings": {
+            "style": "winter",
+            "eyebrow": "La campagne hiver",
+            "heading": "Froid polaire.",
+            "text": "Solaires à votre vue et masques de ski. Prêts pour les sommets.",
+            "btn1_label": "Découvrir la collection",
+            "btn1_link": "/collections/solaire",
+            "btn1_style": "",
+            "btn2_label": "Nos magasins",
+            "btn2_link": "/pages/magasins",
+            "btn2_style": "ghost-light",
+            "art": "products",
+            "products": [
+              "lyna-solaire"
+            ]
+          }
+        },
+        "slide_3": {
+          "type": "slide",
+          "settings": {
+            "style": "brand",
+            "editorial_image": "campagne-regards",
+            "eyebrow": "Optique pour tous",
+            "heading": "Pour tous\nles regards.",
+            "text": "Plus de 400 montures, de 15 € à 100 €. Verres inclus.",
+            "btn1_label": "Découvrir nos lunettes",
+            "btn1_link": "/collections/optique",
+            "btn1_style": "dark",
+            "btn2_label": "Nos magasins",
+            "btn2_link": "/pages/magasins",
+            "btn2_style": "link",
+            "art": "products",
+            "products": [
+              "xav-1",
+              "mikael",
+              "rosa"
+            ]
+          }
+        },
+        "slide_4": {
+          "type": "slide",
+          "settings": {
+            "style": "sport",
+            "eyebrow": "Essayage virtuel",
+            "heading": "Essayez.\nSans bouger.",
+            "text": "Votre caméra suffit pour voir chaque monture sur votre visage.",
+            "btn1_label": "Essayer maintenant",
+            "btn1_style": "light",
+            "btn2_label": "Envoyer mon ordonnance",
+            "btn2_link": "/pages/ordonnance",
+            "btn2_style": "ghost-light",
+            "btn1_tryon": true,
+            "art": "worn",
+            "frame_shape": "Rond"
+          }
+        }
+      },
+      "block_order": [
+        "slide_1",
+        "slide_2",
+        "slide_3",
+        "slide_4"
+      ]
+    },
+    "trust": {
+      "type": "trust-strip",
+      "settings": {
+        "label": "Nos engagements"
+      },
+      "blocks": {
+        "item_5": {
+          "type": "item",
+          "settings": {
+            "icon": "bolt",
+            "title": "Prêtes en 10 min",
+            "text": "en magasin"
+          }
+        },
+        "item_6": {
+          "type": "item",
+          "settings": {
+            "icon": "euro",
+            "title": "2 paires · 0 €",
+            "text": "100 % Santé*"
+          }
+        },
+        "item_7": {
+          "type": "item",
+          "settings": {
+            "icon": "truck",
+            "title": "Livraison offerte",
+            "text": "ou retrait en magasin"
+          }
+        },
+        "item_8": {
+          "type": "item",
+          "settings": {
+            "icon": "camera",
+            "title": "Essayage virtuel",
+            "text": "depuis chez vous"
+          }
+        },
+        "item_9": {
+          "type": "item",
+          "settings": {
+            "icon": "eye",
+            "title": "Examen de vue offert",
+            "text": "sans rendez-vous"
+          }
+        }
+      },
+      "block_order": [
+        "item_5",
+        "item_6",
+        "item_7",
+        "item_8",
+        "item_9"
+      ]
+    },
+    "best": {
+      "type": "product-shelf",
+      "settings": {
+        "eyebrow": "La sélection",
+        "heading": "Nos meilleures ventes.",
+        "limit": 12,
+        "link_label": "Voir toutes les montures",
+        "bg": "alt"
+      },
+      "blocks": {
+        "tab_10": {
+          "type": "tab",
+          "settings": {
+            "label": "Optique",
+            "collection": "optique"
+          }
+        },
+        "tab_11": {
+          "type": "tab",
+          "settings": {
+            "label": "Solaire",
+            "collection": "solaire"
+          }
+        },
+        "tab_12": {
+          "type": "tab",
+          "settings": {
+            "label": "Lumière bleue",
+            "collection": "lumiere-bleue"
+          }
+        }
+      },
+      "block_order": [
+        "tab_10",
+        "tab_11",
+        "tab_12"
+      ]
+    },
+    "offer": {
+      "type": "offer-band",
+      "settings": {
+        "eyebrow": "100 % Santé · et encore plus",
+        "heading": "Deux paires à votre vue. Sans reste à charge.",
+        "text": "<p>Deux paires avec les montures, les verres et les options incluses.</p>",
+        "btn1_label": "Découvrir l’offre",
+        "btn1_link": "/pages/offre-2-paires",
+        "btn1_style": "",
+        "btn2_label": "Voir les conditions",
+        "btn2_link": "/pages/offre-2-paires#conditions",
+        "btn2_style": "link",
+        "note": "Avec une complémentaire responsable ou la CSS et des droits au renouvellement ouverts. Éligibilité vérifiée sur votre ordonnance.",
+        "products": [
+          "aretha",
+          "thi"
+        ],
+        "bg": "alt",
+        "compact": true
+      },
+      "blocks": {
+        "item_13": {
+          "type": "item",
+          "settings": {
+            "text": "Toutes les montures du magasin"
+          }
+        },
+        "item_14": {
+          "type": "item",
+          "settings": {
+            "text": "Verres à votre vue"
+          }
+        },
+        "item_15": {
+          "type": "item",
+          "settings": {
+            "text": "Anti-reflets & anti-rayures"
+          }
+        },
+        "item_16": {
+          "type": "item",
+          "settings": {
+            "text": "Anti-lumière bleue"
+          }
+        },
+        "item_17": {
+          "type": "item",
+          "settings": {
+            "text": "Photochromique"
+          }
+        },
+        "item_18": {
+          "type": "item",
+          "settings": {
+            "text": "Solaire à votre vue"
+          }
+        }
+      },
+      "block_order": [
+        "item_13",
+        "item_14",
+        "item_15",
+        "item_16",
+        "item_17",
+        "item_18"
+      ]
+    },
+    "tiles": {
+      "type": "collection-tiles",
+      "settings": {
+        "label": "Collections",
+        "columns": "2"
+      },
+      "blocks": {
+        "tile_19": {
+          "type": "tile",
+          "settings": {
+            "style": "vue",
+            "title": "Lunettes de vue",
+            "text": "Plus de 250 montures. Verres inclus.",
+            "button": "Découvrir",
+            "collection": "optique",
+            "product": "farrah"
+          }
+        },
+        "tile_20": {
+          "type": "tile",
+          "settings": {
+            "style": "soleil",
+            "title": "Lunettes de soleil",
+            "text": "UV 100 %. Disponibles à votre vue.",
+            "button": "Découvrir",
+            "collection": "solaire",
+            "product": "mattia-solaire"
+          }
+        },
+        "tile_21": {
+          "type": "tile",
+          "settings": {
+            "style": "dark",
+            "small": true,
+            "title": "Anti-lumière bleue",
+            "text": "Pour vos journées d’écran.",
+            "button": "Découvrir",
+            "collection": "lumiere-bleue",
+            "product": "arthur-anti-lumiere-bleue"
+          }
+        },
+        "tile_22": {
+          "type": "tile",
+          "settings": {
+            "style": "kids",
+            "small": true,
+            "title": "Enfants",
+            "text": "Légères, souples, solides.",
+            "button": "Découvrir",
+            "collection": "enfants",
+            "product": "liam"
+          }
+        }
+      },
+      "block_order": [
+        "tile_19",
+        "tile_20",
+        "tile_21",
+        "tile_22"
+      ]
+    },
+    "remote": {
+      "type": "icon-cards",
+      "settings": {
+        "eyebrow": "Nouveau · Commande à distance",
+        "heading": "Vos lunettes, sans vous déplacer.",
+        "link_label": "Livraison & retrait",
+        "link": "/pages/services#livraison",
+        "columns": "4",
+        "btn1_label": "Choisir ma monture",
+        "btn1_link": "/collections/optique",
+        "btn1_style": "lg",
+        "btn2_label": "J’ai déjà mon ordonnance",
+        "btn2_link": "/pages/ordonnance",
+        "btn2_style": "secondary",
+        "bg": "alt"
+      },
+      "blocks": {
+        "card_23": {
+          "type": "card",
+          "settings": {
+            "icon": "glasses",
+            "title": "1. Choisissez",
+            "text": "<p>Votre monture parmi plus de 400 modèles, essayée virtuellement.</p>"
+          }
+        },
+        "card_24": {
+          "type": "card",
+          "settings": {
+            "icon": "lens",
+            "title": "2. Configurez",
+            "text": "<p>Vos verres : correction, amincissement, traitements, teintes.</p>"
+          }
+        },
+        "card_25": {
+          "type": "card",
+          "settings": {
+            "icon": "doc",
+            "title": "3. Envoyez",
+            "text": "<p>Votre ordonnance en photo ou PDF, et vos justificatifs mutuelle.</p>"
+          }
+        },
+        "card_26": {
+          "type": "card",
+          "settings": {
+            "icon": "truck",
+            "title": "4. Recevez",
+            "text": "<p>Chez vous en 3 à 5 jours, ou en magasin avec ajustement offert.</p>"
+          }
+        }
+      },
+      "block_order": [
+        "card_23",
+        "card_24",
+        "card_25",
+        "card_26"
+      ]
+    },
+    "store": {
+      "type": "store-hero",
+      "settings": {
+        "eyebrow": "En magasin",
+        "heading": "Venez les essayer.",
+        "text": "Des conseils, des montures à essayer et un opticien pour vous accompagner.",
+        "btn1_label": "Trouver mon magasin",
+        "btn1_link": "/pages/magasins",
+        "btn1_style": "",
+        "btn2_label": "Prendre rendez-vous",
+        "btn2_link": "/pages/rendez-vous",
+        "btn2_style": "ghost-light",
+        "visual": "campaign",
+        "collection": "optique"
+      },
+      "blocks": {
+        "feature_27": {
+          "type": "feature",
+          "settings": {
+            "icon": "eye",
+            "text": "Examen de vue offert, sans rendez-vous"
+          }
+        },
+        "feature_28": {
+          "type": "feature",
+          "settings": {
+            "icon": "bolt",
+            "text": "Lunettes prêtes en 10 minutes"
+          }
+        },
+        "feature_29": {
+          "type": "feature",
+          "settings": {
+            "icon": "sparkle",
+            "text": "Essayage et conseils d’un opticien"
+          }
+        },
+        "feature_30": {
+          "type": "feature",
+          "settings": {
+            "icon": "shield",
+            "text": "Tiers payant et prise en charge mutuelle"
+          }
+        }
+      },
+      "block_order": [
+        "feature_27",
+        "feature_28",
+        "feature_29",
+        "feature_30"
+      ]
+    },
+    "reviews": {
+      "type": "reviews",
+      "settings": {
+        "heading": "À vos yeux.",
+        "bg": "alt"
+      },
+      "blocks": {
+        "review_31": {
+          "type": "review",
+          "settings": {
+            "name": "Prénom N.",
+            "city": "Ville",
+            "rating": 5,
+            "text": "Remplacez ce texte par un avis client réel, ou ajoutez le bloc de votre app d’avis."
+          }
+        },
+        "review_32": {
+          "type": "review",
+          "settings": {
+            "name": "Prénom N.",
+            "city": "Ville",
+            "rating": 5,
+            "text": "Remplacez ce texte par un avis client réel."
+          }
+        },
+        "review_33": {
+          "type": "review",
+          "settings": {
+            "name": "Prénom N.",
+            "city": "Ville",
+            "rating": 5,
+            "text": "Remplacez ce texte par un avis client réel."
+          }
+        }
+      },
+      "block_order": [
+        "review_31",
+        "review_32",
+        "review_33"
+      ]
+    }
+  },
+  "order": [
+    "hero",
+    "trust",
+    "best",
+    "offer",
+    "tiles",
+    "remote",
+    "store",
+    "reviews"
+  ]
+}

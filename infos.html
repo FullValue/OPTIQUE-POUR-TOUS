@@ -1,0 +1,95 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>Aide & informations · Optique pour tous</title>
+  <meta name="description" content="Questions fréquentes, suivi de commande, retours, contact et informations légales Optique pour tous.">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%231d1d1f'/%3E%3Ccircle cx='10.6' cy='16.6' r='4.6' fill='none' stroke='white' stroke-width='2'/%3E%3Ccircle cx='21.4' cy='16.6' r='4.6' fill='none' stroke='white' stroke-width='2'/%3E%3C/svg%3E">
+  <link rel="stylesheet" href="assets/css/style.css?v=8">
+</head>
+<body>
+<div id="site-header"></div>
+<main id="main">
+  <section class="section" style="padding-bottom:24px"><div class="container"><h1 class="h1">Aide & informations.</h1><div class="chip-row" style="margin-top:24px" id="toc"></div></div></section>
+
+  <section class="section alt" id="suivi"><div class="container">
+    <h2 class="h2">Suivre ma commande.</h2>
+    <form id="track" class="field-inline" style="max-width:560px" novalidate><label class="sr-only" for="tn">Numéro de commande</label><input id="tn" placeholder="N° de commande (ex. OPT-261210-1234)" autocomplete="off"><button class="btn" type="submit">Suivre</button></form>
+    <div id="track-res" style="margin-top:24px;max-width:720px"></div>
+  </div></section>
+
+  <section class="section" id="faq"><div class="container">
+    <h2 class="h2" style="margin-bottom:32px">Questions fréquentes.</h2>
+    <div class="accordion" id="faq-list"></div>
+  </div></section>
+
+  <section class="section alt" id="contact"><div class="container center stack" style="justify-items:center">
+    <h2 class="h2">Nous contacter.</h2><p class="lead">Téléphone, e-mail, magasin ou rendez-vous : choisissez ce qui vous arrange.</p>
+    <div class="btns center" style="margin-top:12px"><a class="btn" href="contact.html">Contacter nos opticiens</a></div>
+  </div></section>
+
+  <section class="section" id="retours"><div class="container prose">
+    <h2 class="h2">Retours & échanges.</h2>
+    <p>Vous disposez de 30 jours après réception pour nous retourner une monture seule ou des lunettes sans correction, gratuitement. Les verres correcteurs étant fabriqués sur mesure, ils ne peuvent être repris sauf défaut ou non-adaptation (verres refaits gratuitement).</p>
+    <p>Pour demander un retour, <a href="contact.html?sujet=retour">contactez-nous</a> avec votre numéro de commande : nous vous envoyons une étiquette prépayée.</p>
+  </div></section>
+
+  <section class="section alt" id="histoire"><div class="container prose">
+    <h2 class="h2">Notre histoire.</h2>
+    <div class="placeholder-note">Contenu à fournir par Optical Corner (histoire, valeurs, chiffres clés).</div>
+    <p>Optique pour tous est née d’une conviction simple : bien voir ne devrait pas être un luxe. Des montures de qualité, des verres adaptés et des opticiens attentionnés, au juste prix.</p>
+    <h3 id="pro">Offre pro</h3><p>Équipez vos collaborateurs en lunettes de protection à votre vue. <a href="contact.html?sujet=offre">Contactez-nous</a>.</p>
+    <h3 id="carriere">Carrière</h3><p>Opticiens, conseillers de vente : rejoignez nos équipes. <a href="contact.html?sujet=presse">Envoyez votre candidature</a>.</p>
+    <h3 id="presse">Presse</h3><p>Pour toute demande presse, <a href="contact.html?sujet=presse">écrivez-nous</a>.</p>
+  </div></section>
+
+  <section class="section" id="mentions"><div class="container prose">
+    <h2 class="h2">Mentions légales.</h2>
+    <div class="placeholder-note">À compléter : raison sociale, forme juridique, capital, adresse du siège, RCS, n° TVA, directeur de la publication, hébergeur (Shopify International Ltd.).</div>
+    <h2 id="cgv">Conditions générales de vente.</h2>
+    <div class="placeholder-note">À fournir et valider par le client (prix, commande, paiement, fabrication sur mesure, livraison, rétractation, garanties légales de conformité et vices cachés, médiation).</div>
+    <h2 id="confidentialite">Politique de confidentialité.</h2>
+    <p>Les données de santé (ordonnance, valeurs de correction) sont utilisées uniquement pour la fabrication de vos lunettes et la gestion de votre prise en charge, avec votre consentement explicite. Elles sont hébergées de façon sécurisée et conservées pendant la durée légale.</p>
+    <p>L’essayage virtuel fonctionne entièrement dans votre navigateur : aucune image de la caméra n’est enregistrée ni transmise.</p>
+    <div class="placeholder-note">À compléter : responsable de traitement, DPO, finalités, bases légales, durées, droits RGPD, sous-traitants, hébergeur de données de santé (HDS) si applicable.</div>
+  </div></section>
+</main>
+<div id="site-footer"></div>
+<script src="assets/js/data.js?v=5"></script>
+<script src="assets/js/catalog.js?v=5"></script>
+<script src="assets/js/frames.js?v=5"></script>
+<script src="assets/js/app.js?v=8"></script>
+<script>
+RC.boot(() => {
+  const { $, $$, icon, esc } = RC;
+  $("#toc").innerHTML = [["suivi", "Suivi de commande"], ["faq", "FAQ"], ["contact", "Contact"], ["retours", "Retours"], ["histoire", "Notre histoire"], ["mentions", "Mentions légales"], ["cgv", "CGV"], ["confidentialite", "Confidentialité"]].map(([id, l]) => `<a class="pill" href="#${id}">${l}</a>`).join("");
+
+  // Suivi de commande (commandes passées sur cet appareil — en production : API Shopify)
+  const orders = RC.store.get("orders", []);
+  const STEPS = ["Commande reçue", "Ordonnance vérifiée", "Fabrication", "Expédiée / prête", "Livrée"];
+  const show = o => {
+    const at = o.status === "En attente d’ordonnance" ? 0 : 1;
+    $("#track-res").innerHTML = `<div class="feature-card" style="background:#fff;min-height:0"><div style="display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap"><b>${esc(o.num)}</b><span class="muted small">${new Date(o.date).toLocaleDateString("fr-FR")} · ${RC.euro(o.total)}</span></div>
+      <p class="${at === 0 ? "closed-now" : "open-now"}">${esc(o.status)}${at === 0 ? ` — <a href="configurateur.html#ordonnance">envoyer mon ordonnance</a>` : ""}</p>
+      <ol class="stepper" style="margin:8px 0 0">${STEPS.map((s, i) => `<li class="${i < at + 1 ? "done" : i === at + 1 ? "current" : ""}"><div class="bar-step"><i></i></div><span>${s}</span></li>`).join("")}</ol></div>`;
+  };
+  if (orders[0]) { $("#tn").value = orders[0].num; show(orders[0]); }
+  $("#track").addEventListener("submit", e => { e.preventDefault(); const o = orders.find(x => x.num.toLowerCase() === $("#tn").value.trim().toLowerCase()); if (o) show(o); else $("#track-res").innerHTML = `<p class="muted">Aucune commande trouvée avec ce numéro. Vérifiez l’e-mail de confirmation ou <a href="contact.html?sujet=ma commande">contactez-nous</a>.</p>`; });
+
+  const faq = [
+    ["Comment commander mes lunettes en ligne ?", "Choisissez votre monture, configurez vos verres, puis envoyez votre ordonnance (photo, PDF ou saisie). Un opticien la vérifie avant la fabrication."],
+    ["Mon ordonnance est-elle encore valable ?", "Pour un renouvellement par l’opticien : 5 ans entre 16 et 42 ans, 3 ans au-delà, 1 an avant 16 ans, sauf mention contraire du prescripteur."],
+    ["Je ne connais pas mon écart pupillaire.", "Pas d’inquiétude : sélectionnez « Je ne sais pas ». Nous le mesurons à partir de vos anciennes lunettes ou d’une photo, ou lors du retrait en magasin."],
+    ["Comment fonctionne l’essayage virtuel ?", "Activez votre caméra ou importez une photo : la monture s’affiche sur votre visage. Tout se passe dans votre navigateur, aucune image n’est enregistrée."],
+    ["Ma mutuelle peut-elle me rembourser ?", "Oui. Nous pratiquons le tiers payant avec la plupart des complémentaires et vous envoyons un devis normalisé sur demande."],
+    ["Quels sont les délais ?", "10 minutes en magasin pour la plupart des corrections. En ligne : 24 h de vérification, 48 h de fabrication, puis 3 à 5 jours de livraison (24 h en express)."],
+    ["Et si je ne m’habitue pas à mes verres ?", "Nos verres sont garantis adaptation : nous les refaisons gratuitement si besoin."]
+  ];
+  $("#faq-list").innerHTML = faq.map(([q, a]) => `<div class="acc-item"><button aria-expanded="false">${q}<span class="plus"></span></button><div class="acc-panel"><div><div class="acc-content"><p>${a}</p></div></div></div></div>`).join("");
+  RC.accordions($("#faq-list"));
+
+});
+</script>
+</body>
+</html>

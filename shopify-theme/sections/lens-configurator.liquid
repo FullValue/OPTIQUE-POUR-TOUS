@@ -1,0 +1,240 @@
+{%- comment -%}
+  Configurateur de verres — gabarit product.configurateur (URL : /products/<handle>?view=configurateur).
+  Chaque bloc « Choix » est une option. Si un SKU est indiqué, le prix est celui de la
+  variante correspondante du produit « Options de verres » (réglage de la section) et
+  cette variante est ajoutée au panier avec la monture.
+{%- endcomment -%}
+{%- liquid
+  assign s = section.settings
+  assign opt_product = s.options_product | default: all_products[s.options_handle]
+  assign req_product = s.request_product | default: all_products[s.request_handle]
+  assign req_variant = req_product.selected_or_first_available_variant
+  assign req_count = 0
+  for item in cart.items
+    if item.product.type == settings.request_product_type
+      assign req_count = req_count | plus: item.quantity
+    endif
+  endfor
+  assign current = product.selected_or_first_available_variant
+  capture ci
+    render 'color-index', product: product
+  endcapture
+  assign ci = ci | plus: 0
+  capture forme
+    render 'product-attr', product: product, key: 'forme', label: 'Forme'
+  endcapture
+  capture matiere
+    render 'product-attr', product: product, key: 'matiere', label: 'Matière'
+  endcapture
+  assign groups = 'correction,usage,index,treatment,tintStyle' | split: ','
+-%}
+<script src="{{ 'configurator.js' | asset_url }}" defer></script>
+<div class="container wide" data-configurator>
+  <nav class="crumbs" aria-label="Fil d’Ariane"><a href="{{ routes.root_url }}">Accueil</a><span aria-hidden="true">›</span><a href="{{ product.url }}">{{ product.title | escape }}</a><span aria-hidden="true">›</span><span>{{ s.heading | escape }}</span></nav>
+  <h1 class="sr-only">{{ s.heading | escape }} – {{ product.title | escape }}</h1>
+  {%- if opt_product == blank and request.design_mode -%}
+    <p class="placeholder-note">Produit « Options de verres » introuvable (handle « {{ s.options_handle }} »). Les suppléments s’afficheront comme inclus tant qu’il n’est pas importé ou choisi dans les réglages de la section.</p>
+  {%- endif -%}
+  <div class="flow">
+    <div>
+      {%- unless product.has_only_default_variant -%}
+        <div class="step-group" style="margin-bottom:24px">
+          <div class="color-label">Coloris de la monture : <b data-cfg-colorname>{{ current.options[ci] | escape }}</b></div>
+          <div class="pdp-swatches" data-cfg-colors></div>
+        </div>
+      {%- endunless -%}
+      {%- if req_variant != blank and s.offer_enabled -%}
+        <div class="step-group pay-mode" style="margin-bottom:28px">
+          <span class="label">{{ s.mode_label | escape }}</span>
+          <div class="options cols-2" data-opt="paymode">
+            <label class="opt"><input type="radio" name="paymode" value="ligne" checked><span class="opt-ico">{% render 'icon', name: 'truck' %}</span><span class="opt-main"><b>{{ s.mode_online_title | escape }}</b><span>{{ s.mode_online_text | escape }}</span></span></label>
+            <label class="opt"><input type="radio" name="paymode" value="offre"><span class="opt-ico">{% render 'icon', name: 'euro' %}</span><span class="opt-main"><b>{{ s.mode_offer_title | escape }}</b><span>{{ s.mode_offer_text | escape }}</span></span></label>
+          </div>
+        </div>
+      {%- endif -%}
+      <ol class="stepper" data-stepper></ol>
+      <form novalidate onsubmit="return false">
+        <section class="step" data-step="correction">
+          <div class="step-title"><p class="eyebrow">Étape 1</p><h2 class="h3">De quelle correction avez-vous besoin ?</h2><p class="muted">{{ s.correction_hint | escape }}</p></div>
+          <div class="options" data-opt="correction"></div>
+        </section>
+        <section class="step" data-step="verres">
+          <div class="step-title"><p class="eyebrow">Étape 2</p><h2 class="h3">Choisissez vos verres.</h2></div>
+          <div class="step-group"><span class="label">Usage</span><div class="options cols-3" data-opt="usage"></div></div>
+          <div class="step-group" data-group="tint"><span class="label">Teinte & coloration</span>
+            <div class="tint-grid" data-opt="tint"></div>
+            <div class="options cols-2" data-opt="tintStyle" style="margin-top:6px"></div>
+          </div>
+          <div class="step-group" data-group="index"><span class="label">Amincissement</span>
+            <p class="small muted" data-index-hint>Plus votre correction est forte, plus un verre aminci est fin, léger et esthétique.</p>
+            <div class="options cols-2" data-opt="index"></div>
+          </div>
+        </section>
+        <section class="step" data-step="options">
+          <div class="step-title"><p class="eyebrow">Étape 3</p><h2 class="h3">Traitements et options.</h2><p class="muted">{{ s.treatments_hint | escape }}</p></div>
+          <div class="options" data-opt="treatments"></div>
+        </section>
+        <section class="step" data-step="ordonnance" id="ordonnance">
+          <div class="step-title"><p class="eyebrow">Étape 4</p><h2 class="h3">Votre ordonnance.</h2><p class="muted">{{ s.rx_hint | escape }}</p></div>
+          <div class="options cols-3" data-opt="rxmode"></div>
+          <div class="step-group" data-rx-upload>
+            <label class="dropzone">{% render 'icon', name: 'upload' %}<b>Déposez votre ordonnance ici</b><span class="small muted">Photo ou PDF · 10 Mo max · 3 fichiers</span><span class="btn small secondary">Choisir un fichier</span><input type="file" data-rx-files accept="image/*,application/pdf" multiple></label>
+            <div class="files" data-rx-list></div>
+          </div>
+          <div class="step-group hide" data-rx-manual>
+            <div class="rx-wrap"><table class="rx-table">
+              <thead><tr><th></th><th>Sphère (SPH)</th><th>Cylindre (CYL)</th><th>Axe</th><th class="add-col">Addition (ADD)</th></tr></thead>
+              <tbody>
+                {%- for eye in (1..2) -%}
+                  {%- if eye == 1 -%}{%- assign e = 'od' -%}{%- assign l = 'Œil droit (OD)' -%}{%- else -%}{%- assign e = 'og' -%}{%- assign l = 'Œil gauche (OG)' -%}{%- endif -%}
+                  <tr><td>{{ l }}</td>
+                    <td><select class="select" data-rx="{{ e }}_sph" aria-label="{{ l }} sphère"></select></td>
+                    <td><select class="select" data-rx="{{ e }}_cyl" aria-label="{{ l }} cylindre"></select></td>
+                    <td><select class="select" data-rx="{{ e }}_axe" aria-label="{{ l }} axe"></select></td>
+                    <td class="add-col"><select class="select" data-rx="{{ e }}_add" aria-label="{{ l }} addition"></select></td></tr>
+                {%- endfor -%}
+              </tbody></table></div>
+            <div class="form-grid">
+              <div class="field"><label for="cfg-ep">Écart pupillaire (mm)</label><select class="select" id="cfg-ep" data-rx="ep"></select><span class="hint">Inconnu ? Laissez « Je ne sais pas », nous le mesurons.</span></div>
+              <div class="field"><label for="cfg-date">Date de l’ordonnance</label><input class="input" type="date" id="cfg-date" data-rx="date"></div>
+            </div>
+            <p class="small muted">Une copie de l’ordonnance reste nécessaire avant fabrication.</p>
+          </div>
+          <div class="step-group hide" data-rx-later>
+            <div class="eligible-box" style="background:#f2f8ff;border-color:#cfe3fb">{% render 'icon', name: 'clock' %}<div><b style="color:var(--blue)">Envoyez-la après votre commande</b>{{ s.later_text | escape }}</div></div>
+            {%- if s.rdv_link != blank -%}<p class="small muted">Pas d’ordonnance ? <a href="{{ s.rdv_link }}">Prenez rendez-vous</a> pour un examen de vue en magasin.</p>{%- endif -%}
+          </div>
+          <div class="step-group">
+            <span class="label" data-mut-title>Prise en charge (facultatif)</span>
+            <label class="checkbox" data-mut-check><input type="checkbox" data-mutuelle> Je souhaite bénéficier de ma mutuelle (tiers payant ou devis)</label>
+            <p class="small muted hide" data-mut-offer>{{ s.offer_mutuelle_text | escape }}</p>
+            <div class="hide step-group" data-mutuelle-box>
+              <div class="form-grid"><div class="field"><label for="mut-name">Nom de la mutuelle</label><span class="error">Requis pour vérifier vos droits.</span><input class="input" id="mut-name" data-mut-name autocomplete="off"></div><div class="field"><label for="mut-num">N° d’adhérent</label><input class="input" id="mut-num" data-mut-num autocomplete="off"></div></div>
+              <label class="dropzone" style="padding:20px">{% render 'icon', name: 'upload' %}<span class="small">Carte de mutuelle / attestation (photo ou PDF)</span><input type="file" data-mut-files accept="image/*,application/pdf" multiple></label>
+              <div class="files" data-mut-list></div>
+            </div>
+          </div>
+        </section>
+        <section class="step" data-step="recap">
+          <div class="step-title"><p class="eyebrow">Dernière étape</p><h2 class="h3">Tout est prêt.</h2><p class="muted">Vérifiez votre configuration avant de l’ajouter au panier.</p></div>
+          <div data-recap></div>
+        </section>
+        <div class="step-nav"><button type="button" class="btn gray" data-prev>Retour</button><button type="button" class="btn" data-next>Continuer</button></div>
+      </form>
+    </div>
+    <aside class="summary" aria-label="Récapitulatif" data-summary></aside>
+  </div>
+
+  {%- capture groups_json -%}
+    {%- for g in groups -%}
+      "{% if g == 'treatment' %}treatments{% else %}{{ g }}{% endif %}": [
+      {%- assign first = true -%}
+      {%- for block in section.blocks -%}
+        {%- if block.type != 'choice' or block.settings.group != g -%}{%- continue -%}{%- endif -%}
+        {%- assign b = block.settings -%}
+        {%- assign vid = nil -%}{%- assign price = 0 -%}{%- assign missing = false -%}
+        {%- if b.sku != blank -%}
+          {%- assign missing = true -%}
+          {%- for v in opt_product.variants -%}
+            {%- if v.sku == b.sku -%}{%- assign vid = v.id -%}{%- assign price = v.price -%}{%- assign missing = false -%}{%- break -%}{%- endif -%}
+          {%- endfor -%}
+        {%- endif -%}
+        {%- unless first %},{% endunless -%}{%- assign first = false -%}
+        {"id":{{ b.key | json }},"name":{{ b.name | json }},"desc":{{ b.desc | json }},"variant":{{ vid | json }},"price":{{ price | json }},"included":{{ b.included | json }},"neutral":{{ b.neutral | json }},"sun":{{ b.sun | json }},"photo":{{ b.photo | json }},"thick":{{ b.thick | divided_by: 10.0 | json }},"max":{{ b.max | json }},"missing":{{ missing | json }}}
+      {%- endfor -%}
+      ],
+    {%- endfor -%}
+    "tints": [
+    {%- assign tints = section.blocks | where: 'type', 'tint' -%}
+    {%- for block in tints -%}{"id":{{ block.id | json }},"name":{{ block.settings.name | json }},"hex":{{ block.settings.color | json }}}{% unless forloop.last %},{% endunless %}{%- endfor -%}
+    ]
+  {%- endcapture -%}
+  {%- capture variants_json -%}
+    {%- for v in product.variants -%}
+      {%- assign vimg = v.featured_image | default: product.featured_media.preview_image -%}
+      {"id":{{ v.id }},"color":{{ v.options[ci] | json }},"title":{{ v.title | json }},"price":{{ v.price }},"available":{{ v.available | json }},"sku":{{ v.sku | json }},"code":{{ v.sku | split: '-' | last | json }},"img":{{ vimg | image_url: width: 800 | json }}}{% unless forloop.last %},{% endunless %}
+    {%- endfor -%}
+  {%- endcapture -%}
+  {%- capture consent -%}{{ s.consent_text }}{% if s.privacy_link != blank %} <a href="{{ s.privacy_link }}">En savoir plus</a>{% endif %}{%- endcapture -%}
+  <script type="application/json" data-cfg-json>
+  {
+    "product": {
+      "id": {{ product.id }}, "title": {{ product.title | json }}, "type": {{ product.type | json }}, "url": {{ product.url | json }},
+      "shape": {{ forme | json }}, "material": {{ matiere | json }},
+      "img": {{ product.featured_media.preview_image | image_url: width: 800 | json }},
+      "sun": {% if product.type == s.sun_type %}true{% else %}false{% endif %},
+      "blue": {% if product.type == s.blue_type %}true{% else %}false{% endif %},
+      "selected": {{ current.id }},
+      "variants": [{{ variants_json }}]
+    },
+    "groups": { {{ groups_json }} },
+    "leadTime": {{ s.lead_time | json }},
+    "summaryNote": {{ s.summary_note | json }},
+    "consentHtml": {{ consent | json }},
+    "offer": {% if req_variant != blank and s.offer_enabled %}{
+      "variant": {{ req_variant.id }}, "max": {{ s.offer_max }}, "count": {{ req_count }},
+      "notice": {{ s.offer_notice | json }}, "later": {{ s.offer_later | json }}, "button": {{ s.offer_button | json }},
+      "summary": {{ s.offer_summary | json }}, "next": {{ s.offer_next | json }}, "nextUrl": {{ s.offer_next_url | default: routes.all_products_collection_url | json }}
+    }{% else %}null{% endif %}
+  }
+  </script>
+</div>
+
+{% schema %}
+{
+  "name": "Configurateur de verres",
+  "settings": [
+    { "type": "text", "id": "heading", "label": "Titre", "default": "Configurer mes verres" },
+    { "type": "product", "id": "options_product", "label": "Produit « Options de verres »", "info": "Ses variantes (identifiées par SKU) portent les prix des suppléments." },
+    { "type": "text", "id": "options_handle", "label": "Ou son handle", "default": "options-de-verres" },
+    { "type": "text", "id": "sun_type", "label": "Type de produit solaire", "default": "Solaire", "info": "Usage « solaire » présélectionné." },
+    { "type": "text", "id": "blue_type", "label": "Type de produit lumière bleue", "default": "Lumière bleue", "info": "Filtre lumière bleue offert." },
+    { "type": "header", "content": "Offre 2 paires (demande sans paiement)" },
+    { "type": "paragraph", "content": "Le client prépare ses paires en ligne et passe une commande à 0 € (produit « Demande offre 2 paires »). Le magasin vérifie ses droits et le client finalise sur place." },
+    { "type": "checkbox", "id": "offer_enabled", "label": "Proposer l’offre 2 paires", "default": true },
+    { "type": "product", "id": "request_product", "label": "Produit « Demande offre 2 paires »" },
+    { "type": "text", "id": "request_handle", "label": "Ou son handle", "default": "demande-offre-2-paires" },
+    { "type": "range", "id": "offer_max", "label": "Paires par demande", "min": 1, "max": 4, "step": 1, "default": 2 },
+    { "type": "text", "id": "mode_label", "label": "Question", "default": "Comment souhaitez-vous régler ?" },
+    { "type": "text", "id": "mode_online_title", "label": "Choix 1 : titre", "default": "Je commande en ligne" },
+    { "type": "text", "id": "mode_online_text", "label": "Choix 1 : texte", "default": "Prix affichés, paiement sécurisé, livraison ou retrait." },
+    { "type": "text", "id": "mode_offer_title", "label": "Choix 2 : titre", "default": "Offre 2 paires 100 % Santé" },
+    { "type": "text", "id": "mode_offer_text", "label": "Choix 2 : texte", "default": "0 € de reste à charge*. Rien à payer en ligne : votre magasin vérifie vos droits." },
+    { "type": "textarea", "id": "offer_notice", "label": "Récapitulatif : explication", "default": "Rien à payer maintenant. Votre magasin vérifie votre prise en charge (100 % Santé, mutuelle) et vous appelle sous 48 h. Vous finalisez sur place avec votre carte Vitale et repartez avec vos lunettes." },
+    { "type": "text", "id": "offer_later", "label": "Ordonnance « en magasin »", "default": "J’apporte mon ordonnance en magasin" },
+    { "type": "text", "id": "offer_mutuelle_text", "label": "Mutuelle (mode offre)", "default": "Indiquez votre mutuelle : nous vérifions vos droits avant votre venue. Ajoutez votre carte si vous l’avez sous la main." },
+    { "type": "text", "id": "offer_button", "label": "Bouton d’ajout", "default": "Ajouter ma paire à la demande" },
+    { "type": "text", "id": "offer_summary", "label": "Note sous le total", "default": "* Sous réserve de vos droits (complémentaire responsable ou CSS, renouvellement ouvert), vérifiés par votre magasin." },
+    { "type": "text", "id": "offer_next", "label": "Après la 1re paire", "default": "Choisissez votre 2e paire" },
+    { "type": "url", "id": "offer_next_url", "label": "Lien « 2e paire »" },
+    { "type": "header", "content": "Textes" },
+    { "type": "text", "id": "correction_hint", "label": "Aide étape correction", "default": "Indiquée sur votre ordonnance. Un doute ? Nos opticiens vérifient tout avant fabrication." },
+    { "type": "text", "id": "treatments_hint", "label": "Aide étape options", "default": "Anti-reflets, anti-rayures et anti-salissures sont toujours inclus." },
+    { "type": "textarea", "id": "rx_hint", "label": "Aide étape ordonnance", "default": "Moins de 3 ans pour les adultes de 16 à 42 ans, 5 ans au-delà (1 an pour les moins de 16 ans). Vos documents sont transmis de façon sécurisée à nos opticiens." },
+    { "type": "textarea", "id": "later_text", "label": "Ordonnance « plus tard »", "default": "Nous vous contacterons par e-mail pour récupérer votre ordonnance. La fabrication démarre à réception." },
+    { "type": "url", "id": "rdv_link", "label": "Lien prise de rendez-vous" },
+    { "type": "text", "id": "lead_time", "label": "Délai (récapitulatif)", "default": "Fabrication sous 48 h après validation de l’ordonnance par un opticien" },
+    { "type": "text", "id": "summary_note", "label": "Note sous le total", "default": "Prise en charge mutuelle possible : nous vous envoyons un devis normalisé avant fabrication." },
+    { "type": "textarea", "id": "consent_text", "label": "Consentement données de santé", "default": "J’accepte que mes données de santé (ordonnance) soient utilisées uniquement pour la fabrication de mes lunettes." },
+    { "type": "url", "id": "privacy_link", "label": "Lien politique de confidentialité" }
+  ],
+  "blocks": [
+    { "type": "choice", "name": "Choix", "settings": [
+      { "type": "select", "id": "group", "label": "Étape", "default": "correction", "options": [
+        { "value": "correction", "label": "Correction" }, { "value": "usage", "label": "Usage" }, { "value": "index", "label": "Amincissement" },
+        { "value": "treatment", "label": "Traitement / option" }, { "value": "tintStyle", "label": "Effet de teinte" } ] },
+      { "type": "text", "id": "key", "label": "Identifiant", "default": "unifocal", "info": "Valeurs reconnues : progressif, neutre (correction) · soleil, photo (usage) · blue (traitement)." },
+      { "type": "text", "id": "name", "label": "Nom", "default": "Unifocaux" },
+      { "type": "text", "id": "desc", "label": "Description" },
+      { "type": "text", "id": "sku", "label": "SKU de la variante « option » (vide = inclus)" },
+      { "type": "checkbox", "id": "included", "label": "Toujours inclus (traitements)", "default": false },
+      { "type": "checkbox", "id": "neutral", "label": "Sans correction (pas d’ordonnance)", "default": false },
+      { "type": "checkbox", "id": "sun", "label": "Verres solaires (affiche les teintes)", "default": false },
+      { "type": "checkbox", "id": "photo", "label": "Photochromiques", "default": false },
+      { "type": "range", "id": "thick", "label": "Épaisseur relative (amincissement)", "min": 1, "max": 10, "step": 1, "default": 10 },
+      { "type": "range", "id": "max", "label": "Correction max conseillée (amincissement)", "min": 0, "max": 20, "step": 0.5, "default": 20 }
+    ] },
+    { "type": "tint", "name": "Teinte", "settings": [ { "type": "text", "id": "name", "label": "Nom", "default": "Gris" }, { "type": "color", "id": "color", "label": "Couleur", "default": "#3d3f44" } ] }
+  ]
+}
+{% endschema %}

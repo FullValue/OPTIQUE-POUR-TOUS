@@ -1,0 +1,28 @@
+<div class="container customer">
+  <h1 class="h1">{{ 'customer.login' | t }}</h1>
+  <div data-login>
+    {%- form 'customer_login', novalidate: 'novalidate', class: 'stack' -%}
+      {%- if form.errors -%}<div class="errors">{{ form.errors | default_errors }}</div>{%- endif -%}
+      <div class="field"><label for="li-email">E-mail</label><input class="input" type="email" id="li-email" name="customer[email]" autocomplete="email" required></div>
+      {%- if form.password_needed -%}<div class="field"><label for="li-pw">Mot de passe</label><input class="input" type="password" id="li-pw" name="customer[password]" autocomplete="current-password" required></div>{%- endif -%}
+      <button class="btn lg block" type="submit">{{ 'customer.login' | t }}</button>
+      <a href="#recover" class="small" onclick="document.querySelector('[data-login]').hidden=true;document.querySelector('[data-recover]').hidden=false;return false">Mot de passe oublié ?</a>
+    {%- endform -%}
+    <p class="small" style="margin-top:20px">Pas encore de compte ? <a href="{{ routes.account_register_url }}">{{ 'customer.register' | t }}</a></p>
+  </div>
+  <div data-recover hidden>
+    {%- form 'recover_customer_password', class: 'stack' -%}
+      {%- if form.posted_successfully? -%}<p class="form-msg ok">Un e-mail de réinitialisation vous a été envoyé.</p>{%- endif -%}
+      <p class="muted">Saisissez votre e-mail, nous vous envoyons un lien pour choisir un nouveau mot de passe.</p>
+      <div class="field"><label for="rc-email">E-mail</label><input class="input" type="email" id="rc-email" name="email" autocomplete="email" required></div>
+      <button class="btn block" type="submit">Envoyer</button>
+      <a href="#" class="small" onclick="document.querySelector('[data-login]').hidden=false;document.querySelector('[data-recover]').hidden=true;return false">Annuler</a>
+    {%- endform -%}
+  </div>
+  {%- if shop.checkout.guest_login -%}
+    {%- form 'guest_login' -%}<button class="btn gray block" type="submit">Continuer en tant qu’invité</button>{%- endform -%}
+  {%- endif -%}
+</div>
+{% schema %}
+{ "name": "Connexion client" }
+{% endschema %}

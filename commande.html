@@ -1,0 +1,169 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>Commande · Optique pour tous</title>
+  <meta name="robots" content="noindex">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%231d1d1f'/%3E%3Ccircle cx='10.6' cy='16.6' r='4.6' fill='none' stroke='white' stroke-width='2'/%3E%3Ccircle cx='21.4' cy='16.6' r='4.6' fill='none' stroke='white' stroke-width='2'/%3E%3C/svg%3E">
+  <link rel="stylesheet" href="assets/css/style.css?v=8">
+</head>
+<body>
+<div id="site-header"></div>
+<main id="main">
+  <div class="container wide" id="checkout">
+    <nav class="crumbs" aria-label="Fil d’Ariane"><a href="index.html">Accueil</a><span aria-hidden="true">›</span><span>Commande</span></nav>
+    <div class="flow">
+      <div>
+        <ol class="stepper" id="stepper"></ol>
+        <form id="co-form" novalidate autocomplete="on">
+          <section class="step" data-step="0" aria-labelledby="t-c">
+            <div class="step-title"><h1 class="h3" id="t-c">Vos coordonnées.</h1><p class="muted">Pour vous tenir informé de la fabrication et de la livraison.</p></div>
+            <div class="form-grid">
+              <div class="field"><label for="fn">Prénom</label><input class="input" id="fn" name="fn" autocomplete="given-name" required><span class="error">Indiquez votre prénom.</span></div>
+              <div class="field"><label for="ln">Nom</label><input class="input" id="ln" name="ln" autocomplete="family-name" required><span class="error">Indiquez votre nom.</span></div>
+              <div class="field"><label for="em">E-mail</label><input class="input" id="em" name="em" type="email" autocomplete="email" required><span class="error">Saisissez un e-mail valide.</span></div>
+              <div class="field"><label for="tel">Téléphone</label><input class="input" id="tel" name="tel" type="tel" autocomplete="tel" required pattern="^[+0-9 ().-]{9,}$"><span class="error">Saisissez un numéro valide.</span><span class="hint">Pour vous prévenir par SMS.</span></div>
+              <div class="field full"><label for="birth">Date de naissance</label><input class="input" id="birth" name="birth" type="date" required><span class="error">Requise pour vérifier la validité de l’ordonnance.</span></div>
+            </div>
+          </section>
+
+          <section class="step" data-step="1" aria-labelledby="t-l">
+            <div class="step-title"><h2 class="h3" id="t-l">Livraison ou retrait ?</h2></div>
+            <div class="options" id="ship-opts"></div>
+            <div id="addr" class="form-grid">
+              <div class="field full"><label for="a1">Adresse</label><input class="input" id="a1" name="a1" autocomplete="address-line1" required><span class="error">Indiquez votre adresse.</span></div>
+              <div class="field full"><label for="a2">Complément (facultatif)</label><input class="input" id="a2" name="a2" autocomplete="address-line2"></div>
+              <div class="field"><label for="zip">Code postal</label><input class="input" id="zip" name="zip" autocomplete="postal-code" inputmode="numeric" required pattern="^[0-9]{4,5}$"><span class="error">Code postal invalide.</span></div>
+              <div class="field"><label for="city">Ville</label><input class="input" id="city" name="city" autocomplete="address-level2" required><span class="error">Indiquez votre ville.</span></div>
+            </div>
+            <div id="pickup" class="field hide"><label for="store">Magasin de retrait</label><select class="select" id="store" name="store"></select><span class="hint">Ajustement de la monture offert lors du retrait.</span></div>
+          </section>
+
+          <section class="step" data-step="2" aria-labelledby="t-v">
+            <div class="step-title"><h2 class="h3" id="t-v">Vérifiez et validez.</h2></div>
+            <div class="perks" style="padding:6px 22px"><ul id="review"></ul></div>
+            <div class="step-group">
+              <span class="label">Paiement</span>
+              <div class="options" id="pay-opts"></div>
+              <p class="tiny">Le paiement s’effectue sur la page sécurisée de notre prestataire de paiement. Aucune donnée bancaire ne transite par ce site.</p>
+            </div>
+            <label class="checkbox"><input type="checkbox" id="cgv"> J’accepte les <a href="infos.html#cgv" target="_blank">conditions générales de vente</a>.</label>
+          </section>
+
+          <div class="step-nav" id="co-nav"><button type="button" class="btn gray" id="prev">Retour</button><button type="button" class="btn" id="next">Continuer</button></div>
+        </form>
+      </div>
+      <aside class="summary" id="summary" aria-label="Récapitulatif"></aside>
+    </div>
+  </div>
+</main>
+<div id="site-footer"></div>
+
+<script src="assets/js/data.js?v=5"></script>
+<script src="assets/js/catalog.js?v=5"></script>
+<script src="assets/js/frames.js?v=5"></script>
+<script src="assets/js/app.js?v=8"></script>
+<script>
+RC.boot(() => {
+  const { $, $$, icon, esc, CONFIG: C } = RC;
+  const items = RC.cart.items();
+  if (!items.length) {
+    $("#checkout").innerHTML = `<div class="done-hero"><h1 class="h2">Votre panier est vide.</h1><p class="lead">Choisissez une monture pour commencer.</p><a class="btn lg" href="collection.html?c=optique">Découvrir les montures</a></div>`;
+    return;
+  }
+  const saved = RC.store.get("customer", {});
+  $$("#co-form input").forEach(i => { if (saved[i.name]) i.value = saved[i.name]; });
+  const ship = { mode: saved.ship || "domicile", pay: "card" };
+  const country = RC.store.get("country", "FR");
+  $("#store").innerHTML = RC.STORES.filter(s => s.country === country).map(s => `<option value="${s.id}">${esc(s.name)} – ${esc(s.address)}, ${s.zip} ${esc(s.city)}</option>`).join("");
+  const LABELS = ["Coordonnées", "Livraison", "Validation"];
+  let cur = 0;
+
+  const shipPrice = () => (C.shipping.find(s => s.id === ship.mode) || {}).price || 0;
+  function renderShip() {
+    $("#ship-opts").innerHTML = C.shipping.map(s => `<label class="opt"><input type="radio" name="ship" value="${s.id}" ${ship.mode === s.id ? "checked" : ""}><span class="opt-ico">${s.id === "retrait" ? icon.store : icon.truck}</span><span class="opt-main"><b>${s.name}</b><span>${s.desc}</span></span><span class="opt-price${s.price ? "" : " incl"}">${s.price ? RC.euro(s.price) : "Offerte"}</span></label>`).join("");
+    $$("#ship-opts input").forEach(i => i.onchange = () => { ship.mode = i.value; renderShip(); });
+    $("#addr").classList.toggle("hide", ship.mode === "retrait"); $("#pickup").classList.toggle("hide", ship.mode !== "retrait");
+    $("#pay-opts").innerHTML = [["card", "Carte bancaire", "Visa, Mastercard, CB · paiement sécurisé"], ["x3", "Paiement en 3× sans frais", "Dès 100 € d’achat"], ["store", "Payer en magasin", "Uniquement pour un retrait en magasin"]]
+      .map(([v, b, s]) => `<label class="opt${v === "store" && ship.mode !== "retrait" || v === "x3" && total() < 100 ? " disabled" : ""}"><input type="radio" name="pay" value="${v}" ${ship.pay === v ? "checked" : ""}><span class="opt-main"><b>${b}</b><span>${s}</span></span></label>`).join("");
+    if ((ship.pay === "store" && ship.mode !== "retrait") || (ship.pay === "x3" && total() < 100)) { ship.pay = "card"; $('#pay-opts input[value="card"]').checked = true; }
+    $$("#pay-opts input").forEach(i => i.onchange = () => ship.pay = i.value);
+    renderSummary();
+  }
+  const total = () => RC.cart.subtotal() + shipPrice();
+
+  function renderSummary() {
+    $("#summary").innerHTML = `<h4>Votre commande</h4>` + RC.cart.items().map(i => {
+      const p = RC.product(i.id); if (!p) return ""; const c = RC.colorOf(p, i.color);
+      return `<div style="display:grid;grid-template-columns:72px 1fr auto;gap:12px;align-items:center"><div class="sum-frame" style="padding:8px"><img src="${RC.img(c.i[0], 200)}" alt="" style="height:30px"></div><div class="small"><b>${esc(p.name)}</b>${i.qty > 1 ? " ×" + i.qty : ""}<br><span class="muted">${i.cfg ? RC.cfgLabel(i.cfg) : "Monture seule"}</span></div><b class="small">${RC.euro(i.price * i.qty)}</b></div>`;
+    }).join("") + `<dl><div><dt>Sous-total</dt><dd>${RC.euro(RC.cart.subtotal())}</dd></div><div><dt>Livraison</dt><dd>${shipPrice() ? RC.euro(shipPrice()) : "Offerte"}</dd></div></dl>
+      <div class="total"><span>Total<small>TTC</small></span><span>${RC.euro(total())}</span></div>
+      <p class="tiny">Devis normalisé envoyé à votre mutuelle sur demande. Retour gratuit sous 30 jours.</p>`;
+  }
+
+  function validStep(i) {
+    if (i === 2) { if (!$("#cgv").checked) { RC.toast("Merci d’accepter les conditions générales de vente."); return false; } return true; }
+    const sec = $(`.step[data-step="${i}"]`);
+    let ok = true, first = null;
+    $$("input[required]", sec).forEach(inp => {
+      if (inp.closest(".hide")) return;
+      const v = inp.value.trim();
+      const bad = !v || (inp.type === "email" && !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(v)) || (inp.pattern && !new RegExp(inp.pattern).test(v));
+      inp.closest(".field").classList.toggle("has-error", bad); inp.setAttribute("aria-invalid", bad);
+      if (bad) { ok = false; first = first || inp; }
+    });
+    if (first) first.focus();
+    return ok;
+  }
+  $$("#co-form input").forEach(i => i.addEventListener("input", () => i.closest(".field") && i.closest(".field").classList.remove("has-error")));
+
+  function renderReview() {
+    const v = n => esc($(`[name="${n}"]`).value);
+    const st = RC.STORES.find(s => s.id === $("#store").value) || {};
+    $("#review").innerHTML = `
+      <li>${icon.user}<span><b>${v("fn")} ${v("ln")}</b><br><span class="muted small">${v("em")} · ${v("tel")}</span></span></li>
+      <li>${ship.mode === "retrait" ? icon.store : icon.truck}<span><b>${(C.shipping.find(s => s.id === ship.mode) || {}).name}</b><br><span class="muted small">${ship.mode === "retrait" ? esc(st.name + " – " + st.address + ", " + st.zip + " " + st.city) : `${v("a1")} ${v("a2")}, ${v("zip")} ${v("city")}`}</span></span></li>
+      <li>${icon.doc}<span><b>Ordonnance</b><br><span class="muted small">${RC.cart.items().some(i => i.cfg && i.cfg.correction !== "neutre") ? (RC.cart.items().map(i => i.rx).filter(Boolean).join(" · ") || "à envoyer") : "Non nécessaire"}</span></span></li>`;
+  }
+
+  function go(i) {
+    cur = i;
+    $$(".step").forEach(s => s.classList.toggle("active", +s.dataset.step === cur));
+    $("#stepper").innerHTML = LABELS.map((l, j) => `<li class="${j < cur ? "done" : j === cur ? "current" : ""}"><div class="bar-step"><i></i></div><span>${l}</span></li>`).join("");
+    $("#prev").style.visibility = cur ? "visible" : "hidden";
+    $("#next").textContent = cur === 2 ? (total() ? `Valider et payer ${RC.euro(total())}` : "Envoyer ma demande") : "Continuer";
+    $("#pay-opts").closest(".step-group").classList.toggle("hide", !total());
+    if (cur === 2) renderReview();
+    window.scrollTo({ top: 0, behavior: "smooth" });
+  }
+  $("#prev").onclick = () => go(cur - 1);
+  $("#next").onclick = () => {
+    if (!validStep(cur)) return;
+    const data = Object.fromEntries($$("#co-form input").filter(i => i.name).map(i => [i.name, i.value])); data.ship = ship.mode;
+    RC.store.set("customer", data);
+    if (cur < 2) return go(cur + 1);
+    // Validation finale — en production : création du panier Shopify (attributs + pièces jointes) puis redirection vers le checkout.
+    const num = "OPT-" + new Date().toISOString().slice(2, 10).replace(/-/g, "") + "-" + Math.floor(1000 + Math.random() * 9000);
+    const orders = RC.store.get("orders", []);
+    orders.unshift({ num, date: new Date().toISOString(), total: total(), items: RC.cart.items(), ship: ship.mode, email: data.em, status: RC.cart.items().some(i => i.cfg && i.cfg.correction !== "neutre" && i.rx === "à envoyer") ? "En attente d’ordonnance" : "Ordonnance en vérification" });
+    RC.store.set("orders", orders);
+    RC.cart.clear();
+    $("#checkout").innerHTML = `<div class="done-hero">
+      <div class="tick">${icon.check}</div>
+      <h1 class="h2">Merci ${esc(data.fn)} !</h1>
+      <p class="lead">Votre commande <b>${num}</b> est enregistrée.</p>
+      <div class="perks" style="text-align:left;max-width:560px;width:100%;margin-top:12px"><ul>
+        <li>${icon.doc}<span>Un opticien vérifie votre ordonnance sous 24 h ouvrées.</span></li>
+        <li>${icon.bolt}<span>Vos verres sont fabriqués et montés sous 48 h.</span></li>
+        <li>${ship.mode === "retrait" ? icon.store : icon.truck}<span>${ship.mode === "retrait" ? "Nous vous prévenons par SMS dès qu’elles sont prêtes en magasin." : "Vous recevez un e-mail avec le numéro de suivi à l’expédition."}</span></li>
+      </ul></div>
+      <div class="btns center"><a class="btn" href="infos.html#suivi">Suivre ma commande</a><a class="btn gray" href="index.html">Retour à l’accueil</a></div>
+      <p class="tiny">Un e-mail de confirmation a été envoyé à ${esc(data.em)}.</p></div>`;
+    window.scrollTo({ top: 0 });
+  };
+  renderShip(); go(0);
+});
+</script>
+</body>
+</html>

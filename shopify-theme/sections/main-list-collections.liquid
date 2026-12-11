@@ -1,0 +1,16 @@
+<div class="container wide">
+  <header class="collection-hero"><h1 class="h1">{{ section.settings.heading | escape }}</h1></header>
+  <div class="grid grid-2" style="padding-bottom:80px">
+    {%- for collection in collections -%}
+      {%- if collection.all_products_count == 0 -%}{%- continue -%}{%- endif -%}
+      <a class="tile {% cycle 'vue', 'soleil', 'dark', 'kids' %} small-tile" href="{{ collection.url }}">
+        <h3>{{ collection.title | escape }}</h3><p>{{ collection.all_products_count }} montures</p>
+        <div class="btns"><span class="btn small">Découvrir</span></div>
+        <div class="tile-art">{%- if collection.image -%}{{ collection.image | image_url: width: 900 | image_tag }}{%- elsif collection.products.first -%}{% render 'product-hero-image', product: collection.products.first, width: 800 %}{%- endif -%}</div>
+      </a>
+    {%- endfor -%}
+  </div>
+</div>
+{% schema %}
+{ "name": "Liste des collections", "settings": [ { "type": "text", "id": "heading", "label": "Titre", "default": "Toutes nos collections" } ] }
+{% endschema %}

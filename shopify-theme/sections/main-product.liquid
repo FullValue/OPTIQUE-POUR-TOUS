@@ -1,0 +1,243 @@
+{%- liquid
+  assign s = section.settings
+  assign current = product.selected_or_first_available_variant
+  capture ci
+    render 'color-index', product: product
+  endcapture
+  assign ci = ci | plus: 0
+  capture forme
+    render 'product-attr', product: product, key: 'forme', label: 'Forme'
+  endcapture
+  capture matiere
+    render 'product-attr', product: product, key: 'matiere', label: 'Matière'
+  endcapture
+  capture genres
+    render 'product-attr', product: product, key: 'genre', label: 'Genre', all: true
+  endcapture
+  assign eligible_types = settings.eligible_types | split: ','
+  assign eligible = false
+  for t in eligible_types
+    assign tt = t | strip
+    if product.type == tt
+      assign eligible = true
+    endif
+  endfor
+  assign color_name = current.options[ci]
+  assign cfg_url = product.url | append: '?view=configurateur&variant=' | append: current.id
+  assign main_collection = product.collections | where: 'handle', s.crumb_hint | first | default: product.collections.first
+-%}
+<script src="{{ 'product.js' | asset_url }}" defer></script>
+
+<div class="container wide" data-pdp data-section="{{ section.id }}">
+  <nav class="crumbs" aria-label="Fil d’Ariane">
+    <a href="{{ routes.root_url }}">Accueil</a><span aria-hidden="true">›</span>
+    {%- if main_collection -%}<a href="{{ main_collection.url }}">{{ main_collection.title | escape }}</a><span aria-hidden="true">›</span>{%- endif -%}
+    {%- if forme != blank and main_collection -%}{%- assign tag = 'Forme:' | append: forme -%}<a href="{{ main_collection.url }}/{{ tag | handle }}">{{ forme }}</a><span aria-hidden="true">›</span>{%- endif -%}
+    <span>{{ product.title | escape }}</span>
+  </nav>
+
+  <div class="pdp">
+    <div class="pdp-gallery">
+      <div class="pdp-stage">
+        {%- for media in product.media -%}
+          {%- liquid
+            assign u = media.preview_image | image_url: width: 10
+            assign img_class = 'photo'
+            if u contains '.png'
+              assign img_class = ''
+            endif
+            assign loading = 'lazy'
+            if forloop.first
+              assign loading = 'eager'
+            endif
+          -%}
+          <div class="view{% if forloop.first %} active{% endif %}" data-view="{{ media.id }}" data-alt="{{ media.alt | escape }}">
+            {%- case media.media_type -%}
+              {%- when 'video', 'external_video' -%}{{ media | media_tag: image_size: '1200x' }}
+              {%- else -%}{{ media.preview_image | image_url: width: 1400 | image_tag: alt: media.alt, widths: '600, 900, 1200, 1400', sizes: '(min-width: 990px) 55vw, 100vw', loading: loading, class: img_class }}
+            {%- endcase -%}
+          </div>
+        {%- else -%}
+          <div class="view active"><div data-frame="{{ forme | default: 'Carré' }}" data-material="{{ matiere | default: 'Acétate' }}" style="width:80%"></div></div>
+        {%- endfor -%}
+        {%- if settings.enable_tryon -%}
+          <button class="btn light small tryon-fab" data-tryon data-color="{{ color_name | escape }}" data-product="{% render 'tryon-json', product: product %}">{% render 'icon', name: 'camera' %} Essayer sur moi</button>
+        {%- endif -%}
+      </div>
+      {%- if product.media.size > 1 -%}
+        <div class="pdp-thumbs">
+          {%- for media in product.media -%}
+            <button type="button" class="{% if forloop.first %}active{% endif %}" data-thumb="{{ media.id }}" aria-label="Vue {{ forloop.index }}">{{ media.preview_image | image_url: width: 300 | image_tag: alt: '', loading: 'lazy' }}</button>
+          {%- endfor -%}
+        </div>
+      {%- endif -%}
+    </div>
+
+    <div class="pdp-info">
+      <div>
+        <p class="eyebrow">{% if product.tags contains 'Nouveauté' %}Nouveau · {% endif %}{{ product.type | escape }}{% if product.tags contains 'Meilleure vente' %} · Meilleure vente{% endif %}</p>
+        <h1 class="h1">{{ product.title | escape }}</h1>
+        {%- if forme != blank or matiere != blank -%}<p class="muted" style="margin-top:6px">Monture {{ forme | downcase }}{% if matiere != blank %} · {{ matiere | downcase }}{% endif %}</p>{%- endif -%}
+      </div>
+      <div class="pdp-price">
+        <span data-price>{{ current.price | money }}</span>
+        {%- if current.compare_at_price > current.price -%} <s class="muted" style="font-size:17px">{{ current.compare_at_price | money }}</s>{%- endif -%}
+        {%- assign note = s.price_note -%}
+        {%- if product.type == s.blue_type -%}{%- assign note = s.price_note_blue -%}{%- endif -%}
+        {%- if note != blank -%}<small>{{ note | escape }}</small>{%- endif -%}
+      </div>
+      {%- if s.show_tax_note and cart.taxes_included -%}<p class="tiny" style="margin-top:-14px">TTC</p>{%- endif -%}
+
+      {%- unless product.has_only_default_variant -%}
+        {%- for option in product.options_with_values -%}
+          {%- assign oi = forloop.index0 -%}
+          <div>
+            {%- if oi == ci -%}
+              <div class="color-label">{{ option.name | escape }} : <b data-colname>{{ color_name | escape }}</b></div>
+              <div class="pdp-swatches" role="group" aria-label="{{ option.name | escape }}">
+                {%- for value in option.values -%}
+                  {%- assign vv = nil -%}
+                  {%- for v in product.variants -%}{%- if v.options[oi] == value -%}{%- assign vv = v -%}{%- break -%}{%- endif -%}{%- endfor -%}
+                  <button type="button" data-opt-btn data-index="{{ oi }}" data-value="{{ value | escape }}" aria-pressed="{% if value == option.selected_value %}true{% else %}false{% endif %}" title="{{ value | escape }}{% unless vv.available %} (épuisé en ligne){% endunless %}" aria-label="{{ value | escape }}" style="{% render 'swatch-style', variant: vv %}{% unless vv.available %};opacity:.45{% endunless %}"></button>
+                {%- endfor -%}
+              </div>
+            {%- else -%}
+              <label class="label" for="opt-{{ oi }}">{{ option.name | escape }}</label>
+              <select class="select" id="opt-{{ oi }}" data-opt-select data-index="{{ oi }}">
+                {%- for value in option.values -%}<option value="{{ value | escape }}"{% if value == option.selected_value %} selected{% endif %}>{{ value | escape }}</option>{%- endfor -%}
+              </select>
+            {%- endif -%}
+          </div>
+        {%- endfor -%}
+      {%- endunless -%}
+
+      {%- if eligible and s.eligible_text != blank -%}
+        <div class="eligible-box">{% render 'icon', name: 'shield' %}<div><b>{{ s.eligible_title | escape }}</b>{{ s.eligible_text | escape }}</div></div>
+      {%- endif -%}
+
+      <div class="cta-stack" data-cta>
+        {%- if product.type != settings.option_product_type and product.type != settings.request_product_type -%}
+          <a class="btn lg block" data-cfg-link href="{{ cfg_url }}">{{ 'products.choose_lenses' | t }}</a>
+        {%- endif -%}
+        <div class="grid grid-2" style="gap:12px">
+          {%- if settings.enable_tryon -%}
+            <button type="button" class="btn gray block" data-tryon data-color="{{ color_name | escape }}" data-product="{% render 'tryon-json', product: product %}">{% render 'icon', name: 'camera' %} Essayer virtuellement</button>
+          {%- endif -%}
+          {%- form 'product', product, data-ajax-cart: '', class: 'contents' -%}
+            <input type="hidden" name="id" value="{{ current.id }}" data-variant-input>
+            <input type="hidden" name="quantity" value="1">
+            <button type="submit" class="btn gray block" style="width:100%" data-add-frame data-label="{{ s.frame_label | escape }}" data-soldout="{{ 'products.unavailable' | t }}"{% unless current.available %} disabled{% endunless %}>{% if current.available %}{{ s.frame_label | escape }}{% else %}{{ 'products.unavailable' | t }}{% endif %}</button>
+          {%- endform -%}
+        </div>
+        {%- if s.store_link_label != blank -%}<a class="link-arrow center" href="{{ s.store_link }}" style="justify-content:center">{{ s.store_link_label | escape }}</a>{%- endif -%}
+      </div>
+
+      {%- if s.delivery_text != blank -%}
+        <div class="delivery-est">{% render 'icon', name: 'truck' %}<span data-delivery data-min="{{ s.delivery_min }}" data-max="{{ s.delivery_max }}" data-template="{{ s.delivery_text | escape }}"></span></div>
+      {%- endif -%}
+
+      {%- assign perks = section.blocks | where: 'type', 'perk' -%}
+      {%- if perks.size > 0 -%}
+        <ul class="perks">{%- for block in perks -%}<li {{ block.shopify_attributes }}>{% render 'icon', name: block.settings.icon %}<span>{{ block.settings.text | escape }}</span></li>{%- endfor -%}</ul>
+      {%- endif -%}
+
+      {%- for block in section.blocks -%}{%- if block.type == '@app' -%}{% render block %}{%- endif -%}{%- endfor -%}
+
+      <div class="accordion">
+        <div class="acc-item"><button aria-expanded="true">Description<span class="plus"></span></button><div class="acc-panel"><div><div class="acc-content rte">
+          {{ product.description }}
+          {%- if product.metafields.custom.infos_verres != blank -%}<p><b>Verres :</b> {{ product.metafields.custom.infos_verres }}</p>{%- endif -%}
+        </div></div></div></div>
+        <div class="acc-item"><button aria-expanded="false">Caractéristiques<span class="plus"></span></button><div class="acc-panel"><div><div class="acc-content">
+          <dl class="specs">
+            {%- if forme != blank -%}<dt>Forme</dt><dd>{{ forme }}</dd>{%- endif -%}
+            {%- if matiere != blank -%}<dt>Matière</dt><dd>{{ matiere }}</dd>{%- endif -%}
+            {%- assign lines = product.metafields.custom.caracteristiques.value | newline_to_br | split: '<br />' -%}
+            {%- for l in lines -%}
+              {%- assign kv = l | split: ':' -%}
+              {%- if kv.size > 1 -%}{%- assign k = kv[0] | strip -%}{%- if k == 'Forme' or k == 'Matière' -%}{%- continue -%}{%- endif -%}<dt>{{ k | escape }}</dt><dd>{{ l | remove_first: kv[0] | remove_first: ':' | strip | escape }}</dd>{%- endif -%}
+            {%- endfor -%}
+            {%- if genres != blank -%}<dt>Pour qui</dt><dd>{{ genres }}</dd>{%- endif -%}
+            <dt>Coloris</dt><dd data-colname>{{ color_name | escape }}</dd>
+            {%- if current.sku != blank -%}<dt>Référence</dt><dd>{{ current.sku | split: '-' | first }}</dd>{%- endif -%}
+          </dl>
+        </div></div></div></div>
+        <div class="acc-item"><button aria-expanded="false">Disponibilité en magasin<span class="plus"></span></button><div class="acc-panel"><div><div class="acc-content">
+          <div class="stock-list" data-stock>
+            {%- if current.store_availabilities.size > 0 -%}
+              {%- for a in current.store_availabilities -%}
+                <div class="stock-row"><span><b>{{ a.location.name | escape }}</b>{{ a.location.address.address1 | escape }}, {{ a.location.address.zip }} {{ a.location.address.city | escape }}</span>
+                  <span class="status {% if a.available %}in{% else %}out{% endif %}">{% if a.available %}{% if a.pick_up_enabled %}Retrait {{ a.pick_up_time | downcase }}{% else %}En stock{% endif %}{% else %}Rupture{% endif %}</span></div>
+              {%- endfor -%}
+            {%- else -%}
+              <p>{{ s.stock_empty | escape }}</p>
+            {%- endif -%}
+          </div>
+          {%- if s.store_link != blank -%}<a class="link-arrow" href="{{ s.store_link }}">Voir tous les magasins</a>{%- endif -%}
+        </div></div></div></div>
+        {%- for block in section.blocks -%}
+          {%- if block.type == 'tab' -%}
+            <div class="acc-item" {{ block.shopify_attributes }}><button aria-expanded="false">{{ block.settings.title | escape }}<span class="plus"></span></button><div class="acc-panel"><div><div class="acc-content rte">
+              {{ block.settings.content }}{%- if block.settings.page != blank -%}{{ block.settings.page.content }}{%- endif -%}
+              {%- if block.settings.link_label != blank -%}<a class="link-arrow" href="{{ block.settings.link }}">{{ block.settings.link_label | escape }}</a>{%- endif -%}
+            </div></div></div></div>
+          {%- endif -%}
+        {%- endfor -%}
+      </div>
+    </div>
+  </div>
+</div>
+
+<div class="sticky-buy" data-sticky-buy aria-hidden="true">
+  <div class="container wide inner">
+    {%- assign simg = current.featured_image | default: product.featured_media.preview_image -%}
+    {%- if simg -%}<img data-sticky-img src="{{ simg | image_url: width: 200 }}" alt="" width="80" height="36">{%- endif -%}
+    <div><div class="name">{{ product.title | escape }}</div><div class="meta"><span data-colname>{{ color_name | escape }}</span> · <span data-price>{{ current.price | money }}</span></div></div>
+    <div class="btns">
+      {%- if settings.enable_tryon -%}<button class="btn gray hide-sm" data-tryon data-color="{{ color_name | escape }}" data-product="{% render 'tryon-json', product: product %}">{{ 'general.try_on' | t }}</button>{%- endif -%}
+      {%- if product.type != settings.option_product_type and product.type != settings.request_product_type -%}<a class="btn" data-cfg-link href="{{ cfg_url }}">{{ 'products.choose_lenses' | t }}</a>{%- endif -%}
+    </div>
+  </div>
+</div>
+
+<script type="application/json" data-product-json>{"product": {{ product | json }}, "url": {{ product.url | json }}, "selected": {{ current.id }}, "colorIndex": {{ ci }}}</script>
+<script type="application/ld+json">{{ product | structured_data }}</script>
+
+{% schema %}
+{
+  "name": "Fiche produit",
+  "settings": [
+    { "type": "text", "id": "price_note", "label": "Mention à côté du prix", "default": "verres unifocaux inclus" },
+    { "type": "text", "id": "blue_type", "label": "Type « lumière bleue »", "default": "Lumière bleue" },
+    { "type": "text", "id": "price_note_blue", "label": "Mention prix (lumière bleue)", "default": "verres anti-lumière bleue inclus" },
+    { "type": "checkbox", "id": "show_tax_note", "label": "Afficher « TTC »", "default": false },
+    { "type": "text", "id": "crumb_hint", "label": "Collection préférée du fil d’Ariane (handle)", "default": "optique" },
+    { "type": "header", "content": "Offre 2 paires" },
+    { "type": "text", "id": "eligible_title", "label": "Titre", "default": "Éligible à l’offre 2 paires · 0 €*" },
+    { "type": "textarea", "id": "eligible_text", "label": "Texte", "default": "Monture 100 % Santé avec une complémentaire responsable ou la CSS. Vision de loin, de près ou sans correction." },
+    { "type": "header", "content": "Boutons" },
+    { "type": "text", "id": "frame_label", "label": "Bouton « monture seule »", "default": "Monture seule" },
+    { "type": "text", "id": "store_link_label", "label": "Lien magasin", "default": "Essayer en magasin" },
+    { "type": "url", "id": "store_link", "label": "URL du lien magasin" },
+    { "type": "header", "content": "Livraison" },
+    { "type": "text", "id": "delivery_text", "label": "Estimation", "default": "Commandée aujourd’hui, livrée entre le {min} et le {max}. Ou retrait en magasin avec ajustement offert.", "info": "{min} et {max} sont remplacés par des dates (jours ouvrés)." },
+    { "type": "range", "id": "delivery_min", "label": "Délai minimum", "min": 1, "max": 20, "step": 1, "unit": "j", "default": 4 },
+    { "type": "range", "id": "delivery_max", "label": "Délai maximum", "min": 1, "max": 30, "step": 1, "unit": "j", "default": 6 },
+    { "type": "text", "id": "stock_empty", "label": "Stock magasin indisponible", "default": "Disponibilité en magasin : contactez votre magasin ou prenez rendez-vous pour un essayage." }
+  ],
+  "blocks": [
+    { "type": "@app" },
+    { "type": "perk", "name": "Avantage", "settings": [
+      { "type": "select", "id": "icon", "label": "Icône", "default": "bolt", "options": [ { "value": "bolt", "label": "Éclair" }, { "value": "gift", "label": "Cadeau" }, { "value": "shield", "label": "Bouclier" }, { "value": "euro", "label": "Euro" }, { "value": "truck", "label": "Camion" }, { "value": "store", "label": "Magasin" }, { "value": "eye", "label": "Œil" }, { "value": "refresh", "label": "Retour" } ] },
+      { "type": "text", "id": "text", "label": "Texte", "default": "Prête en 10 minutes en magasin" }
+    ] },
+    { "type": "tab", "name": "Onglet d’accordéon", "settings": [
+      { "type": "text", "id": "title", "label": "Titre", "default": "Livraison, retrait & retours" },
+      { "type": "richtext", "id": "content", "label": "Contenu" },
+      { "type": "page", "id": "page", "label": "Ou le contenu d’une page" },
+      { "type": "text", "id": "link_label", "label": "Lien" },
+      { "type": "url", "id": "link", "label": "URL" }
+    ] }
+  ]
+}
+{% endschema %}

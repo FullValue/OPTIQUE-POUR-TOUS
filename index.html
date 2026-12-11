@@ -1,0 +1,260 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>Optique pour tous · 2 paires de lunettes, 0 € de reste à charge</title>
+  <meta name="description" content="Lunettes de vue et de soleil à prix doux. 2 paires sans reste à charge, verres et options inclus, fabriquées en 10 minutes. Essayage virtuel, commande à distance, livraison offerte.">
+  <meta name="theme-color" content="#fbfbfd">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%231d1d1f'/%3E%3Ccircle cx='10.6' cy='16.6' r='4.6' fill='none' stroke='white' stroke-width='2'/%3E%3Ccircle cx='21.4' cy='16.6' r='4.6' fill='none' stroke='white' stroke-width='2'/%3E%3C/svg%3E">
+  <link rel="preconnect" href="https://cdn.shopify.com">
+  <link rel="stylesheet" href="assets/css/style.css?v=8">
+</head>
+<body class="template-index">
+<div id="site-header"></div>
+
+<main id="main">
+
+  <!-- ============ Campagnes ============ -->
+  <section class="hero" id="hero" aria-roledescription="carrousel" aria-label="Nos campagnes">
+    <div class="hero-track" id="hero-track">
+
+      <div class="slide slide-offer" role="group" aria-roledescription="diapositive" aria-label="1 sur 4">
+        <div class="slide-copy">
+          <p class="eyebrow">Offre exceptionnelle</p>
+          <h1 class="h1">2 paires de lunettes.</h1>
+          <div class="big-zero">0<small>€</small></div>
+          <p class="lead">de reste à charge*. <b>Montures, verres et options : tout est inclus.</b></p>
+          <div class="btns"><a class="btn" href="offre.html">J’en profite</a><a class="link-arrow" href="collection.html?c=optique">Voir les montures</a></div>
+          <p class="note">* Offre 100 % Santé, avec une complémentaire responsable ou la CSS et des droits au renouvellement ouverts.</p>
+        </div>
+        <div class="slide-art" style="gap:2vw;bottom:-10px" data-art="offer"></div>
+      </div>
+
+      <div class="slide slide-winter" role="group" aria-roledescription="diapositive" aria-label="2 sur 4">
+        <div class="slide-copy">
+          <p class="eyebrow">La campagne hiver</p>
+          <h2 class="display">Froid polaire.</h2>
+          <p class="lead" style="color:#a1a1a6">Solaires à votre vue et masques de ski. Prêts pour les sommets.</p>
+          <div class="btns"><a class="btn" href="collection.html?c=solaire">Découvrir la collection</a><a class="btn ghost-light" href="magasins.html">Nos magasins</a></div>
+        </div>
+        <div class="slide-art" data-art="winter"></div>
+      </div>
+
+      <div class="slide slide-brand slide-editorial" role="group" aria-roledescription="diapositive" aria-label="3 sur 4">
+        <div class="slide-copy">
+          <p class="eyebrow">Optique pour tous</p>
+          <h2 class="display">Pour tous<br>les regards.</h2>
+          <p class="lead">Plus de 400 montures, de 15 € à 100 €. Verres inclus.</p>
+          <div class="btns"><a class="btn dark" href="collection.html?c=optique">Découvrir nos lunettes</a><a class="link-arrow" href="magasins.html">Nos magasins</a></div>
+        </div>
+        <div class="slide-editorial-media"><picture><source media="(max-width: 759px)" srcset="assets/img/campagne-regards-mobile.webp"><img src="assets/img/campagne-regards.webp" width="1600" height="800" alt="" decoding="async"></picture></div>
+      </div>
+
+      <div class="slide slide-sport" role="group" aria-roledescription="diapositive" aria-label="4 sur 4">
+        <div class="slide-copy">
+          <p class="eyebrow">Essayage virtuel</p>
+          <h2 class="display">Essayez.<br>Sans bouger.</h2>
+          <p class="lead" style="color:rgba(255,255,255,.75)">Votre caméra suffit pour voir chaque monture sur votre visage.</p>
+          <div class="btns"><button class="btn light" data-tryon-any>Essayer maintenant</button><a class="btn ghost-light" href="configurateur.html#ordonnance">Envoyer mon ordonnance</a></div>
+        </div>
+        <div class="slide-art" data-art="tryon"></div>
+      </div>
+    </div>
+    <div class="hero-controls">
+      <div class="dots" role="tablist" aria-label="Choisir une campagne" id="hero-dots"></div>
+      <button class="play-btn" id="hero-play" aria-label="Mettre en pause"></button>
+    </div>
+  </section>
+
+  <!-- ============ Réassurance ============ -->
+  <section class="trust" aria-label="Nos engagements">
+    <div class="container wide trust-row" id="trust"></div>
+  </section>
+
+  <!-- ============ Meilleures ventes ============ -->
+  <section class="section alt" aria-labelledby="sel-title">
+    <div class="container wide section-head reveal">
+      <div><p class="eyebrow muted">La sélection</p><h2 class="h2" id="sel-title">Nos meilleures ventes.</h2></div>
+      <div class="segmented" role="tablist" aria-label="Catégorie">
+        <button role="tab" aria-selected="true" data-sel="optique">Optique</button>
+        <button role="tab" aria-selected="false" data-sel="solaire">Solaire</button>
+        <button role="tab" aria-selected="false" data-sel="blue">Lumière bleue</button>
+      </div>
+    </div>
+    <div class="shelf-wrap reveal">
+      <div class="shelf" id="shelf-best" tabindex="0" aria-label="Meilleures ventes"></div>
+      <div class="shelf-nav"><button id="best-prev" aria-label="Précédent"></button><button id="best-next" aria-label="Suivant"></button></div>
+    </div>
+    <div class="container wide center" style="margin-top:28px"><a class="btn secondary" id="best-all" href="collection.html?c=optique&tri=ventes">Voir toutes les montures</a></div>
+  </section>
+
+  <!-- ============ L'offre ============ -->
+  <section class="section alt" style="padding-top:0" aria-labelledby="offer-title">
+    <div class="container wide">
+      <div class="offer-band reveal">
+        <div>
+          <p class="eyebrow">100 % Santé · et encore plus</p>
+          <h2 class="h2" id="offer-title">Deux paires à votre vue. Sans reste à charge.</h2>
+          <p class="lead" style="margin-top:16px">Deux paires avec les montures, les verres et les options incluses.</p>
+          <ul class="offer-list" id="offer-list"></ul>
+          <div class="btns" style="margin-top:28px"><a class="btn" href="offre.html">Découvrir l’offre</a><a class="link-arrow" href="offre.html#conditions">Voir les conditions</a></div>
+          <p class="tiny" style="margin-top:16px">Avec une complémentaire responsable ou la CSS et des droits au renouvellement ouverts. Éligibilité vérifiée sur votre ordonnance.</p>
+        </div>
+        <div class="art" data-art="duo"></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ Collections ============ -->
+  <section class="section" aria-label="Collections">
+    <div class="container wide grid grid-2">
+      <a class="tile vue reveal" href="collection.html?c=optique">
+        <h3>Lunettes de vue</h3><p>Plus de 250 montures. Verres inclus.</p>
+        <div class="btns"><span class="btn small">Découvrir</span></div>
+        <div class="tile-art" data-art="tile-optique"></div>
+      </a>
+      <a class="tile soleil reveal" href="collection.html?c=solaire">
+        <h3>Lunettes de soleil</h3><p>UV 100 %. Disponibles à votre vue.</p>
+        <div class="btns"><span class="btn small dark">Découvrir</span></div>
+        <div class="tile-art" data-art="tile-solaire"></div>
+      </a>
+      <a class="tile dark small-tile reveal" href="collection.html?c=blue">
+        <h3>Anti-lumière bleue</h3><p>Pour vos journées d’écran.</p>
+        <div class="btns"><span class="btn small">Découvrir</span></div>
+        <div class="tile-art" data-art="tile-blue"></div>
+      </a>
+      <a class="tile kids small-tile reveal" href="collection.html?c=enfants">
+        <h3>Enfants</h3><p>Légères, souples, solides.</p>
+        <div class="btns"><span class="btn small dark">Découvrir</span></div>
+        <div class="tile-art" data-art="tile-enfants"></div>
+      </a>
+    </div>
+  </section>
+
+  <!-- ============ Commande à distance ============ -->
+  <section class="section alt" aria-labelledby="remote-title">
+    <div class="container wide">
+      <div class="section-head reveal">
+        <div><p class="eyebrow">Nouveau · Commande à distance</p><h2 class="h2" id="remote-title">Vos lunettes, sans vous déplacer.</h2></div>
+        <a class="link-arrow" href="services.html#livraison">Livraison & retrait</a>
+      </div>
+      <div class="grid grid-4" id="remote-steps"></div>
+      <div class="btns center" style="margin-top:36px"><a class="btn lg" href="collection.html?c=optique">Choisir ma monture</a><a class="btn lg secondary" href="configurateur.html#ordonnance">J’ai déjà mon ordonnance</a></div>
+    </div>
+  </section>
+
+  <!-- ============ Magasin ============ -->
+  <section class="section" aria-labelledby="store-title">
+    <div class="container wide">
+      <div class="store-hero reveal">
+        <div class="copy on-dark">
+          <p class="eyebrow" style="color:#2997ff">En magasin</p>
+          <h2 class="h2" id="store-title">Venez les essayer.</h2>
+          <p class="lead" style="color:#a1a1a6">Des conseils, des montures à essayer et un opticien pour vous accompagner.</p>
+          <ul class="feature-list" id="store-features"></ul>
+          <div class="btns" style="margin-top:8px"><a class="btn" href="magasins.html">Trouver mon magasin</a><a class="btn ghost-light" href="rdv.html">Prendre rendez-vous</a></div>
+        </div>
+        <div class="visual store-photo"><img src="assets/img/conseil-opticien.webp" width="1080" height="810" alt="Une cliente essaie une monture avec son opticien." loading="lazy" decoding="async"></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ Avis ============ -->
+  <section class="section alt" aria-labelledby="rev-title">
+    <div class="container wide">
+      <div class="section-head reveal">
+        <div><h2 class="h2" id="rev-title">À vos yeux.</h2>
+          <div class="rating-head" style="margin-top:12px"><span class="stars" aria-hidden="true"></span><b>4,8 / 5</b><span class="muted small">· plus de 12 000 avis clients vérifiés</span></div></div>
+      </div>
+    </div>
+    <div class="reveal" id="reviews-marquee"></div>
+  </section>
+</main>
+
+<div id="site-footer"></div>
+
+<script src="assets/js/data.js?v=5"></script>
+<script src="assets/js/catalog.js?v=5"></script>
+<script src="assets/js/frames.js?v=5"></script>
+<script src="assets/js/app.js?v=8"></script>
+<script>
+RC.boot(() => {
+  const { $, $$, icon } = RC;
+  const pick = (cat, i = 0, colorIdx = 0) => { const p = RC.bestSellers(cat, 60).filter(x => /\.png$/i.test(x.colors[0].i[0]))[i]; const pool = p.colors.filter(c => /\.png$/i.test(c.i[0])); const c = pool[Math.min(colorIdx, pool.length - 1)]; return { p, c }; };
+  const heroImg = (o, cls = "hero-img", style = "") => `<img class="${cls}" style="${style}" src="${RC.img(o.c.i[0], 1100)}" alt="${RC.esc(o.p.name)} ${RC.esc(o.c.n)}" decoding="async">`;
+
+  /* Visuels des campagnes */
+  const art = (k, html) => { const el = $(`[data-art="${k}"]`); if (el) el.innerHTML = html; };
+  art("offer", `<div class="float" style="width:min(440px,42vw)">${heroImg(pick("optique", 1, 0), "hero-img", "width:100%")}</div><div class="float d2" style="width:min(440px,42vw);margin-bottom:40px">${heroImg(pick("optique", 0, 2), "hero-img", "width:100%")}</div>`);
+  art("winter", `<div class="float" style="margin-bottom:8vh">${heroImg(pick("solaire", 0))}</div>`);
+  art("tryon", `<div class="float" style="margin-bottom:6vh;width:min(420px,70vw)">${RC.frame("Rond", "BLK", { view: "worn", material: "Acétate" })}</div>`);
+  art("duo", `${heroImg(pick("optique", 5), "")}${heroImg(pick("optique", 6, 1), "", "margin-top:-12px")}`);
+  art("tile-optique", heroImg(pick("optique", 7), ""));
+  art("tile-solaire", heroImg(pick("solaire", 1), ""));
+  art("tile-blue", heroImg(pick("blue", 0), ""));
+  art("tile-enfants", heroImg(pick("enfants", 0), ""));
+
+  /* Carrousel des campagnes */
+  const track = $("#hero-track"), slides = $$(".slide", track), dots = $("#hero-dots"), hero = $("#hero"), play = $("#hero-play");
+  const MS = 6500; hero.style.setProperty("--slide-ms", MS + "ms");
+  let idx = 0, timer = null, paused = matchMedia("(prefers-reduced-motion: reduce)").matches;
+  dots.innerHTML = slides.map((_, i) => `<button class="dot" role="tab" aria-label="Campagne ${i + 1}"></button>`).join("");
+  const go = i => {
+    idx = (i + slides.length) % slides.length; track.style.transform = `translateX(-${idx * 100}%)`;
+    $$(".dot", dots).forEach((d, j) => { d.classList.remove("active"); void d.offsetWidth; d.classList.toggle("active", j === idx); d.setAttribute("aria-selected", j === idx); });
+    slides.forEach((s, j) => s.setAttribute("aria-hidden", j !== idx));
+    clearTimeout(timer); if (!paused) timer = setTimeout(() => go(idx + 1), MS);
+  };
+  const setPlay = () => { play.innerHTML = paused ? icon.play : icon.pause; play.setAttribute("aria-label", paused ? "Lire" : "Mettre en pause"); hero.classList.toggle("paused", paused); };
+  play.onclick = () => { paused = !paused; setPlay(); go(idx); };
+  $$(".dot", dots).forEach((d, i) => d.onclick = () => go(i));
+  let sx = null; track.addEventListener("touchstart", e => sx = e.touches[0].clientX, { passive: true });
+  track.addEventListener("touchend", e => { if (sx === null) return; const dx = e.changedTouches[0].clientX - sx; if (Math.abs(dx) > 50) go(idx + (dx < 0 ? 1 : -1)); sx = null; });
+  document.addEventListener("visibilitychange", () => { if (document.hidden) clearTimeout(timer); else go(idx); });
+  setPlay(); go(0);
+
+  /* Réassurance */
+  $("#trust").innerHTML = [
+    [icon.bolt, "Prêtes en 10 min", "en magasin"], [icon.euro, "2 paires · 0 €", "100 % Santé*"], [icon.truck, "Livraison offerte", "ou retrait en magasin"],
+    [icon.camera, "Essayage virtuel", "depuis chez vous"], [icon.eye, "Examen de vue offert", "sans rendez-vous"]
+  ].map(([i, b, s]) => `<div class="trust-item">${i}<b>${b}</b><span>${s}</span></div>`).join("");
+
+  /* Meilleures ventes */
+  const shelf = $("#shelf-best");
+  const fill = cat => { shelf.innerHTML = RC.bestSellers(cat, 12).map(p => RC.card(p)).join(""); shelf.scrollLeft = 0; $("#best-all").href = `collection.html?c=${cat}&tri=ventes`; };
+  $$("[data-sel]").forEach(b => b.onclick = () => { $$("[data-sel]").forEach(x => x.setAttribute("aria-selected", x === b)); fill(b.dataset.sel); });
+  fill("optique");
+  $("#best-prev").innerHTML = icon.left; $("#best-next").innerHTML = icon.right;
+  RC.initShelf(shelf, $("#best-prev"), $("#best-next"));
+
+  /* Offre */
+  $("#offer-list").innerHTML = ["Toutes les montures du magasin", "Verres à votre vue", "Anti-reflets & anti-rayures", "Anti-lumière bleue", "Photochromique", "Solaire à votre vue"]
+    .map(t => `<li><span class="check">${icon.check}</span>${t}</li>`).join("");
+
+  /* Commande à distance */
+  $("#remote-steps").innerHTML = [
+    [icon.glasses, "1. Choisissez", "Votre monture parmi plus de 400 modèles, essayée virtuellement."],
+    [icon.lens, "2. Configurez", "Vos verres : correction, amincissement, traitements, teintes."],
+    [icon.doc, "3. Envoyez", "Votre ordonnance en photo ou PDF, et vos justificatifs mutuelle."],
+    [icon.truck, "4. Recevez", "Chez vous en 3 à 5 jours, ou en magasin avec ajustement offert."]
+  ].map(([i, t, d]) => `<div class="feature-card reveal"><div class="ico">${i}</div><h3>${t}</h3><p>${d}</p></div>`).join("");
+
+  /* Magasin */
+  $("#store-features").innerHTML = [[icon.eye, "Examen de vue offert, sans rendez-vous"], [icon.bolt, "Lunettes prêtes en 10 minutes"], [icon.sparkle, "Essayage et conseils d’un opticien"], [icon.shield, "Tiers payant et prise en charge mutuelle"]]
+    .map(([i, t]) => `<li>${i}<span>${t}</span></li>`).join("");
+
+  /* Avis */
+  document.querySelector(".rating-head .stars").innerHTML = icon.star.repeat(5);
+  RC.reviewsMarquee($("#reviews-marquee"));
+
+  /* Newsletter */
+  $("#nl-form").addEventListener("submit", e => {
+    e.preventDefault(); const v = $("#nl-email").value.trim(), m = $("#nl-msg");
+    if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(v)) { m.className = "form-msg err"; m.textContent = "Saisissez une adresse e-mail valide."; return; }
+    m.className = "form-msg ok"; m.textContent = "Merci ! Vous êtes inscrit·e."; e.target.reset();
+  });
+});
+</script>
+</body>
+</html>

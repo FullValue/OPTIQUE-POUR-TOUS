@@ -1,0 +1,22 @@
+{%- assign s = section.settings -%}
+<section class="section {{ s.bg }}{% if s.align == 'center' %} center{% endif %}"{% if s.anchor != blank %} id="{{ s.anchor }}"{% endif %}>
+  <div class="container">
+    {%- if s.heading != blank -%}<h2 class="h2">{{ s.heading | newline_to_br }}</h2>{%- endif -%}
+    {%- if s.text != blank -%}<div class="{% if s.lead %}lead {% endif %}rte" style="margin-top:14px">{{ s.text }}</div>{%- endif -%}
+    {% render 'buttons', s: s, center: true, style: 'margin-top:24px' %}
+  </div>
+</section>
+{% schema %}
+{
+  "name": "Texte / appel à l’action",
+  "settings": [
+    { "type": "textarea", "id": "heading", "label": "Titre", "default": "Votre duo vous attend." },
+    { "type": "richtext", "id": "text", "label": "Texte" },
+    { "type": "checkbox", "id": "lead", "label": "Texte en grand", "default": true },
+ { "type": "header", "content": "Boutons" }, { "type": "text", "id": "btn1_label", "label": "Bouton 1", "default": "Trouver mon magasin" }, { "type": "url", "id": "btn1_link", "label": "Lien 1" }, { "type": "select", "id": "btn1_style", "label": "Style 1", "default": "", "options": [ { "value": "", "label": "Bleu" }, { "value": "dark", "label": "Noir" }, { "value": "light", "label": "Blanc" }, { "value": "gray", "label": "Gris" }, { "value": "secondary", "label": "Contour" }, { "value": "ghost-light", "label": "Transparent (fond sombre)" }, { "value": "lg", "label": "Grand bleu" } ] }, { "type": "text", "id": "btn2_label", "label": "Bouton 2", "default": "Choisir en ligne" }, { "type": "url", "id": "btn2_link", "label": "Lien 2" }, { "type": "select", "id": "btn2_style", "label": "Style 2", "default": "secondary", "options": [ { "value": "", "label": "Bleu" }, { "value": "dark", "label": "Noir" }, { "value": "light", "label": "Blanc" }, { "value": "gray", "label": "Gris" }, { "value": "secondary", "label": "Contour" }, { "value": "ghost-light", "label": "Transparent (fond sombre)" }, { "value": "lg", "label": "Grand bleu" }, { "value": "link", "label": "Lien flèche" } ] },
+    { "type": "select", "id": "align", "label": "Alignement", "default": "center", "options": [ { "value": "center", "label": "Centré" }, { "value": "left", "label": "Gauche" } ] },
+    { "type": "select", "id": "bg", "label": "Fond", "default": "", "options": [ { "value": "", "label": "Blanc" }, { "value": "alt", "label": "Gris clair" }, { "value": "dark", "label": "Noir" } ] }, { "type": "text", "id": "anchor", "label": "Ancre (id)", "info": "Pour les liens du type /pages/services#garanties." }
+  ],
+  "presets": [{ "name": "Texte / appel à l’action" }]
+}
+{% endschema %}

@@ -1,0 +1,233 @@
+{
+  "sections": {
+    "hero": {
+      "type": "page-hero",
+      "settings": {
+        "eyebrow": "Nos verres",
+        "heading": "Voir net.\nSans voir la facture.",
+        "text": "<p>Des verres de qualité pour toutes les corrections, avec les traitements essentiels toujours inclus.</p>",
+        "pb": 48
+      }
+    },
+    "tabs": {
+      "type": "lens-tabs",
+      "blocks": {
+        "lens_126": {
+          "type": "lens",
+          "settings": {
+            "name": "Unifocaux",
+            "anchor": "unifocaux",
+            "short": "Vision de loin ou de près",
+            "text": "<p>Pour la myopie, l’hypermétropie ou l’astigmatisme. Une solution pour toutes les corrections, même les plus fortes.</p>",
+            "bullets": "Myopie, hypermétropie, astigmatisme\nToutes les corrections, même fortes\nLecture : privilégiez une petite monture ronde ou rectangulaire",
+            "shape": "Rond",
+            "lens": "clear",
+            "btn1_label": "Choisir ces verres",
+            "btn1_link": "/collections/optique",
+            "btn1_style": "",
+            "btn2_label": "Voir les montures",
+            "btn2_link": "/collections/optique",
+            "btn2_style": "link"
+          }
+        },
+        "lens_127": {
+          "type": "lens",
+          "settings": {
+            "name": "Progressifs",
+            "anchor": "progressifs",
+            "short": "Loin, intermédiaire et près",
+            "text": "<p>Une seule paire pour tout voir nettement, de près comme de loin. Fabriqués en France, prêts en 24 h pour la plupart des corrections.</p>",
+            "bullets": "Vision de près, intermédiaire et de loin\nChamps de vision larges pour une adaptation rapide\nFabriqués en France · 24 h pour la plupart des corrections",
+            "shape": "Rectangle",
+            "lens": "clear",
+            "btn1_label": "Choisir ces verres",
+            "btn1_link": "/collections/optique",
+            "btn1_style": "",
+            "btn2_label": "Voir les montures",
+            "btn2_link": "/collections/optique",
+            "btn2_style": "link"
+          }
+        },
+        "lens_128": {
+          "type": "lens",
+          "settings": {
+            "name": "Solaires",
+            "anchor": "solaires",
+            "short": "Teintés à votre vue",
+            "text": "<p>Filtrent 100 % des UV. Teinte grise ou brune, compatibles avec toutes les montures.</p>",
+            "bullets": "Filtre 100 % des UV\nGris, brun, vert, bleu, rose ou jaune\nOption polarisante ou miroir",
+            "shape": "Aviateur",
+            "lens": "sun",
+            "btn1_label": "Choisir ces verres",
+            "btn1_link": "/collections/optique",
+            "btn1_style": "",
+            "btn2_label": "Voir les montures",
+            "btn2_link": "/collections/optique",
+            "btn2_style": "link"
+          }
+        },
+        "lens_129": {
+          "type": "lens",
+          "settings": {
+            "name": "Anti-lumière bleue",
+            "anchor": "bleue",
+            "short": "Confort sur écran",
+            "text": "<p>Filtrent une partie de la lumière bleue des écrans pour des journées plus confortables.</p>",
+            "bullets": "Confort visuel sur écran\nAvec ou sans correction\nInclus dans l’offre 2 paires",
+            "shape": "Carré",
+            "lens": "#e9eefc",
+            "btn1_label": "Choisir ces verres",
+            "btn1_link": "/collections/optique",
+            "btn1_style": "",
+            "btn2_label": "Voir les montures",
+            "btn2_link": "/collections/optique",
+            "btn2_style": "link"
+          }
+        },
+        "lens_130": {
+          "type": "lens",
+          "settings": {
+            "name": "Myopie enfant",
+            "anchor": "myopie",
+            "short": "Freinage de la myopie",
+            "text": "<p>Des verres conçus pour ralentir l’évolution de la myopie chez l’enfant et l’adolescent.</p>",
+            "bullets": "Pour les enfants et adolescents\nFreine l’évolution de la myopie\nConseils et suivi par nos opticiens",
+            "shape": "Ovale",
+            "lens": "clear",
+            "btn1_label": "Choisir ces verres",
+            "btn1_link": "/collections/optique",
+            "btn1_style": "",
+            "btn2_label": "Voir les montures",
+            "btn2_link": "/collections/optique",
+            "btn2_style": "link"
+          }
+        }
+      },
+      "block_order": [
+        "lens_126",
+        "lens_127",
+        "lens_128",
+        "lens_129",
+        "lens_130"
+      ]
+    },
+    "traitements": {
+      "type": "icon-cards",
+      "settings": {
+        "eyebrow": "Traitements",
+        "heading": "L’essentiel est inclus.",
+        "link_label": "Configurer mes verres",
+        "link": "/collections/optique",
+        "columns": "3",
+        "bg": "alt",
+        "anchor": "traitements"
+      },
+      "blocks": {
+        "card_131": {
+          "type": "card",
+          "settings": {
+            "icon": "check",
+            "title": "Anti-reflets premium",
+            "text": "<p>Moins de reflets, vision plus nette la nuit.</p><p><b>Inclus</b></p>"
+          }
+        },
+        "card_132": {
+          "type": "card",
+          "settings": {
+            "icon": "check",
+            "title": "Anti-rayures",
+            "text": "<p>Durcissement de surface.</p><p><b>Inclus</b></p>"
+          }
+        },
+        "card_133": {
+          "type": "card",
+          "settings": {
+            "icon": "check",
+            "title": "Anti-salissures",
+            "text": "<p>Hydrophobe et oléophobe, se nettoie d’un geste.</p><p><b>Inclus</b></p>"
+          }
+        },
+        "card_134": {
+          "type": "card",
+          "settings": {
+            "icon": "sparkle",
+            "title": "Filtre lumière bleue",
+            "text": "<p>Confort visuel sur écran.</p><p><b>+ 20 €</b></p>"
+          }
+        },
+        "card_135": {
+          "type": "card",
+          "settings": {
+            "icon": "sparkle",
+            "title": "Protection UV 400",
+            "text": "<p>Filtre 100 % des UV, même en verres clairs.</p><p><b>+ 10 €</b></p>"
+          }
+        },
+        "card_136": {
+          "type": "card",
+          "settings": {
+            "icon": "lens",
+            "title": "Photochromiques",
+            "text": "<p>Clairs à l’intérieur, teintés au soleil.</p><p><b>+ 39 €</b></p>"
+          }
+        }
+      },
+      "block_order": [
+        "card_131",
+        "card_132",
+        "card_133",
+        "card_134",
+        "card_135",
+        "card_136"
+      ]
+    },
+    "indices": {
+      "type": "compare-table",
+      "settings": {
+        "eyebrow": "Amincissement",
+        "heading": "Plus fins. Plus légers.",
+        "columns": "Indice | Correction conseillée | Épaisseur relative | Supplément",
+        "anchor": "amincissement",
+        "note": "Suppléments indicatifs : le prix appliqué est celui affiché dans le configurateur."
+      },
+      "blocks": {
+        "row_137": {
+          "type": "row",
+          "settings": {
+            "cells": "Standard 1.5 | Correction légère (jusqu’à ±2) | 100 % | Inclus"
+          }
+        },
+        "row_138": {
+          "type": "row",
+          "settings": {
+            "cells": "Aminci 1.6 | Correction moyenne (±2 à ±4) | 80 % | + 20 €"
+          }
+        },
+        "row_139": {
+          "type": "row",
+          "settings": {
+            "cells": "Extra-fin 1.67 | Correction forte (±4 à ±6) | 65 % | + 40 €"
+          }
+        },
+        "row_140": {
+          "type": "row",
+          "settings": {
+            "cells": "Ultra-fin 1.74 | Très forte correction (au-delà de ±6) | 50 % | + 70 €"
+          }
+        }
+      },
+      "block_order": [
+        "row_137",
+        "row_138",
+        "row_139",
+        "row_140"
+      ]
+    }
+  },
+  "order": [
+    "hero",
+    "tabs",
+    "traitements",
+    "indices"
+  ]
+}

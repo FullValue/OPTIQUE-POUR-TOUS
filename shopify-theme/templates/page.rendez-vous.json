@@ -1,0 +1,50 @@
+{
+  "sections": {
+    "rdv": {
+      "type": "appointment",
+      "blocks": {
+        "motif_75": {
+          "type": "motif",
+          "settings": {
+            "icon": "eye",
+            "title": "Examen de vue",
+            "text": "Offert · 20 min"
+          }
+        },
+        "motif_76": {
+          "type": "motif",
+          "settings": {
+            "icon": "glasses",
+            "title": "Essayage & conseils",
+            "text": "30 min"
+          }
+        },
+        "motif_77": {
+          "type": "motif",
+          "settings": {
+            "icon": "store",
+            "title": "Retrait de commande",
+            "text": "10 min"
+          }
+        },
+        "motif_78": {
+          "type": "motif",
+          "settings": {
+            "icon": "refresh",
+            "title": "Ajustement / SAV",
+            "text": "15 min"
+          }
+        }
+      },
+      "block_order": [
+        "motif_75",
+        "motif_76",
+        "motif_77",
+        "motif_78"
+      ]
+    }
+  },
+  "order": [
+    "rdv"
+  ]
+}

@@ -1,0 +1,31 @@
+{%- comment -%}
+  Magasins au format JSON pour stores.js.
+  Source : métaobjets de type « magasin » (Contenu > Métaobjets), champs :
+  nom, adresse, code_postal, ville, pays (FR/BE), latitude, longitude, telephone,
+  ouverture (ex. 10:00), fermeture (ex. 19:30), dimanche (booléen).
+  Sans métaobjet, des magasins d'EXEMPLE sont affichés (à remplacer).
+{%- endcomment -%}
+{%- assign list = shop.metaobjects.magasin.values -%}
+<script type="application/json" data-stores-json>
+{%- if list.size > 0 -%}
+[
+  {%- for m in list -%}
+    {%- liquid
+      assign o = m.ouverture.value | default: '10:00' | split: ':'
+      assign f = m.fermeture.value | default: '19:00' | split: ':'
+      assign om = o[1] | default: 0 | times: 1.0 | divided_by: 60
+      assign fm = f[1] | default: 0 | times: 1.0 | divided_by: 60
+      assign oh = o[0] | times: 1 | plus: om
+      assign fh = f[0] | times: 1 | plus: fm
+      assign sid = m.system.handle | default: m.nom.value | handle
+    -%}
+    {"id":{{ sid | json }},"name":{{ m.nom.value | json }},"address":{{ m.adresse.value | json }},"zip":{{ m.code_postal.value | json }},"city":{{ m.ville.value | json }},"country":{{ m.pays.value | default: 'FR' | json }},"lat":{{ m.latitude.value | default: 0 | times: 1.0 }},"lng":{{ m.longitude.value | default: 0 | times: 1.0 }},"phone":{{ m.telephone.value | json }},"hours":[{{ oh }},{{ fh }}],"sunday":{% if m.dimanche.value %}true{% else %}false{% endif %}}{% unless forloop.last %},{% endunless %}
+  {%- endfor -%}
+]
+{%- else -%}
+[{"id":"paris-rivoli","name":"Paris Rivoli","address":"88 rue de Rivoli","zip":"75004","city":"Paris","country":"FR","lat":48.8589,"lng":2.3488,"phone":"01 00 00 00 01","hours":[10,20],"sunday":false},{"id":"paris-nation","name":"Paris Nation","address":"12 place de la Nation","zip":"75011","city":"Paris","country":"FR","lat":48.8483,"lng":2.3959,"phone":"01 00 00 00 02","hours":[10,19.5],"sunday":false},{"id":"la-defense","name":"La Défense","address":"15 parvis de la Défense","zip":"92800","city":"Puteaux","country":"FR","lat":48.8919,"lng":2.2384,"phone":"01 00 00 00 03","hours":[10,20.5],"sunday":true},{"id":"lyon-republique","name":"Lyon République","address":"40 rue de la République","zip":"69002","city":"Lyon","country":"FR","lat":45.762,"lng":4.8357,"phone":"04 00 00 00 01","hours":[10,19.5],"sunday":false},{"id":"marseille-vp","name":"Marseille Vieux-Port","address":"22 quai des Belges","zip":"13001","city":"Marseille","country":"FR","lat":43.2951,"lng":5.3744,"phone":"04 00 00 00 02","hours":[10,19],"sunday":false},{"id":"bordeaux-ste-cat","name":"Bordeaux Sainte-Catherine","address":"125 rue Sainte-Catherine","zip":"33000","city":"Bordeaux","country":"FR","lat":44.8378,"lng":-0.5737,"phone":"05 00 00 00 01","hours":[10,19.5],"sunday":false},{"id":"lille-centre","name":"Lille Centre","address":"31 rue Neuve","zip":"59000","city":"Lille","country":"FR","lat":50.6367,"lng":3.0634,"phone":"03 00 00 00 01","hours":[10,19.5],"sunday":false},{"id":"toulouse-capitole","name":"Toulouse Capitole","address":"8 rue d’Alsace-Lorraine","zip":"31000","city":"Toulouse","country":"FR","lat":43.6045,"lng":1.444,"phone":"05 00 00 00 02","hours":[10,19.5],"sunday":false},{"id":"nantes-commerce","name":"Nantes Commerce","address":"5 place du Commerce","zip":"44000","city":"Nantes","country":"FR","lat":47.2131,"lng":-1.5593,"phone":"02 00 00 00 01","hours":[10,19.5],"sunday":false},{"id":"strasbourg","name":"Strasbourg Kléber","address":"18 place Kléber","zip":"67000","city":"Strasbourg","country":"FR","lat":48.5834,"lng":7.7458,"phone":"03 00 00 00 02","hours":[10,19],"sunday":false},{"id":"nice-massena","name":"Nice Masséna","address":"3 avenue Jean-Médecin","zip":"06000","city":"Nice","country":"FR","lat":43.699,"lng":7.269,"phone":"04 00 00 00 03","hours":[10,19.5],"sunday":true},{"id":"bruxelles-neuve","name":"Bruxelles Rue Neuve","address":"60 rue Neuve","zip":"1000","city":"Bruxelles","country":"BE","lat":50.853,"lng":4.356,"phone":"+32 2 000 00 01","hours":[10,19],"sunday":false},{"id":"liege","name":"Liège Saint-Lambert","address":"7 place Saint-Lambert","zip":"4000","city":"Liège","country":"BE","lat":50.6452,"lng":5.5734,"phone":"+32 4 000 00 01","hours":[10,18.5],"sunday":false}]
+{%- endif -%}
+</script>
+{%- if list.size == 0 and request.design_mode -%}
+  <p class="placeholder-note">Magasins d’exemple affichés : créez des métaobjets « magasin » (voir README) pour afficher vos vrais magasins.</p>
+{%- endif -%}

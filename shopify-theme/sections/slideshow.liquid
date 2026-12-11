@@ -1,0 +1,118 @@
+<section class="hero" data-slideshow data-autoplay="{{ section.settings.autoplay }}" data-speed="{{ section.settings.speed }}" aria-roledescription="carrousel" aria-label="{{ section.settings.label | escape }}" style="--slide-ms:{{ section.settings.speed | times: 1000 }}ms">
+  <div class="hero-track">
+    {%- for block in section.blocks -%}
+      {%- liquid
+        assign b = block.settings
+        if forloop.first
+          assign priority = 'high'
+        else
+          assign priority = 'auto'
+        endif
+      -%}
+      <div class="slide slide-{{ b.style }}{% if b.editorial_image != blank and b.editorial_image != 'none' %} slide-editorial{% endif %}" role="group" aria-roledescription="diapositive" aria-label="{{ forloop.index }} sur {{ forloop.length }}" {{ block.shopify_attributes }}
+        {%- if b.style == 'custom' %} style="--slide-bg:{{ b.bg }};--slide-fg:{{ b.fg }}"{% endif %}>
+        {%- if b.editorial_image != blank and b.editorial_image != 'none' -%}
+          <div class="slide-editorial-media">
+            {%- if b.bg_image != blank -%}
+              {{ b.bg_image | image_url: width: 2400 | image_tag: loading: 'eager', fetchpriority: priority, sizes: '100vw', widths: '800, 1400, 2000, 2400', alt: '' }}
+            {%- else -%}
+              {%- if b.editorial_image == 'campagne-duo' -%}
+                {%- assign editorial_height = 900 -%}
+              {%- else -%}
+                {%- assign editorial_height = 800 -%}
+              {%- endif -%}
+              {%- assign mobile_asset = b.editorial_image | append: '-mobile.webp' -%}
+              {%- assign desktop_asset = b.editorial_image | append: '.webp' -%}
+              <picture>
+                <source media="(max-width: 759px)" srcset="{{ mobile_asset | asset_url }}">
+                <img src="{{ desktop_asset | asset_url }}" width="1600" height="{{ editorial_height }}" alt="" fetchpriority="{{ priority }}" decoding="async">
+              </picture>
+            {%- endif -%}
+          </div>
+        {%- elsif b.bg_image != blank -%}
+          <div class="slide-bg">{{ b.bg_image | image_url: width: 2400 | image_tag: loading: 'eager', sizes: '100vw', widths: '800, 1400, 2000, 2400', alt: '' }}</div>
+        {%- endif -%}
+        <div class="slide-copy" style="position:relative;z-index:1">
+          {%- if b.eyebrow != blank -%}<p class="eyebrow">{{ b.eyebrow | escape }}</p>{%- endif -%}
+          {%- if forloop.first and section.settings.first_h1 -%}
+            <h1 class="{% if b.big != blank %}h1{% else %}display{% endif %}">{{ b.heading | newline_to_br }}</h1>
+          {%- else -%}
+            <h2 class="{% if b.big != blank %}h1{% else %}display{% endif %}">{{ b.heading | newline_to_br }}</h2>
+          {%- endif -%}
+          {%- if b.big != blank -%}<div class="big-zero">{{ b.big | escape }}<small>{{ b.big_suffix | escape }}</small></div>{%- endif -%}
+          {%- if b.text != blank -%}<p class="lead">{{ b.text }}</p>{%- endif -%}
+          {% render 'buttons', s: b %}
+          {%- if b.note != blank -%}<p class="note">{{ b.note | escape }}</p>{%- endif -%}
+        </div>
+        {%- if b.editorial_image == blank or b.editorial_image == 'none' -%}
+          <div class="slide-art">
+            {%- case b.art -%}
+              {%- when 'products' -%}
+                {%- for p in b.products -%}
+                  <div class="float{% cycle '', ' d2' %}" style="{% if b.products.count > 1 %}width:min({{ 880 | divided_by: b.products.count }}px,{{ 84 | divided_by: b.products.count }}vw){% endif %}">
+                    {% render 'product-hero-image', product: p, class: 'hero-img', loading: 'eager', style: 'width:100%' %}
+                  </div>
+                {%- endfor -%}
+              {%- when 'image' -%}
+                {%- if b.art_image != blank -%}<div class="float">{{ b.art_image | image_url: width: 1400 | image_tag: class: 'hero-img', sizes: '60vw', widths: '600, 1000, 1400' }}</div>{%- endif -%}
+              {%- when 'worn' -%}
+                <div class="float" style="width:min(420px,70vw)" data-frame="{{ b.frame_shape }}" data-view="worn"></div>
+            {%- endcase -%}
+          </div>
+        {%- endif -%}
+      </div>
+    {%- endfor -%}
+  </div>
+  {%- if section.blocks.size > 1 -%}
+    <div class="hero-controls">
+      <div class="dots" role="tablist" aria-label="Choisir une campagne">
+        {%- for block in section.blocks -%}<button class="dot" role="tab" aria-label="Campagne {{ forloop.index }}"></button>{%- endfor -%}
+      </div>
+      <button class="play-btn" data-play aria-label="Mettre en pause">{% render 'icon', name: 'pause' %}</button>
+    </div>
+  {%- endif -%}
+</section>
+
+{% schema %}
+{
+  "name": "Diaporama de campagnes",
+  "tag": "div",
+  "settings": [
+    { "type": "text", "id": "label", "label": "Libellé accessible", "default": "Nos campagnes" },
+    { "type": "checkbox", "id": "first_h1", "label": "Titre de la 1re diapositive en H1", "default": true },
+    { "type": "checkbox", "id": "autoplay", "label": "Défilement automatique", "default": true },
+    { "type": "range", "id": "speed", "label": "Durée par diapositive", "min": 3, "max": 12, "step": 1, "unit": "s", "default": 7 }
+  ],
+  "blocks": [
+    {
+      "type": "slide",
+      "name": "Diapositive",
+      "settings": [
+        { "type": "select", "id": "style", "label": "Ambiance", "default": "brand", "options": [
+          { "value": "offer", "label": "Offre (clair)" }, { "value": "winter", "label": "Hiver (nuit)" },
+          { "value": "brand", "label": "Marque (sable)" }, { "value": "sport", "label": "Essayage (dégradé)" }, { "value": "custom", "label": "Personnalisée" } ] },
+        { "type": "color", "id": "bg", "label": "Fond (ambiance personnalisée)", "default": "#f5f5f7" },
+        { "type": "color", "id": "fg", "label": "Texte (ambiance personnalisée)", "default": "#1d1d1f" },
+        { "type": "select", "id": "editorial_image", "label": "Photo de campagne intégrée", "default": "none", "options": [
+          { "value": "none", "label": "Aucune" }, { "value": "campagne-duo", "label": "Les deux paires" }, { "value": "campagne-regards", "label": "Pour tous les regards" } ] },
+        { "type": "image_picker", "id": "bg_image", "label": "Image de fond (remplace la photo intégrée)" },
+        { "type": "text", "id": "eyebrow", "label": "Sur-titre", "default": "Optique pour tous" },
+        { "type": "textarea", "id": "heading", "label": "Titre", "default": "Pour tous\nles regards." },
+        { "type": "text", "id": "big", "label": "Grand chiffre (ex. 0)" },
+        { "type": "text", "id": "big_suffix", "label": "Suffixe du chiffre", "default": "€" },
+        { "type": "inline_richtext", "id": "text", "label": "Texte", "default": "Plus de 400 montures, de 15 € à 100 €. Verres inclus." },
+        { "type": "text", "id": "note", "label": "Mention" },
+        { "type": "checkbox", "id": "btn1_tryon", "label": "Bouton 1 : ouvrir l’essayage virtuel", "default": false },
+ { "type": "header", "content": "Boutons" }, { "type": "text", "id": "btn1_label", "label": "Bouton 1", "default": "Découvrir nos lunettes" }, { "type": "url", "id": "btn1_link", "label": "Lien 1" }, { "type": "select", "id": "btn1_style", "label": "Style 1", "default": "dark", "options": [ { "value": "", "label": "Bleu" }, { "value": "dark", "label": "Noir" }, { "value": "light", "label": "Blanc" }, { "value": "gray", "label": "Gris" }, { "value": "secondary", "label": "Contour" }, { "value": "ghost-light", "label": "Transparent (fond sombre)" }, { "value": "lg", "label": "Grand bleu" } ] }, { "type": "text", "id": "btn2_label", "label": "Bouton 2", "default": "Nos magasins" }, { "type": "url", "id": "btn2_link", "label": "Lien 2" }, { "type": "select", "id": "btn2_style", "label": "Style 2", "default": "link", "options": [ { "value": "", "label": "Bleu" }, { "value": "dark", "label": "Noir" }, { "value": "light", "label": "Blanc" }, { "value": "gray", "label": "Gris" }, { "value": "secondary", "label": "Contour" }, { "value": "ghost-light", "label": "Transparent (fond sombre)" }, { "value": "lg", "label": "Grand bleu" }, { "value": "link", "label": "Lien flèche" } ] },
+        { "type": "header", "content": "Visuel" },
+        { "type": "select", "id": "art", "label": "Type de visuel", "default": "products", "options": [
+          { "value": "products", "label": "Produits (images détourées)" }, { "value": "image", "label": "Image" }, { "value": "worn", "label": "Illustration portée" }, { "value": "none", "label": "Aucun" } ] },
+        { "type": "product_list", "id": "products", "label": "Produits", "limit": 3 },
+        { "type": "image_picker", "id": "art_image", "label": "Image" },
+        { "type": "select", "id": "frame_shape", "label": "Forme (illustration)", "default": "Rond", "options": [ { "value": "Rond", "label": "Rond" }, { "value": "Carré", "label": "Carré" }, { "value": "Papillon", "label": "Papillon" }, { "value": "Aviateur", "label": "Aviateur" } ] }
+      ]
+    }
+  ],
+  "presets": [{ "name": "Diaporama de campagnes", "blocks": [{ "type": "slide" }] }]
+}
+{% endschema %}

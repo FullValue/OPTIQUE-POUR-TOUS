@@ -1,0 +1,37 @@
+{%- assign s = section.settings -%}
+<section class="section {{ s.bg }}"{% if s.anchor != blank %} id="{{ s.anchor }}"{% endif %}>
+  <div class="container">
+    <h2 class="h2">{{ s.heading | escape }}</h2>
+    <div class="lead rte" style="margin-top:10px">{{ s.text }}</div>
+    {%- if customer -%}
+      {%- if customer.orders.size > 0 -%}
+        <div class="table-wrap" style="margin-top:24px"><table class="orders-table">
+          <thead><tr><th>Commande</th><th>Date</th><th>Statut</th><th>Total</th></tr></thead>
+          <tbody>
+            {%- for order in customer.orders limit: 5 -%}
+              <tr><td><a href="{{ order.customer_url }}">{{ order.name }}</a></td><td>{{ order.created_at | date: '%d/%m/%Y' }}</td><td>{{ order.fulfillment_status_label }}</td><td>{{ order.total_price | money }}</td></tr>
+            {%- endfor -%}
+          </tbody>
+        </table></div>
+      {%- else -%}<p class="muted" style="margin-top:16px">Aucune commande pour le moment.</p>{%- endif -%}
+    {%- else -%}
+      <div class="btns" style="margin-top:24px">
+        <a class="btn" href="{{ routes.account_login_url }}">Me connecter pour suivre ma commande</a>
+      </div>
+      <p class="small muted" style="margin-top:12px">{{ s.guest_text | escape }}</p>
+    {%- endif -%}
+  </div>
+</section>
+{% schema %}
+{
+  "name": "Suivi de commande",
+  "settings": [
+    { "type": "text", "id": "heading", "label": "Titre", "default": "Suivre ma commande" },
+    { "type": "richtext", "id": "text", "label": "Texte", "default": "<p>Vérification de l’ordonnance, fabrication, expédition : chaque étape vous est notifiée par e-mail.</p>" },
+    { "type": "text", "id": "guest_text", "label": "Texte sans compte", "default": "Sans compte ? Utilisez le lien « Voir ma commande » de votre e-mail de confirmation." },
+    { "type": "select", "id": "bg", "label": "Fond", "default": "", "options": [ { "value": "", "label": "Blanc" }, { "value": "alt", "label": "Gris clair" } ] },
+    { "type": "text", "id": "anchor", "label": "Ancre (id)", "default": "suivi" }
+  ],
+  "presets": [{ "name": "Suivi de commande" }]
+}
+{% endschema %}

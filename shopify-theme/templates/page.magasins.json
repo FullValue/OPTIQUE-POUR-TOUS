@@ -1,0 +1,138 @@
+{
+  "sections": {
+    "locator": {
+      "type": "store-locator",
+      "settings": {
+        "heading": "Nos magasins.",
+        "rdv_link": "/pages/rendez-vous"
+      }
+    },
+    "services": {
+      "type": "icon-cards",
+      "settings": {
+        "heading": "En magasin.",
+        "columns": "4",
+        "bg": "alt"
+      },
+      "blocks": {
+        "card_66": {
+          "type": "card",
+          "settings": {
+            "icon": "glasses",
+            "title": "+1000 montures",
+            "text": "<p>à essayer sur place</p>"
+          }
+        },
+        "card_67": {
+          "type": "card",
+          "settings": {
+            "icon": "lens",
+            "title": "40 références de verres",
+            "text": "<p>dont progressifs fabriqués en France</p>"
+          }
+        },
+        "card_68": {
+          "type": "card",
+          "settings": {
+            "icon": "bolt",
+            "title": "Prêtes en 10 min",
+            "text": "<p>pour la plupart des corrections</p>"
+          }
+        },
+        "card_69": {
+          "type": "card",
+          "settings": {
+            "icon": "eye",
+            "title": "Examen de vue offert",
+            "text": "<p>sans rendez-vous</p>"
+          }
+        },
+        "card_70": {
+          "type": "card",
+          "settings": {
+            "icon": "store",
+            "title": "Click & Collect",
+            "text": "<p>commandez en ligne, retirez en magasin</p>"
+          }
+        },
+        "card_71": {
+          "type": "card",
+          "settings": {
+            "icon": "euro",
+            "title": "Tiers payant",
+            "text": "<p>prise en charge mutuelle</p>"
+          }
+        },
+        "card_72": {
+          "type": "card",
+          "settings": {
+            "icon": "refresh",
+            "title": "Service après-vente",
+            "text": "<p>ajustements et réparations</p>"
+          }
+        },
+        "card_73": {
+          "type": "card",
+          "settings": {
+            "icon": "user",
+            "title": "Enfants",
+            "text": "<p>montures adaptées et conseils</p>"
+          }
+        }
+      },
+      "block_order": [
+        "card_66",
+        "card_67",
+        "card_68",
+        "card_69",
+        "card_70",
+        "card_71",
+        "card_72",
+        "card_73"
+      ]
+    },
+    "offer": {
+      "type": "offer-band",
+      "settings": {
+        "eyebrow": "100 % Santé. Et encore plus.",
+        "heading": "2 paires à votre vue. Sans reste à charge.",
+        "text": "<p>Votre équipement 100 % Santé, avec la deuxième paire et les options offertes.</p>",
+        "btn1_label": "Tout savoir sur mes deux paires",
+        "btn1_link": "/pages/offre-2-paires",
+        "btn1_style": "",
+        "btn2_style": "link",
+        "note": "",
+        "products": [
+          "xav-1"
+        ],
+        "band_bg": "#f5f5f7"
+      }
+    },
+    "shelf": {
+      "type": "product-shelf",
+      "settings": {
+        "heading": "Découvrez nos montures.",
+        "eyebrow": "",
+        "link_label": "Voir tout",
+        "bg": "alt"
+      },
+      "blocks": {
+        "tab_74": {
+          "type": "tab",
+          "settings": {
+            "collection": "optique"
+          }
+        }
+      },
+      "block_order": [
+        "tab_74"
+      ]
+    }
+  },
+  "order": [
+    "locator",
+    "services",
+    "offer",
+    "shelf"
+  ]
+}

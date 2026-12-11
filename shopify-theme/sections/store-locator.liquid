@@ -1,0 +1,39 @@
+<script src="{{ 'stores.js' | asset_url }}" defer></script>
+<div class="container wide" data-store-locator data-rdv-url="{{ section.settings.rdv_link }}">
+  <header class="collection-hero">
+    <{{ section.settings.tag }} class="h1">{{ section.settings.heading | escape }}</{{ section.settings.tag }}>
+    {%- if section.settings.text != blank -%}<p class="lead" style="margin-top:10px">{{ section.settings.text | escape }}</p>{%- endif -%}
+  </header>
+  {% render 'stores-json' %}
+  <div class="stores-layout">
+    <div class="store-search">
+      <div class="search-box">{% render 'icon', name: 'search' %}<input class="input" type="search" data-q placeholder="Ville, code postal ou magasin" aria-label="Ville, code postal ou magasin" autocomplete="address-level2"></div>
+      <div class="chip-row">
+        {%- if section.settings.countries != blank -%}
+          <div class="segmented" role="tablist" aria-label="Pays">
+            {%- assign cs = section.settings.countries | split: ',' -%}
+            {%- for c in cs -%}{%- assign kv = c | split: ':' -%}<button role="tab" data-country="{{ kv[0] | strip }}">{{ kv[1] | default: kv[0] | strip }}</button>{%- endfor -%}
+          </div>
+        {%- endif -%}
+        <button class="btn gray small" type="button" data-near>Autour de moi</button>
+      </div>
+      <p class="tiny" data-geo-msg>Votre position sert uniquement à classer les magasins les plus proches.</p>
+      <div class="store-list" data-list aria-live="polite"></div>
+    </div>
+    <div class="map" data-map aria-label="Carte des magasins"></div>
+  </div>
+</div>
+{% schema %}
+{
+  "name": "Localisateur de magasins",
+  "settings": [
+    { "type": "text", "id": "heading", "label": "Titre", "default": "Nos magasins." },
+    { "type": "select", "id": "tag", "label": "Niveau du titre", "default": "h1", "options": [ { "value": "h1", "label": "H1" }, { "value": "h2", "label": "H2" } ] },
+    { "type": "text", "id": "text", "label": "Texte", "default": "Essayez, faites vérifier votre vue et repartez avec vos lunettes en 10 minutes." },
+    { "type": "text", "id": "countries", "label": "Pays (code:libellé)", "default": "FR:France, BE:Belgique" },
+    { "type": "url", "id": "rdv_link", "label": "Page de prise de rendez-vous" },
+    { "type": "paragraph", "content": "Les magasins proviennent des métaobjets « magasin » (voir README du thème)." }
+  ],
+  "presets": [{ "name": "Localisateur de magasins" }]
+}
+{% endschema %}
